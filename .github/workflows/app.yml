@@ -1,0 +1,19 @@
+# The game as an app for the home screen: made anew and laid on GitHub Pages with every push to main (tools/app.py → site/)
+name: App
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/lang.py && python3 build.py && python3 tools/app.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: out
+        uses: actions/deploy-pages@v4
