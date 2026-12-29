@@ -164,7 +164,7 @@ DV.on('simStep',()=>{if(City.off||!W||W.time-City.D<DAY&&W.time>=City.D)return;C
  /* without timber the poor build poor; and no house comes down for a better one while people sleep in the open */
  const N0=Settle.need;Settle.need=function(t,ppl,mine,cap,beds){const w=N0.apply(this,arguments);if(City.off||!w||!SHELTER[w.kind]||SHELTER[w.kind].cat!=='shelter'||w.replace||SHELTER[w.kind].portable||!City.set(t))return w;return beds>cap+2&&City.poor(t,w.kind)?{kind:City.cheap(t),why:'there is no timber for a proper house, and people sleep in the open'}:w};
  const S0=Settle.start;Settle.start=function(t,kind,why,o){const d=SHELTER[kind];if(City.off||!d||d.cat!=='shelter'||!t.camp)return S0.apply(this,arguments);
-  if(o&&o.replace){const old=this.byId.get(o.replace);if(old&&!old.gone&&SHELTER[old.kind].cat==='shelter'&&(City.poor(t,kind)||(t.homeless||0)>t.members.size*.12)){old.stay=W.time;City.stats.held++;return null}}
+  if(o&&o.replace&&!(typeof Renewal!=='undefined'&&Renewal.go)){const old=this.byId.get(o.replace);if(old&&!old.gone&&SHELTER[old.kind].cat==='shelter'&&(City.poor(t,kind)||(t.homeless||0)>t.members.size*.12)){old.stay=W.time;City.stats.held++;return null}}
   const r=S0.apply(this,arguments);if(r||!Housing.kind(kind)||o&&(o.xy||o.at||o.replace)||!City.set(t)||(t.homeless||0)<2&&Settle.cap(t)>t.members.size)return r;
   const p=City.far(t,d.foot)||!City.SHY.test(kind)&&City.far(t,SHELTER.shack.foot);if(!p){City.clay(t);return null}const k=d.foot>2.1&&!City.test(t,p[0],p[1],d.foot,Eco.region(t.camp.x,t.camp.y),.47)?City.cheap(t):kind,b=S0.call(this,t,k,why,{xy:[p[0],p[1]]});return b};
  const H0=Urban.homes;Urban.homes=function(t,B,ppl){const r=H0.apply(this,arguments);if(!City.off)City.build(t,B,ppl);return r};

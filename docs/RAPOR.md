@@ -56,6 +56,10 @@ Temel kural: oyunda hiçbir şey dekor değildir. Bir ambar doluysa birileri o t
 - **Kent hizmetleri.** Kuyu, hamam, revir, okul, ambar, gece bekçisi. Duman havayı kirletir, yağmur temizler.
 - **Soylular ve saray.** Çöl halklarında soylu aileler konakta yaşar. Kral ve kraliçenin sarayı ve yanlarında korumaları vardır.
 
+**Çağ değişince şehir de değişir.** Halk yeni çağa geçince eski evler yaklaşık on yılda birer birer yıkılıp yeni çağın eviyle değişir; önce varlıklılar ve merkez, en son kulübeler. Kıtlıkta, kuşatmada ve çok evsiz varken iş durur.
+
+**Surlar araziye uyar.** Sur; dağa, denize ve komşu kente girmez, köşelerde ve uçlarda kuleyle biter, kapısı yürünen bir sokağa açılır. Eski dünyalardaki surlar dünya açılınca bir kez yeniden dizilir.
+
 ## 6. Toplum, yasa ve suç
 
 - **Sınıflar.** Sekiz toplum düzeni vardır. Toprağın sahibi, kiracısı, borçlusu ve hizmetlisi bellidir. Haneler yükselir ve düşer.

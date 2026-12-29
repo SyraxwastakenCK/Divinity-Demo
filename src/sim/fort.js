@@ -166,7 +166,7 @@ const Fort={
     if(f.locked&&f.door<.05)return b.arch?O[0]:WS.locked;return O[Math.min(O.length-1,Math.round((f.door||0)*(O.length-1)))]},
   /* the village has spread past its wall: three or more houses outside it */
   outgrown(t){const f=t.fort;if(!f||!f.box)return false;const[x0,y0,x1,y1]=f.box;let n=0;
-    for(const b of Settle.of(t)){if(b.kind==='field'||b.kind==='bridge'||b.abandoned||b.gone||!b.done)continue;const dx=Math.max(x0-b.x,b.x-x1,0),dy=Math.max(y0-b.y,b.y-y1,0);if(dx+dy>.3&&dx<20&&dy<20)n++}return n>=3},
+    for(const b of Settle.of(t)){if(b.kind==='field'||b.kind==='bridge'||b.abandoned||b.gone||!b.done)continue;const dx=Math.max(x0-b.x,b.x-x1,0),dy=Math.max(y0-b.y,b.y-y1,0);if((dx+dy>.3||f.N&&!this.inside(f,b.x,b.y))&&dx<20&&dy<20)n++}return n>=3},
   /* is (x,y) on a wall line (within r)? new buildings keep off it (settlement.js, economy.js) */
   blocks(x,y,r){for(const t of Folk.tribes.values()){const f=t.fort;if(!f||!f.box)continue;const[x0,y0,x1,y1]=f.box;if(f.prev&&f.prev.box&&!f.done){const[a,b,c,d]=f.prev.box,q=r+.6;if((x>a-q&&x<c+q&&y>b-q&&y<d+q)&&!(x>a+q&&x<c-q&&y>b+q&&y<d-q))return true}   /* the old ring stands until the new one is closed */if(x<x0-r-2||x>x1+r+2||y<y0-r-2||y>y1+r+2)continue;
       if(this.great(f)){const o=r+.2,k=1.2;/* the wall is that thick: behind its line as we see it */if(x>x0-o-k&&x<x1+o&&y>y0-o-k&&y<y1+o&&!(x>x0+o&&x<x1-o-k&&y>y0+o&&y<y1-o-k))return true;continue}
@@ -178,7 +178,7 @@ const Fort={
      bands went in circles at a gate until they starved). A gate point carries the town it leads out of (Folk.move) */
   round(t,x,y,tx,ty){const b=t.fort.box;if(typeof Siege==='undefined'||!Siege.cuts||!Siege.cuts(x,y,tx,ty,b,.6))return[];const R=Siege.route(x,y,tx,ty,b,1.4);R.pop();let X=x,Y=y;for(const q of R.concat([[tx,ty]])){if(!this.ok2(q[0],q[1])||q[0]!==tx&&typeof Way!=='undefined'&&!Way.clear(X,Y,q[0],q[1]))return null;X=q[0];Y=q[1]}return R.length&&!Siege.cuts(R[R.length-1][0],R[R.length-1][1],tx,ty,b,.6)?R:null},
   ok2(x,y){return x>1&&y>1&&x<W.N-1&&y<W.N-1&&Folk.ok(x,y)},
-  via(p,tx,ty,way){if(this.wlT!==W.time){this.wlT=W.time;this.walled=[...Folk.tribes.values()].filter(t=>t.fort&&t.fort.gate&&t.fort.box)}for(const t of this.walled){const f=t.fort,G=f&&f.gate;if(!G||!f.done||!f.box||t.gone)continue;const[x0,y0,x1,y1]=f.box,ins=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1,a=ins(p.x,p.y),b=ins(tx,ty);
+  via(p,tx,ty,way){if(this.wlT!==W.time){this.wlT=W.time;this.walled=[...Folk.tribes.values()].filter(t=>t.fort&&t.fort.gate&&t.fort.box)}for(const t of this.walled){const f=t.fort,G=f&&f.gate;if(!G||!f.done||!f.box||t.gone)continue;const[x0,y0,x1,y1]=f.box,ins=(x,y)=>this.inside(f,x,y),a=ins(p.x,p.y),b=ins(tx,ty);
       if(a&&b)continue;if(!a&&!b){if(way||p.tribe===t.id)continue;const R=this.round(t,p.x,p.y,tx,ty);if(R&&R.length)return R;continue}
       if(a&&(p.gtI===t.id&&W.time-p.gtT<DAY*1.5||way&&p.tribe!==t.id))continue;   /* out by the gate already: straight on now; and a stranger whose planned road leads through the town follows it */
       /* through the gate that is least out of the way; an enemy knows only the chief one */let Q=G;if(f.gates&&f.gates.length>1&&!(p.war&&p.tribe!==t.id)){let bd=1e9;for(const g of f.gates){const d=Math.hypot(p.x-g.x,p.y-g.y)+Math.hypot(tx-g.x,ty-g.y);if(d<bd){bd=d;Q=g}}}

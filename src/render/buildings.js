@@ -75,16 +75,21 @@ const BuildArt={
      upright: the sheet's own slope is corrected to the isometric grid, and neighbouring pieces meet foot to foot */
   wall(g,b,pc,broken){let cut=null;if(b.ref){cut=b;b=b.ref}const id=b.gate||b.gate2?Fort.frame(b):b.kind,D=CIV_SPRITES[id],F0=WALL_FEET[id],WS=WALL_SETS[b.set],big=WS&&WS.great&&id.startsWith('wall_b');let M;if(big){const q=Sheets.need('b_'+id);M=q&&q.L;if(!M){this.wallOld(g,b,pc,broken,cut,WS);return}}else M=this.img[id];if(!M||!D||!F0)return;if(big&&cut&&b.burnt&&!b.gate)broken=cut.bk?1:2;
     const F=b.mir?F0.map(q=>[1-q[0],q[1]]).reverse():F0,P=b.pts.map(p=>[Iso.sx(p[0],p[1]),Iso.sy(p[0],p[1])]),n=F.length;
+    /* its foot lies on the ground as a mason would level it (a mean of the ground a step either way), the same for both pieces at a joint; a tower stands upright on its square */
+    const T=b.pts,Ln=Math.max(.01,Math.hypot(T[1][0]-T[0][0],T[1][1]-T[0][1])),lay=(A,ux,uy)=>(Iso.sy(A[0]-ux,A[1]-uy)+2*Iso.sy(A[0],A[1])+Iso.sy(A[0]+ux,A[1]+uy))/4,ux=(T[1][0]-T[0][0])/Ln,uy=(T[1][1]-T[0][1])/Ln,foot=u=>lay([T[0][0]+ux*Ln*u,T[0][1]+uy*Ln*u],ux,uy);
+    if(n===2){P[0][1]=foot(0);P[1][1]=foot(1)}else if(b.piece==='post'){const k=W.K*cam.z*dpr,m=(T[0][0]+T[2][0])/2,q=(T[0][1]+T[2][1])/2,l=T.map(p=>Relief.lift(p[0],p[1])),c=(Relief.lift(m,q)+Math.min(...l))/2;P.forEach((p,i)=>{p[1]+=(l[i]-c)*k})}else{P[0][1]=foot(0);const L2=Math.max(.01,Math.hypot(T[2][0]-T[1][0],T[2][1]-T[1][1]));P[2][1]=lay(T[2],(T[2][0]-T[1][0])/L2,(T[2][1]-T[1][1])/L2)}
+    const run=n===2&&cut&&!b.tower&&!b.gate&&!b.gate2;
     /* each piece reaches a little past its joints into its neighbours, so no sliver of ground shows between them */
     {const e=big?.012:.07,A=n===2?P[1]:P[1],Z=n===2?P[0]:P[1];const ext=(i,o)=>{const dx=P[i][0]-o[0],dy=P[i][1]-o[1];P[i]=[P[i][0]+dx*e,P[i][1]+dy*e]};
       if(n===2){const p0=P[0].slice(),p1=P[1].slice();ext(0,p1);ext(1,p0)}else{const ap=P[1].slice();ext(0,ap);ext(2,ap)}}
     const wpx=(P[n-1][0]-P[0][0])/Math.max(.05,F[n-1][0]-F[0][0]);if(!(wpx>3))return;   /* the picture's width on screen */
     let l=M.length-1;while(l>0&&(M[l]?M[l].width:9e9)<wpx)l--;if(big&&LEAN){const q=Sheets.S['b_'+id];if(!(q.top<=l))q.top=l;if(!M[l]){q.re=1;l=1}}let im=b.mir?this.mirror(M[l]):M[l];const mw=im.width;
     if(typeof SiegeArt!=='undefined'&&(broken||b.hp!=null))im=SiegeArt.worn(im,broken?(big&&broken===2?3:5):SiegeArt.stage(b),broken===1||big?'':broken||(/wood/.test(b.set)?'wood':''));   /* what stones and rams have done to it (siege_art.js) */
-    for(let i=0;i<n-1;i++){if(cut&&cut.arm!==i)continue;const ia=[F[i][0]*mw,F[i][1]*mw],ib=[F[i+1][0]*mw,F[i+1][1]*mw],pa=P[i],pb=P[i+1],dx=ib[0]-ia[0];if(Math.abs(dx)<1)continue;
+    for(let i=0;i<n-1;i++){if(cut&&cut.arm!==i)continue;let ia=[F[i][0]*mw,F[i][1]*mw],ib=[F[i+1][0]*mw,F[i+1][1]*mw],pa=P[i],pb=P[i+1];const lx=ia[0],hx=ib[0];if(run){const at=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],a=at(pa,pb,cut.u0),z=at(pa,pb,cut.u1),i0=at(ia,ib,cut.u0),i1=at(ia,ib,cut.u1);a[1]=foot(cut.u0);z[1]=foot(cut.u1);pa=a;pb=z;ia=i0;ib=i1}   /* a slice of a run follows the ground */
+      const dx=ib[0]-ia[0];if(Math.abs(dx)<1)continue;
       const sx=(pb[0]-pa[0])/dx,k=((pb[1]-pa[1])-(ib[1]-ia[1])*sx)/dx;g.save();g.setTransform(sx,k,0,sx,pa[0]-ia[0]*sx,pa[1]-ia[1]*sx-ia[0]*k);
-      let lo=i===0?-mw:ia[0],hi=i===n-2?mw*2:ib[0];
-      if(cut){const U0=cut.u0,U1=cut.u1;if(U0>0)lo=ia[0]+dx*U0;if(U1<1)hi=ia[0]+dx*U1}   /* this slice only */
+      let lo=i===0?-mw:lx,hi=i===n-2?mw*2:hx;
+      if(cut){const U0=cut.u0,U1=cut.u1;if(U0>0)lo=lx+(hx-lx)*U0;if(U1<1)hi=lx+(hx-lx)*U1}   /* this slice only */
       if(big&&!b.done&&!b.burnt&&b.prog<1){/* it rises course by course */const fy=x=>ia[1]+(ib[1]-ia[1])*(x-ia[0])/dx-mw*(.04+.66*b.prog);g.beginPath();const st=mw*.045;g.moveTo(lo,mw*4);let j=0;for(let x=lo;x<hi;x+=st,j++){const y=fy(x)+((Math.floor(x/st)*37%5)-2)*mw*.006;g.lineTo(x,y);g.lineTo(Math.min(hi,x+st),y)}g.lineTo(hi,mw*4);g.closePath();g.clip()}
       else if(n>2||cut){g.beginPath();g.rect(lo,-mw,hi-lo,mw*4);g.clip()}
       g.drawImage(im,0,0);g.restore()}},

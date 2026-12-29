@@ -29,7 +29,7 @@ const Siege={
   /* a stone strikes home */
   hurt(t,s,v){const m=Fort.tough(Fort.ring(t));if(s.burnt||!s.done)return false;const was=s.hp==null?m:s.hp;s.hp=was-v;if(s.hp>0)return false;s.burnt=2;/* broken, not burned */s.prog=0;delete s.hp;Fort.items(t);this.stats.breaches++;return true},
   /* the stretch the stones are thrown at: on the side of the camp, with ground before it, the most hurt first */
-  mark(t,c){let b=null,bs=1e9;const reg=Eco.region(c.x,c.y);for(const s of this.segs(t)){if(s.burnt||!s.done)continue;const h=this.hole(s);if(!Folk.ok(h.ox,h.oy)||Eco.region(h.ox,h.oy)!==reg)continue;const v=Math.hypot(h.ox-c.x,h.oy-c.y)+(s.tower?3:0)+this.hp(t,s)/Fort.tough(Fort.ring(t))*4;if(v<bs){bs=v;b=s}}return b},
+  mark(t,c){let b=null,bs=1e9;const reg=Eco.region(c.x,c.y);for(const s of this.segs(t)){if(s.burnt||!s.done||s.nt)continue;const h=this.hole(s);if(!Folk.ok(h.ox,h.oy)||Eco.region(h.ox,h.oy)!==reg)continue;const v=Math.hypot(h.ox-c.x,h.oy-c.y)+(s.tower?3:0)+this.hp(t,s)/Fort.tough(Fort.ring(t))*4;if(v<bs){bs=v;b=s}}return b},
   /* ---------- who can build what ---------- */
   knows(t,k){const E=SIEGE_ENGINES[k];return(t.era||1)>=E.era&&E.tech.every(x=>Tech.has(t,x))},
   /* '' = it can be built here; else why not. trees: is there timber near the camp */

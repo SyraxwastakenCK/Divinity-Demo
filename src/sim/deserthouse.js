@@ -59,10 +59,10 @@ const DesertTown={
     if(late&&this.home(b)&&DESERT_HOMES.length&&!(w&&w[1])&&k!=='chief_lodge')return this.pickHome(b,t);
     if(was&&this.OLD.test(was))return e<=2?'d_mudbrick_house':'dm_village_house';return was},
   /* ---------- a town puts itself right ---------- */
-  right(t,all){if(!t.camp||!Skins.desert(t))return 0;const late=(t.era||1)>=3;let n=0,one=0;for(const b of Settle.of(t)){if(b.gone||b.natural||b.kind==='field'||b.kind==='bridge')continue;const d=SHELTER[b.kind];if(!d||!this.WORK[b.kind]&&(d.cat==='wonder'||d.cat==='infra'||d.cat==='culture'))continue;const now=Skins.of(b),home=this.home(b),stale=!this.OURS.test(now)||this.OLD.test(now),old=!stale&&late&&home&&!/^dh_/.test(now)&&b.done;
+  right(t,all){if(!t.camp||!Skins.desert(t))return 0;const late=(t.era||1)>=3;let n=0,one=0;for(const b of Settle.of(t)){if(b.gone||b.natural||b.kind==='field'||b.kind==='bridge')continue;const d=SHELTER[b.kind];if(!d||!this.WORK[b.kind]&&(d.cat==='wonder'||d.cat==='infra'||d.cat==='culture'))continue;const now=Skins.of(b),home=this.home(b),stale=!this.OURS.test(now)||this.OLD.test(now),old=!stale&&late&&home&&!/^dh_/.test(now)&&b.done&&!(typeof Renewal!=='undefined'&&!Renewal.off&&Renewal.old(b,t));
       if(!stale&&!old||old&&one&&!all)continue;let s=null;try{s=Skins.pick(b)}catch(e){}if(s&&s!==now&&CIV_SPRITES[s]&&this.OURS.test(s)){b.skin=s;n++;if(old)one=1}}return n},
   /* a house of the desert outside it: only if a people without a desert lives in it */
-  wrong(t){if(!t.camp||Skins.desert(t))return 0;let n=0;for(const b of Settle.of(t)){if(!b.skin||b.kind==="noble_house"||!this.OURS.test(b.skin)||/^g_/.test(b.skin)||Looks.sand(b.x,b.y))continue;const was=b.skin;b.skin=null;let s=null;try{s=Skins.pick(b)}catch(e){}if(s)b.skin=s;else delete b.skin;if(b.skin!==was)n++}return n},
+  wrong(t){if(!t.camp||Skins.desert(t))return 0;let n=0;for(const b of Settle.of(t)){if(!b.skin||b.kind==="noble_house"||!this.OURS.test(b.skin)||/^(g_|pd_)/.test(b.skin)||Looks.sand(b.x,b.y))continue;const was=b.skin;b.skin=null;let s=null;try{s=Skins.pick(b)}catch(e){}if(s)b.skin=s;else delete b.skin;if(b.skin!==was)n++}return n},
   day(all){for(const t of Folk.tribes.values())if(!t.moving&&t.camp){this.right(t,all);this.wrong(t)}},
 };
 Wonders.desert=t=>DesertTown.people(t);Fort.dry=t=>DesertTown.people(t);

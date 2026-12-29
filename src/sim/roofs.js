@@ -44,7 +44,7 @@ DV.on('worldReset',()=>Roofs.reset());
 DV.on('simStep',()=>{if(Roofs.off||W.time-Roofs.D<DAY&&W.time>=Roofs.D)return;Roofs.D=W.time;for(const t of[...Folk.tribes.values()])if(!t.gone)Roofs.day(t)});
 {const B0=Landfull.births;Landfull.births=function(t){const k=B0.apply(this,arguments);return Roofs.off?k:Math.max(.1,k*Roofs.k(t))};
  const S0=Settle.start;Settle.start=function(t,kind,why,o){const d=o&&o.bdef||SHELTER[kind];if(Roofs.off||!d||!t.camp)return S0.apply(this,arguments);
-  if(o&&o.replace&&d.cat==='shelter'){const old=Settle.byId.get(o.replace);if(old&&!old.gone&&!Roofs.fits(old,kind)){old.stay=W.time;Roofs.stats.kept++;return null}}
+  if(o&&o.replace&&d.cat==='shelter'&&!(typeof Renewal!=='undefined'&&Renewal.go)){const old=Settle.byId.get(o.replace);if(old&&!old.gone&&!Roofs.fits(old,kind)){old.stay=W.time;Roofs.stats.kept++;return null}}
   if(Roofs.WORTH[d.cat]&&!(o&&(o.afar||o.lode||o.pier||o.lv))&&!Sanctum.holds(kind)&&!/kiln|smithy|harbour|naval|well|mill|granary|bakery/.test(kind)&&(!o||!o.replace)&&Roofs.tight(t)&&!(d.cat==='military'&&War.of(t).length)){Roofs.stats.held++;return null}
   return S0.apply(this,arguments)}}
 /* ---------- fear and thirst ----------

@@ -20,3 +20,9 @@ Three files: `src/sim/townplan.js` (growth, rich and poor, quarters), `src/sim/c
 ## People without a roof
 
 One cause was a fault: small children take no place in a house, but were counted when a family wanted to move in. A house with infants in it looked free and yet let nobody in, and every family after that was sent to the same house and stayed outside (`Settle.homes`). Further: without timber nothing was built at all (now the poor build shacks of straw or turf huts), workshops, inns and barracks stood empty at night, and good houses were pulled down for better ones while people slept in the open.
+
+## A new age, new houses
+`src/sim/renewal.js`. A house keeps the look of the age it was built in. After a people enters a new age its old houses are replaced one after another over about ten years: first those of wealthy families and those near the square, sheds last. The family lives on in the town, two fifths of the material is used again, and the work waits while there is hunger, a siege or many people without a roof. In two grown worlds (2 years): 28 of 54 old houses down to 19 of 55, and 33 of 40 down to 27 of 39 in a poorer one.
+
+## The line of the wall
+`src/sim/ramparts.js`. The plan starts from the box of the streets (`Fort.extent`). Sides on rock or in water draw in as far as the houses let them; corners that hold only water, rock, foreign houses or empty ground are cut out (`Fort.notch`, kept in `fort.N`); the runs are kept in `fort.E` ([axis, line, from, to, side]). Runs end at the shore or against a slope steeper than `Fort.STEEP`, always with a tower. The gate stands where a street leaves and people can walk on both sides.
