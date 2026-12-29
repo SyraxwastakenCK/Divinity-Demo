@@ -50,6 +50,7 @@ Temel kural: oyunda hiçbir şey dekor değildir. Bir ambar doluysa birileri o t
 ## 5. Yerleşimler
 
 - **Kamptan şehre.** Mağara, kamp, köy, kasaba, şehir. Sokaklar, mahalleler, meydan, pazar, han ve loncalar oluşur.
+- **Şehrin kendi biçimi.** Toprağın değeri vardır; zenginler pazara ve saraya yakın yeri satın alır, yoksullar kenara iter. Mahalleler, liman, dış mahalleler ve mezralar buradan doğar. Surlar dışarı taşınır, yangın ve deprem şehrin yapısını değiştirir, terk edilen şehir eski sokaklarıyla yeniden kurulabilir, başkentler kendi görünüşünü kazanır (`docs/CITIES.md`).
 - **212 yapı türü.** Çöl halkları kerpiç evlerde yaşar. Çöl evleri yalnız çöl halklarındadır.
 - **Surlar.** Ahşap, kumtaşı ya da taş surlar geniş alanı çevirir. Her parça ayrı hasar alır ve onarılır.
 - **Kent hizmetleri.** Kuyu, hamam, revir, okul, ambar, gece bekçisi. Duman havayı kirletir, yağmur temizler.

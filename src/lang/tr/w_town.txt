@@ -1,0 +1,273 @@
+# towns: what they live by, their quarters, walls, fire, earthquake (townplan.js, cityfate.js, townplan_ui.js)
+Shack ⇒ Baraka
+shack ⇒ baraka
+Turf hut ⇒ Çim kulübe
+turf hut ⇒ çim kulübe
+Straw, clay and what else could be found: the poor build it themselves, in a few days and without timber. It is cold in winter and burns at a spark. ⇒ Saman, çamur ve ne bulunduysa: yoksullar bunu birkaç günde, kereste olmadan kendi elleriyle yapar. Kışın soğuktur, bir kıvılcımla tutuşur.
+Half dug into the ground and roofed with sods. It costs only sweat, and it keeps the cold out. ⇒ Yarısı toprağa gömülü, çatısı çimle örtülü. Alın terinden başka bir şey istemez, soğuğu da içeri almaz.
+Harbour town ⇒ Liman kasabası
+Harbour village ⇒ Liman köyü
+Market village ⇒ Pazar köyü
+Town of crafts ⇒ Zanaat kasabası
+Village of crafts ⇒ Zanaat köyü
+Farming village ⇒ Çiftçi köyü
+Fortress town ⇒ Kale kasabası
+Fortified village ⇒ Surlu köy
+Temple town ⇒ Tapınak kasabası
+Temple village ⇒ Tapınak köyü
+Seat of power ⇒ İktidar merkezi
+Seat of a lord ⇒ Bir beyin oturduğu yer
+harbour town ⇒ liman kasabası
+harbour village ⇒ liman köyü
+market town ⇒ pazar kasabası
+market village ⇒ pazar köyü
+town of crafts ⇒ zanaat kasabası
+village of crafts ⇒ zanaat köyü
+farming town ⇒ çiftçi kasabası
+farming village ⇒ çiftçi köyü
+fortress town ⇒ kale kasabası
+fortified village ⇒ surlu köy
+temple town ⇒ tapınak kasabası
+temple village ⇒ tapınak köyü
+seat of power ⇒ iktidar merkezi
+seat of a lord ⇒ bey ocağı
+What had been a § had become a §. ⇒ Bir zamanlar § olan yer artık § olmuştu.
+The sea ⇒ Deniz
+Trade ⇒ Ticaret
+Crafts ⇒ Zanaat
+The fields ⇒ Tarlalar
+Rule ⇒ İktidar
+The square ⇒ Meydan
+Market ⇒ Pazar
+Harbour ⇒ Liman
+Craftspeople ⇒ Zanaatkârlar
+The rich ⇒ Zenginler
+Common people ⇒ Orta halliler
+The poor ⇒ Yoksullar
+Temple ⇒ Tapınak
+Seat of rule ⇒ Yönetim
+Garrison ⇒ Garnizon
+Suburb ⇒ Dış mahalle
+Hamlet ⇒ Mezra
+the fire ⇒ ocak başı
+Cheapside ⇒ Ucuzluk Yakası
+the Exchange ⇒ Borsa Meydanı
+Merchants' Row ⇒ Tüccarlar Sırası
+the Corn Market ⇒ Tahıl Pazarı
+the Bazaar Quarter ⇒ Çarşı Mahallesi
+the Caravan Quarter ⇒ Kervan Mahallesi
+Merchants' Gate ⇒ Tüccar Kapısı
+the Quays ⇒ Rıhtımlar
+Harbour Side ⇒ Liman Yakası
+Netmakers' End ⇒ Ağcılar Ucu
+the Strand ⇒ Kumsal Boyu
+the Boatmen's Quarter ⇒ Kayıkçılar Mahallesi
+Hammer End ⇒ Çekiç Ucu
+the Craftsmen's Quarter ⇒ Zanaatkârlar Mahallesi
+Anvil Side ⇒ Örs Yakası
+Lords' Hill ⇒ Beyler Tepesi
+the Garden Side ⇒ Bahçeler Yakası
+Goldsmiths' End ⇒ Kuyumcular Ucu
+the Fair Houses ⇒ Güzel Evler
+the Palm Gardens ⇒ Palmiye Bahçeleri
+the White Courts ⇒ Ak Avlular
+Governor's Side ⇒ Vali Yakası
+Middle End ⇒ Orta Uç
+Church End ⇒ Mabet Ucu
+Longacre ⇒ Uzuntarla
+Old Town ⇒ Eski Şehir
+Green End ⇒ Yeşil Uç
+Elm End ⇒ Karaağaç Ucu
+the Old Quarter ⇒ Eski Mahalle
+the Middle Quarter ⇒ Orta Mahalle
+the Lamp Quarter ⇒ Kandil Mahallesi
+the Well Quarter ⇒ Kuyu Mahallesi
+Straw End ⇒ Saman Ucu
+Mud Lane ⇒ Çamur Sokak
+the Rookery ⇒ Kargalık
+Beggars' Bush ⇒ Dilenci Çalısı
+Low End ⇒ Aşağı Uç
+the Mud Quarter ⇒ Çamur Mahallesi
+the Reed Quarter ⇒ Sazlık Mahallesi
+Beggars' Gate ⇒ Dilenci Kapısı
+Temple Side ⇒ Tapınak Yakası
+the Cloister ⇒ Mabet Avlusu
+Bell End ⇒ Çan Ucu
+the Lamp Court ⇒ Kandil Avlusu
+the Holy Quarter ⇒ Kutsal Mahalle
+the Court ⇒ Saray Çevresi
+King's Side ⇒ Kral Yakası
+the Citadel Quarter ⇒ İçkale Mahallesi
+the Barracks ⇒ Kışlalar
+Spear End ⇒ Mızrak Ucu
+the Garrison ⇒ Garnizon
+Guards' Quarter ⇒ Muhafızlar Mahallesi
+Outgate ⇒ Kapıdışı
+Newend ⇒ Yeniuç
+the Roadside ⇒ Yolboyu
+Wayside ⇒ Yolüstü
+Beyond the Walls ⇒ Surdışı
+Outer Quarter ⇒ Dış Mahalle
+New Quarter ⇒ Yeni Mahalle
+Exchange ⇒ Borsa Meydanı
+Corn Market ⇒ Tahıl Pazarı
+Bazaar Quarter ⇒ Çarşı Mahallesi
+Caravan Quarter ⇒ Kervan Mahallesi
+Quays ⇒ Rıhtımlar
+Strand ⇒ Kumsal Boyu
+Boatmen's Quarter ⇒ Kayıkçılar Mahallesi
+Craftsmen's Quarter ⇒ Zanaatkârlar Mahallesi
+Coppersmiths' Quarter ⇒ Bakırcılar Mahallesi
+Weavers' Quarter ⇒ Dokumacılar Mahallesi
+Garden Side ⇒ Bahçeler Yakası
+Fair Houses ⇒ Güzel Evler
+Palm Gardens ⇒ Palmiye Bahçeleri
+White Courts ⇒ Ak Avlular
+Old Quarter ⇒ Eski Mahalle
+Middle Quarter ⇒ Orta Mahalle
+Lamp Quarter ⇒ Kandil Mahallesi
+Well Quarter ⇒ Kuyu Mahallesi
+Rookery ⇒ Kargalık
+Mud Quarter ⇒ Çamur Mahallesi
+Reed Quarter ⇒ Sazlık Mahallesi
+Lamp Court ⇒ Kandil Avlusu
+Holy Quarter ⇒ Kutsal Mahalle
+Court ⇒ Saray Çevresi
+Citadel Quarter ⇒ İçkale Mahallesi
+Roadside ⇒ Yolboyu
+Upper § ⇒ Yukarı §
+Nether § ⇒ Aşağı §
+Little § ⇒ Küçük §
+Far § ⇒ Uzak §
+New § ⇒ Yeni §
+Wallgate ⇒ Sur Kapısı Sokağı
+Old Wall Street ⇒ Eski Sur Sokağı
+# why a quarter is where it is
+the ships are unloaded there ⇒ gemiler orada boşaltılıyor
+the trade road comes in there ⇒ ticaret yolu oradan giriyor
+the goods come up from the pier ⇒ mallar iskeleden oraya çıkıyor
+the stalls drew the inns and stores to them ⇒ tezgâhlar hanları ve ambarları kendine çekti
+the smoke and the smell were kept away from the good streets ⇒ duman ve koku iyi sokaklardan uzak tutuldu
+the ground near the seat and the temple is dear, and only the rich can pay for it ⇒ yönetim binasına ve tapınağa yakın toprak pahalı, parasını yalnız zenginler ödeyebiliyor
+the ground near the market is dear, and only the rich can pay for it ⇒ pazara yakın toprak pahalı, parasını yalnız zenginler ödeyebiliyor
+nobody else wants to live beside the forges and the pens ⇒ demirhanelerin ve ağılların yanında başka kimse oturmak istemiyor
+the ground at the edge costs nothing ⇒ kenardaki toprak bedava
+the houses of the altar stand there ⇒ sunağın evleri orada duruyor
+whoever rules lives there, and whoever wants something from them ⇒ hüküm süren de, ondan bir şey isteyen de orada oturuyor
+the soldiers live behind the wall they guard ⇒ askerler bekledikleri surun dibinde yaşıyor
+inside there was no ground left, and the road brings work ⇒ içeride yer kalmamıştı, yol da iş getiriyor
+inside there was no ground left, and there is work at the pier ⇒ içeride yer kalmamıştı, iskelede de iş var
+inside there was no ground left ⇒ içeride yer kalmamıştı
+the far fields are a long walk from the town ⇒ uzak tarlalar şehirden yürüyerek çok sürüyor
+the town had no ground left for them ⇒ şehirde onlara yer kalmamıştı
+families built next to those they knew ⇒ aileler evlerini tanıdıklarının yanına kurdu
+The ships are unloaded there. ⇒ Gemiler orada boşaltılıyor.
+The trade road comes in there. ⇒ Ticaret yolu oradan giriyor.
+The goods come up from the pier. ⇒ Mallar iskeleden oraya çıkıyor.
+The stalls drew the inns and stores to them. ⇒ Tezgâhlar hanları ve ambarları kendine çekti.
+The smoke and the smell were kept away from the good streets. ⇒ Duman ve koku iyi sokaklardan uzak tutuldu.
+The ground near the seat and the temple is dear, and only the rich can pay for it. ⇒ Yönetim binasına ve tapınağa yakın toprak pahalı, parasını yalnız zenginler ödeyebiliyor.
+The ground near the market is dear, and only the rich can pay for it. ⇒ Pazara yakın toprak pahalı, parasını yalnız zenginler ödeyebiliyor.
+Nobody else wants to live beside the forges and the pens. ⇒ Demirhanelerin ve ağılların yanında başka kimse oturmak istemiyor.
+The ground at the edge costs nothing. ⇒ Kenardaki toprak bedava.
+The houses of the altar stand there. ⇒ Sunağın evleri orada duruyor.
+Whoever rules lives there, and whoever wants something from them. ⇒ Hüküm süren de, ondan bir şey isteyen de orada oturuyor.
+The soldiers live behind the wall they guard. ⇒ Askerler bekledikleri surun dibinde yaşıyor.
+Inside there was no ground left, and the road brings work. ⇒ İçeride yer kalmamıştı, yol da iş getiriyor.
+Inside there was no ground left, and there is work at the pier. ⇒ İçeride yer kalmamıştı, iskelede de iş var.
+Inside there was no ground left. ⇒ İçeride yer kalmamıştı.
+The far fields are a long walk from the town. ⇒ Uzak tarlalar şehirden yürüyerek çok sürüyor.
+The town had no ground left for them. ⇒ Şehirde onlara yer kalmamıştı.
+Families built next to those they knew. ⇒ Aileler evlerini tanıdıklarının yanına kurdu.
+# what happens
+a family without a roof built what it could ⇒ çatısız kalan bir aile elinden geleni yaptı
+there is no timber for a proper house, and people sleep in the open ⇒ düzgün bir eve yetecek kereste yok, insanlar açıkta uyuyor
+the square of a capital wants a fountain ⇒ bir başkentin meydanı çeşme ister
+A hamlet has grown up at §: §. ⇒ § adında bir mezra oluştu: §.
+A suburb has grown up outside §, called §: §. ⇒ §^in dışında bir dış mahalle büyüdü, adı §2: §3.
+A new quarter has formed in §, §: §. ⇒ §^de yeni bir mahalle oluştu, §2: §3.
+The rich have moved to § in §. ⇒ §2^de zenginler §1 semtine taşındı.
+Things have gone better for the people of § in §. ⇒ §2^de §1 halkının işleri yoluna girdi.
+§ in § has become a quarter of the poor. ⇒ §2^de §1 bir yoksul mahallesi oldu.
+The rich have left § in §. ⇒ §2^de zenginler §1 semtini terk etti.
+At § the rich have begun to buy the houses near the seat and the temple, and the poor move to where it stinks and costs little. ⇒ §^de zenginler yönetim binasına ve tapınağa yakın evleri satın almaya başladı; yoksullar da pis kokan ama ucuz olan yerlere taşınıyor.
+At § the rich have begun to buy the houses near the market, and the poor move to where it stinks and costs little. ⇒ §^de zenginler pazara yakın evleri satın almaya başladı; yoksullar da pis kokan ama ucuz olan yerlere taşınıyor.
+Bought a better house from § ⇒ §^den daha iyi bir ev satın aldı
+Sold the house to § and moved to a cheaper street ⇒ Evini §^e satıp daha ucuz bir sokağa taşındı
+a poorer family ⇒ daha yoksul bir aile
+a richer family ⇒ daha zengin bir aile
+The wall of § is carried further out, round §% more ground. ⇒ §^in suru dışarı taşındı; artık %§2 daha geniş toprağı çeviriyor.
+The wall of § is carried further out, round §% more ground, to take in §. ⇒ §^in suru dışarı taşındı; artık %§2 daha geniş toprağı çeviriyor ve §3 da içeride kalıyor.
+Where the old wall of § had stood, a street was left: §. ⇒ §^in eski surunun durduğu yerde bir sokak kaldı: §2.
+There is no ground left in §. The fields inside the wall are given up one after another, and houses are built on them. ⇒ §^de yer kalmadı. Surların içindeki tarlalar birer birer bırakılıyor, üstlerine ev yapılıyor.
+There is no ground left in §. The fields inside the town are given up one after another, and houses are built on them. ⇒ §^de yer kalmadı. Şehrin içindeki tarlalar birer birer bırakılıyor, üstlerine ev yapılıyor.
+§ is built up again after the fire that took § of its § buildings: §. ⇒ §, §3 yapısından §2 tanesini alan yangından sonra yeniden kuruluyor: §4.
+the main streets are laid wider ⇒ ana caddeler genişletiliyor
+new roofs are of tile and clay ⇒ yeni çatılar kiremit ve kilden yapılıyor
+no straw hut may stand inside the wall ⇒ surların içinde saman kulübeye izin yok
+forges and kilns must keep away from the square ⇒ demirhaneler ve fırınlar meydandan uzak duracak
+the main streets are laid wider and new roofs are of tile and clay ⇒ ana caddeler genişletiliyor ve yeni çatılar kiremit ve kilden yapılıyor
+the main streets are laid wider and no straw hut may stand inside the wall ⇒ ana caddeler genişletiliyor ve surların içinde saman kulübeye izin verilmiyor
+the main streets are laid wider and forges and kilns must keep away from the square ⇒ ana caddeler genişletiliyor, demirhaneler ve fırınlar meydandan uzak duracak
+the main streets are laid wider, new roofs are of tile and clay and no straw hut may stand inside the wall ⇒ ana caddeler genişletiliyor, yeni çatılar kiremit ve kilden yapılıyor, surların içinde saman kulübeye izin verilmiyor
+the main streets are laid wider, new roofs are of tile and clay and forges and kilns must keep away from the square ⇒ ana caddeler genişletiliyor, yeni çatılar kiremit ve kilden yapılıyor, demirhaneler ve fırınlar meydandan uzak duracak
+the main streets are laid wider, no straw hut may stand inside the wall and forges and kilns must keep away from the square ⇒ ana caddeler genişletiliyor, surların içinde saman kulübeye izin verilmiyor, demirhaneler ve fırınlar meydandan uzak duracak
+the main streets are laid wider, new roofs are of tile and clay, no straw hut may stand inside the wall and forges and kilns must keep away from the square ⇒ ana caddeler genişletiliyor, yeni çatılar kiremit ve kilden yapılıyor, surların içinde saman kulübeye izin verilmiyor, demirhaneler ve fırınlar meydandan uzak duracak
+§ is built up again after the earthquake that brought down § of its § buildings: lower and braced with beams, and not where the ground broke. ⇒ §, §3 yapısından §2 tanesini yıkan depremden sonra yeniden kuruluyor: daha alçak, kirişlerle desteklenmiş ve toprağın yarıldığı yerden uzakta.
+§ is built up again after the earthquake that brought down § of its § buildings: lower and braced with beams, and not where the ground broke. The market is moved to §. ⇒ §, §3 yapısından §2 tanesini yıkan depremden sonra yeniden kuruluyor: daha alçak, kirişlerle desteklenmiş ve toprağın yarıldığı yerden uzakta. Pazar §4 üzerine taşındı.
+§ was left standing empty. ⇒ § bomboş bırakıldı.
+The § lit their fire on the old square of §, § years after it had been left, and began to clear its streets. ⇒ § halkı, §2 terk edildikten §3 yıl sonra ateşini onun eski meydanında yaktı ve sokaklarını temizlemeye başladı.
+The § lit their fire on the old square of §, 1 year after it had been left, and began to clear its streets. ⇒ § halkı, §2 terk edildikten 1 yıl sonra ateşini onun eski meydanında yaktı ve sokaklarını temizlemeye başladı.
+the wells and the cut stones of the old town were still there ⇒ eski şehrin kuyuları ve yontma taşları hâlâ yerindeydi
+§ begins to look like a capital: § are what the court wants to see along the main street. ⇒ § bir başkente benzemeye başlıyor: saray, ana cadde boyunca §2 görmek istiyor.
+§ is known by its look: §, paved streets and a fountain on the square. ⇒ § görünüşüyle tanınıyor: §2, taş döşeli sokaklar ve meydanda bir çeşme.
+§ is known by its look: §, paved streets and a fountain on the square, the taste of the house of §. ⇒ § görünüşüyle tanınıyor: §2, taş döşeli sokaklar ve meydanda bir çeşme; hepsi §3 hanedanının zevki.
+Travellers know § from far off: §, § years of building for one court after another. ⇒ Yolcular §^i uzaktan tanır: §2; birbiri ardına gelen saraylar için §3 yıllık emek.
+houses of grey stone with slate roofs ⇒ arduvaz çatılı gri taş evler
+tall timber-framed houses with white walls ⇒ beyaz duvarlı, yüksek ahşap çatkılı evler
+brick walls and red tiled roofs ⇒ tuğla duvarlar ve kırmızı kiremit çatılar
+pale clay walls round shaded courts ⇒ gölgeli avluları saran soluk kerpiç duvarlar
+A town is built anew ⇒ Bir şehir yeniden kuruluyor
+A lost town lives again ⇒ Yitik bir şehir yeniden yaşıyor
+A capital finds its face ⇒ Bir başkent yüzünü buluyor
+The walls are carried further out ⇒ Surlar dışarı taşınıyor
+# the panel
+How the town has grown ⇒ Şehir nasıl büyüdü
+capital in § ⇒ başkent, §
+once a capital, in § ⇒ eski başkent, §
+grey stone ⇒ gri taş
+timber frames ⇒ ahşap çatkı
+red roofs ⇒ kırmızı çatılar
+pale clay ⇒ soluk kerpiç
+§ houses, § people ⇒ § ev, § kişi
+§ houses, § people, § ⇒ § ev, § kişi, §
+1 house, § people ⇒ 1 ev, § kişi
+1 house, § people, § ⇒ 1 ev, § kişi, §
+§ houses, 1 person ⇒ § ev, 1 kişi
+§ houses, 1 person, § ⇒ § ev, 1 kişi, §
+1 house, 1 person ⇒ 1 ev, 1 kişi
+1 house, 1 person, § ⇒ 1 ev, 1 kişi, §
+§ buildings ⇒ § yapı
+1 building ⇒ 1 yapı
+Living behind workshops ⇒ Atölye arkasında oturan
+Outside the wall ⇒ Surların dışında
+Since the great fire ⇒ Büyük yangından beri
+wide streets, tile and clay on the roofs ⇒ geniş caddeler, çatılarda kiremit ve kil
+wide streets ⇒ geniş caddeler
+Since the earthquake ⇒ Depremden beri
+low, braced houses; the broken ground is left alone ⇒ alçak, destekli evler; yarılan toprağa dokunulmuyor
+Moved to § ⇒ § üzerine taşındı
+Older than its people ⇒ Halkından daha eski
+built on the streets of a town left § years before ⇒ § yıl önce terk edilmiş bir şehrin sokakları üstüne kurulu
+built on the streets of a town left 1 year before ⇒ 1 yıl önce terk edilmiş bir şehrin sokakları üstüne kurulu
+Plan of the town ⇒ Şehrin planı
+Close the plan ⇒ Planı kapat
+Houses ⇒ Evler
+Huts of the poor ⇒ Yoksul kulübeleri
+Workshops ⇒ Atölyeler
+Soldiers ⇒ Askerler
+Temples ⇒ Tapınaklar
+Old wall ⇒ Eski sur
+Town quarters ⇒ Şehir mahalleleri
+The quarters of every town as they have come about: who lives where, and what is done there. ⇒ Her şehrin kendiliğinden oluşan mahalleleri: kim nerede yaşıyor, nerede ne yapılıyor.
+Cloister ⇒ Mabet Avlusu
