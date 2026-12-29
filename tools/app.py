@@ -10,6 +10,10 @@ for d,_,F in os.walk('dist'):
     for f in F:
         p=os.path.join(d,f);want[os.path.relpath(p,'dist')]=p
 want.pop('index.html')
+import sys;sys.path.insert(0,'tools');import pack_pics
+for n in pack_pics.nums(R('src/shell_head.html')):   # these go as bytes (pics_N), not as text
+    want.pop(f'assets_{n}.js',None);q=f'{O}/assets_{n}.js'
+    if os.path.exists(q):os.remove(q)
 for r,p in want.items():
     q=os.path.join(O,r);os.makedirs(os.path.dirname(q),exist_ok=True)
     if not os.path.exists(q) or os.path.getmtime(q)<os.path.getmtime(p) or os.path.getsize(q)!=os.path.getsize(p):shutil.copy2(p,q)
