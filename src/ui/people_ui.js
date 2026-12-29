@@ -13,7 +13,7 @@ civTab.render=pn=>{
   const list=el('div','tribes');
   if(!Folk.tribes||!Folk.tribes.size)list.append(el('div','dim',wn?wn+' wanderers live in this world. No tribe has formed yet.':'No people live in this world yet. Choose Place humans and tap the land.'));
   else{if(wn)list.append(el('div','dim',wn+' wanderers have no tribe yet.'));for(const t of Folk.tribes.values()){const b=el('button','tribe');const ch=Folk.byId.get(t.chief);
-    b.innerHTML='<i style="background:'+t.color+'"></i><b>'+t.name+'</b><span>'+t.members.size+' people, '+Settle.kindLabel(t).toLowerCase()+', '+ERAS[t.era||1].name.replace(' age','').toLowerCase()+', '+(ch?'chief '+ch.name:'no chief')+'</span>';b.onclick=()=>{PeopleUI.tribe(t.id);cam.tx=t.camp.x*W.K;cam.ty=t.camp.y*W.K;cam.tz=Math.max(cam.tz,24/W.K)};list.append(b)}}
+    b.innerHTML='<i style="background:'+t.color+'"></i><b>'+t.name+'</b><span>'+t.members.size+' people, '+Settle.kindLabel(t).toLowerCase()+', '+Antiquity.label(t).replace(' age','').toLowerCase()+', '+(ch?'chief '+ch.name:'no chief')+'</span>';b.onclick=()=>{PeopleUI.tribe(t.id);cam.tx=t.camp.x*W.K;cam.ty=t.camp.y*W.K;cam.tz=Math.max(cam.tz,24/W.K)};list.append(b)}}
   const row=el('div','row');const hb=el('button','chip','Chronicle');hb.onclick=()=>PeopleUI.chronicle();const wh=el('button','chip','History of the world');wh.onclick=()=>HistoryUI.toggle();row.append(hb,wh);
   pn.append(cnt,list,row);
 };
@@ -96,7 +96,7 @@ const PeopleUI={
     const kills=Object.entries(t.stats.kills).map(([k,v])=>v+' '+(DV.species[k]?.name||k).toLowerCase()).join(', ')||'none yet',def=Object.entries(t.stats.defended||{}).map(([k,v])=>v+' '+(DV.species[k]?.name||k).toLowerCase()).join(', ');
     const words=['water','fire','river','mountain','deer','wolf','chief','spirit','sun','moon','mother','home'].map(w=>'<span>'+w+'</span><b>'+L.lex[w]+'</b>').join('');
     box.innerHTML='<div class="row"><i class="dot" style="background:'+t.color+'"></i><b class="tt">'+t.name+'</b><button class="chip" onclick="Almanac.bk={k:\'peoples\',id:'+t.id+'};Almanac.open(\'book\')">History</button><button class="chip" data-k="tclose">Close</button></div>'+
-      '<div class="sub">"'+t.meaning+'" &middot; '+ERAS[t.era||1].name+' &middot; founded '+Math.max(0,Folk.year()-Math.floor(t.founded/YEAR)-1)+' years ago'+(t.parent?' (split from an older tribe)':'')+'</div>'+
+      '<div class="sub">"'+t.meaning+'" &middot; '+Antiquity.label(t)+' &middot; founded '+Math.max(0,Folk.year()-Math.floor(t.founded/YEAR)-1)+' years ago'+(t.parent?' (split from an older tribe)':'')+'</div>'+
       '<div class="kv"><span>People</span><b>'+ppl.length+': '+['hunter','gatherer','fisher','farmer','herder','builder','woodcutter','toolmaker','soldier','elder'].filter(r=>cnt(r)).map(r=>cnt(r)+' '+ROLE_NAME[r].toLowerCase()+(cnt(r)>1?'s':'')).join(', ')+', '+(cnt('child')+cnt('infant'))+' children</b>'+
       (t.dogs&&Encounters.dogs(t)?'<span>Dogs</span><b>'+Encounters.dogs(t)+'</b>':'')+(t.foe?'<span>Hunting</span><b style="color:#ff9f6a">'+t.foe.name+', the '+t.foe.sp+' that killed '+t.foe.names.slice(-3).join(', ')+'</b>':'')+'<span>Chief</span><b>'+(ch?this.who(ch.id)+' ('+Math.floor(ch.age)+')':'none')+'</b><span>Shaman</span><b>'+(sh?this.who(sh.id):'none')+'</b>'+
       '<span>Camp</span><b>'+t.camp.name+' ('+t.camp.feature+', '+HAB[Env.hk[Eco.idx(t.camp)]]+')</b>'+
@@ -208,7 +208,7 @@ const PeopleUI={
     const chip=T=>{const m=M[T.id];return'<i class="tk" title="'+T.desc+(m&&m.at?' &middot; year '+Folk.year(m.at)+(m.how==='learned'?', taught by the '+m.from:m.how==='inherited'?', from the '+m.from:''):'')+'">'+T.name+'</i>'};
     const next=all.filter(T=>!K[T.id]&&!open.includes(T)&&T.era<=Math.max(2,(t.era||1)+1)).slice(0,5);
     const g=Tech.grade(t),tg=t.tg||0,tc=cur&&Tech.teacher(t,cur.id);
-    return'<div class="sec">Knowledge</div><div class="kv"><span>Age</span><b>'+ERAS[t.era||1].name+(t.eraAt?' since year '+Folk.year(t.eraAt):'')+'</b>'+
+    return'<div class="sec">Knowledge</div><div class="kv"><span>Age</span><b>'+Antiquity.label(t)+(t.eraAt?' since year '+Folk.year(Antiquity.in(t)?t.anc:t.eraAt):'')+'</b>'+(typeof East!=='undefined'&&East.is(t)?'<span>Builds</span><b>in the manner of the east</b>':'')+
       '<span>Lore</span><b>'+((t.lore||0)*4).toFixed(1)+' a day'+(K.writing?' (with writing)':'')+'</b>'+
       (cur?'<span>Working out</span><b>'+cur.name+' <span class="prog"><i style="width:'+pct(cur)+'%"></i></span> '+pct(cur)+'%'+(tc?' <span>(learning from the '+tc.name+')</span>':'')+'</b>':'')+
       (open.filter(T=>T!==cur).length?'<span>Also learning</span><b>'+open.filter(T=>T!==cur).map(T=>T.name+' '+pct(T)+'%').join(', ')+'</b>':'')+

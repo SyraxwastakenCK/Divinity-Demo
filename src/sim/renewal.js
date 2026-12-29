@@ -24,7 +24,7 @@ const Renewal={off:0,D:-1e9,SPAN:10,go:0,stats:{begun:0,poor:0,held:0,narrow:0},
     const i=Eco.idx(t.camp),T=Env.temp(i,true),h=HAB[Env.hk[i]];return(T<.3?['pit_dwelling','hide_longhouse','log_house']:h==='wetland'||Settle.wetNear(t.camp)>=6?['stilt_house','daub_house']:h==='desert'||h==='savanna'||T>.74?['round_mud_hut','daub_house','cottage']:['daub_house','thatch_lodge','round_mud_hut','two_storey_hut','hut_compound','timber_house']).sort((a,b)=>c(a)-c(b))},
   /* what is in store, with two fifths of the old house */
   can(t,kind,old){const c=SHELTER[kind].cost||{},o=Settle.def(old).cost||{};for(const k in c)if(c[k]>(t.res[k]||0)+(o[k]||0)*.4+.5)return false;return true},
-  day(t){if(!Roofs.set(t)||(t.era||1)<2||!t.members.size)return;const M=Settle.of(t),e=t.era,O=M.filter(b=>this.old(b,t));let R=t.renew;
+  day(t){if(!Roofs.set(t)||(t.era||1)<2||!t.members.size)return;const M=Settle.of(t),e=typeof Antiquity!=='undefined'?Antiquity.stage(t):t.era,O=M.filter(b=>this.old(b,t));let R=t.renew;
     if(!R||R.e!==e)R=t.renew={e,at:W.time,n0:O.length,k:0,f:0};const X=O.length>2?[]:M.filter(b=>this.home(b)&&this.SHY.test(b.kind)&&b.hh&&(b.hh.w||0)>=.3);if(!O.length){if(R.f===1&&!M.some(b=>b.from&&!b.done)){R.f=2;Folk.event(t,'No house of an older age stands in '+t.camp.name+' any more.','building')}if(!X.length||(t.homeless||0)>t.members.size*.06)return}
     const U=Urban.of(t),L=(U.own||[]).map(id=>Settle.byId.get(id)).filter(b=>b&&!b.done&&!b.gone),mine=L.filter(b=>b.from).length,H=M.filter(b=>this.home(b)).length;
     if(O.length&&R.k>=Math.ceil(Math.max(R.n0,O.length)*Math.min(1,((W.time-R.at)/YEAR+.4)/this.SPAN))&&W.time-R.at<YEAR*this.SPAN||mine>=Math.min(4,Math.ceil(H/14)))return;

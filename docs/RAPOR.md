@@ -176,6 +176,9 @@ Asıl sorun bağlantıydı:
 | İstek üzerine | Arayüz: "şu an olanlar" mühürleri, saklanan bildirimler, telefonda daha hafif ekran, almanakta bütün sayfaların listesi | `hud_now.js` |
 | İstek üzerine | Kutsal hayvanlar ve dev yaratıklar yaşlılıktan ölmez | `holy.js`, `ecosystem.js` |
 
+### Doğu ve batı, İlk Çağ
+Çöl dışında bir yerleşimin görünüşünü yeri belirler: dünyanın doğusundakiler ve onlara yakın olanlar Asya yapıları, batıdakiler batı yapıları kurar. Yazıyı ve maden eritmeyi bilen köy İlk Çağ'a girer; bu, Geç Taş Çağı ile Erken Ortaçağ arasındaki basamaktır. Doğulu halkların bu çağa ait üç ev türü vardır.
+
 ## 3. Bağlantı yerleri
 
 Tarih yalnız okunmaz, dünyayı da etkiler:

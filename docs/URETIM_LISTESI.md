@@ -9,10 +9,10 @@ Her sayfa için: **ortak metin + o sayfanın satırı**. İkisini birleştirip y
 |---|---|---|---|---|
 | Avrupa | tamam (son yolladığın evlerle) | **yok** | az (4 ev) | iyi (14 ev, dükkân, kale) |
 | Çöl | tamam | **yok** | evler var, iş yerleri az | evler iyi, iş yerleri az |
-| Asya | **yok** | **yok** | **yok** | **yok** |
+| Asya | tamam (A1, A2) | tamam (A3–A5) | tamam (A6, A7) | A8, A9 tamam; **A10 eksik** |
 
-İlk Çağ (Roma, Yunan, Mısır, Mezopotamya, Han dönemi) oyunda henüz bir çağ olarak bulunmuyor. Bu resimler gelince
-Geç Taş Çağı ile Erken Ortaçağ arasına yeni çağ olarak eklerim.
+İlk Çağ artık oyunda bir çağ. Doğudaki halklar kendi evlerini kuruyor; Avrupa ve çöl, sayfaları gelene kadar Geç Taş Çağı evlerinde
+yaşıyor. **Bekleyenler:** A10, Avrupa ve çöl İlk Çağ sayfaları, S1–S4 surları (Asya surları ve insanları yolda).
 
 ## Kurallar
 
@@ -36,7 +36,7 @@ Buildings are separate, well spaced, not touching, fully inside the frame, all a
 rich detail, no modern objects. Historically accurate. The sheet shows:
 ```
 
-## 1. Öncelik – Asya (10 sayfa): oyunda hiç yok
+## 1. Öncelik – Asya (10 sayfa): A1–A9 oyunda, yalnız A10 eksik
 
 - **A1 İlkel çağ evleri:** `8 East Asian Neolithic dwellings: round pit house with thatched cone roof, square pit house with deep eaves, bamboo hut on stilts, woven bamboo hut, bark and reed hut, rammed earth round house, felt yurt of the steppe, long house on stilts`
 - **A2 İlkel çağ iş yerleri ve kutsal yer:** `7 East Asian Neolithic structures: raised rice granary on stilts, open pottery kiln, fish drying shelter, wooden pig pen, standing stone altar, wooden spirit gate with straw rope, chief's large thatched hall`
@@ -83,5 +83,5 @@ closed gate, the same gatehouse with open gate. Style:
 
 ## Sıra
 
-Toplam 24 sayfa. Hepsini birden yapma: önce **A1, A3, A6, A8** (Asya evleri) gelsin. Onları oyuna koyar, açı ve boyutu birlikte
+Toplam 24 sayfa. A1–A9 geldi ve oyunda. İlk plan şuydu: önce **A1, A3, A6, A8** (Asya evleri) gelsin. Onları oyuna koyar, açı ve boyutu birlikte
 görürüz, sonra kalanı aynı ayarla üretirsin. Yanlış açıyla 24 sayfa üretmekten korur.
