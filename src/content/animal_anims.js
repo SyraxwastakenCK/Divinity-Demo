@@ -1,0 +1,7 @@
+/* ---- src/content/animal_anims.js ---- */
+/* Written by tools/cameltool.py: frame-by-frame animal animations (the camel). px = height of the standing animal
+   in sprite px; seq: n frames of fw x fh in one strip (assets/animals/<id>_<seq>.png), anchor ax/ay (the feet), fps,
+   loop (0 = played once, a transition: settling down, waking up, lowering the head, raising it); carcass stages. */
+const ANIMAL_ANIMS={camel:{"seq": {"idle": {"n": 6, "fw": 218, "fh": 180, "ax": 0.4884, "ay": 0.9556, "fps": 5, "loop": 1}, "walk": {"n": 8, "fw": 189, "fh": 166, "ax": 0.4675, "ay": 0.9518, "fps": 10, "loop": 1}, "run": {"n": 6, "fw": 226, "fh": 179, "ax": 0.5383, "ay": 0.9553, "fps": 12, "loop": 1}, "settle": {"n": 6, "fw": 246, "fh": 183, "ax": 0.4767, "ay": 0.9563, "fps": 9, "loop": 0}, "sleep": {"n": 6, "fw": 218, "fh": 131, "ax": 0.4002, "ay": 0.9389, "fps": 3, "loop": 1}, "wake": {"n": 6, "fw": 247, "fh": 182, "ax": 0.4715, "ay": 0.956, "fps": 9, "loop": 0}, "lower": {"n": 6, "fw": 230, "fh": 188, "ax": 0.4271, "ay": 0.9574, "fps": 10, "loop": 0}, "graze": {"n": 6, "fw": 207, "fh": 186, "ax": 0.3534, "ay": 0.957, "fps": 5, "loop": 1}, "raise": {"n": 6, "fw": 233, "fh": 188, "ax": 0.433, "ay": 0.9574, "fps": 9, "loop": 0}}, "carcass": [{"id": "fresh", "w": 233, "h": 110, "ax": 0.5, "ay": 0.62}, {"id": "scavenged", "w": 233, "h": 109, "ax": 0.5, "ay": 0.62}, {"id": "decayed", "w": 233, "h": 99, "ax": 0.5, "ay": 0.62}, {"id": "bones", "w": 230, "h": 98, "ax": 0.5, "ay": 0.62}], "px": 167}};
+
+;

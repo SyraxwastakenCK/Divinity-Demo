@@ -1,0 +1,35 @@
+/* ---- src/sim/scripture_retone.js ---- */
+'use strict';
+/* A Book that was written in the older wording is told in the new one (content/scripture_verse.js). Every verse is laid against the older lines (SCR_V2); the one it was made
+   of tells what stands in its holes, and with that the new line of the same kind is filled. Nothing is read from the chronicle for it, no event is lost and no number changes.
+   A verse that no line knows stays as it is. */
+{const X=q=>q.replace(/[.*+?^$()|[\]\\]/g,'\\$&'),V=SCR_V2,ALT=o=>[...new Set(Object.values(o))].sort((a,b)=>b.length-a.length).map(X).join('|'),flip=(A,B)=>{const M={};for(const k in A)M[A[k]]=B[k]||A[k];return M};
+let T=null,WHY,GOAL,READ;
+const DIED='old and full of years|of a sickness|by the sword|in a time of hunger|in giving life';
+/* a line -> what it looks like when it is filled */
+const look=(t,tb)=>{tb=tb||V;const H=[],key=h=>h==='Wn'?'w':h==='L'||h==='R'?h:h.toLowerCase();let q=X(t).replace(/ \{bel\}/g,'(?: {bel})?').replace(/, \{(why|goal|tw|died)\},?/g,'(?:, {$1})?,?').replace(/\{par\}/g,'(?:{par})?');
+  q=q.replace(/\{(\w+)\}/g,(m,h)=>{const l=key(h),i=H.indexOf(l);if(i>=0)return'\\'+(i+1);H.push(l);return l==='why'?'('+ALT(tb.why)+')':l==='goal'?'('+ALT(tb.goal)+')':l==='tw'?'(for [^.]+?)':l==='died'?'('+DIED+')':l==='bel'?'((?:Few|Many|And the people) believed it\\.)':l==='par'?'(, the child of [^.;,]+)':l==='y'?'(in the [\\w -]+? year of the world|before the years were counted)':/^r2?$/.test(l)?'([^.]+\\.)':l==='txt'?'([^]+?)':'((?:(?!\\. )[^])+?)'});
+  /* the longest piece without a hole: what does not hold it needs no closer look */
+  const L=t.split(/, \{(?:why|goal|tw|died)\},?|\{\w+\}/).sort((a,b)=>b.length-a.length)[0].replace(/^\W*\w/,'');return{re:new RegExp('^'+q+'$','i'),H,L,txt:/\{txt\}/.test(t)}};
+const make=()=>{T=[];WHY=flip(V.why,SCR_WHY);GOAL=flip(V.goal,SCR_GOAL);READ={};for(const k in V.read)V.read[k].forEach((s,i)=>READ[s]=SCR_READ[k][i]||s);
+  const put=(A,N)=>{if(A&&N&&N.length)A.forEach((t,i)=>{const o=look(t);o.N=N;o.i=i;T.push(o)})};
+  for(const k in V.S)if(k!=='n_deed')put(V.S[k],SCR[k]);for(const k in V.M){put(V.M[k],SCR_MANY[k]&&SCR_MANY[k].t);put(V.D[k],SCR_MANY[k]&&SCR_MANY[k].d)}for(const k in V.hand)put(V.hand[k],SCR_HAND[k]);for(const k in V.age)put(V.age[k],SCR_AGE[k]);for(const k in V.age2)put(V.age2[k],SCR_AGE2[k]);
+  put(V.app,SCR_APP);put(V.appd,SCR_APPD);const C=V.create,D=SCR_CREATE;for(const k of['head','green','nowild','first','first1'])put(C[k],D[k]);for(const k in C.land)put([C.land[k]],[D.land[k]]);put(['{A} were among the first, and no one was before them to teach them.'],SCR.p_first);
+  T.sort((a,b)=>a.txt-b.txt||b.L.length-a.L.length)};
+const holes=(o,m)=>{const O={};o.H.forEach((h,i)=>{let v=m[i+1];if(v==null)return;if(h!=='txt')v=v.replace(/^And /,'');if(h==='why')v=WHY[v]||v;else if(h==='goal')v=GOAL[v]||v;else if(/^r2?$/.test(h))v=READ[v]||v;else if(/^(a|b|b2|x|x2|L|R)$/.test(h))v=v.replace(/^(The|An?) /,q=>q.toLowerCase());else if(/^(y|n|s|h|field2?)$/.test(h))v=v[0].toLowerCase()+v.slice(1);O[h]=v});if(O.w)O.Wn=O.w;if(O.field2)O.field=O.field2;else if(O.field)O.field2=Scripture.up(O.field);return O};
+/* one or several sentences -> the same in the new words; '' if no line knows them */
+const known=(x,txt,taken)=>{for(const o of T){if(o.txt!==txt||!x.includes(o.L))continue;const m=o.re.exec(x);if(!m)continue;const O=holes(o,m);let one='';for(let j=0;j<o.N.length;j++){const s=Scripture.fill(o.N[(o.i+j)%o.N.length],O);if(!s)continue;if(!taken||!taken(s))return s;one=one||s}if(one)return one}return''};
+/* the lines in use, to know again of what kind a verse is and what stands in its holes: [[kind, holes], ...], one for each thing the verse tells; [] if no line knows it */
+let U=null;const NOW={why:SCR_WHY,goal:SCR_GOAL};
+const lines=()=>{U=[];const put=(k,A)=>{for(const t of A||[]){const o=look(t,NOW);o.k=k;U.push(o)}};for(const k in SCR)if(k!=='n_deed'&&!/^h_/.test(k))put(k,SCR[k]);for(const k in SCR_MANY)if(k!=='hand'){put(k,SCR_MANY[k].t);put('disdead',SCR_MANY[k].d)}put('disdead',SCR_APPD);put('app',SCR_APP);for(const k in SCR_HAND)put('h_'+k,SCR_HAND[k]);for(const k in SCR_AGE)put('age_'+k,SCR_AGE[k]);U.sort((a,b)=>a.txt-b.txt||b.L.length-a.L.length)};
+const one=(x,txt)=>{for(const o of U){if(o.txt!==txt||!x.includes(o.L))continue;const m=o.re.exec(x);if(m){const O={};o.H.forEach((h,i)=>{if(m[i+1]!=null)O[h]=m[i+1]});return[o.k,O]}}return null};
+Object.assign(Scripture,{
+  know(x){if(!U)lines();const w=one(x,false);if(w)return[w];const S=(x.match(/[^.!?]+[.!?]+["”’]?/g)||[x]).map(q=>q.trim()),n=S.length,R=[];for(let i=0;i<n;){let r=null,j=n;for(;j>i&&!r;j--)if(j-i<n)r=one(S.slice(i,j).join(' '),false);if(!r)for(j=n;j>i&&!r;j--)r=one(S.slice(i,j).join(' '),true);if(r){R.push(r);i=j+1}else i++}return R},
+  /* a line that was told twice into itself ('were blessed, and were blessed') is made whole again */
+  whole(x){for(let i=0;i<4;i++){const y=x.replace(/;;/g,';').replace(/\b(?!had |that )([a-z]{3,}) \1\b/g,'$1').replace(/(,? (?:and |upon |from |by |in )?[a-z][a-z ’]{8,60})\1(?=[,.;: ])/g,'$1').replace(/((?:, |; | and |^And )(?:and )?[a-z]+)((?:, | )and [a-z]+)\2(?=[, ])/g,'$1$2').replace(/\b([a-z]+(?: [a-z]+){0,5}), and \1(?=, )/g,'$1');if(y===x)break;x=y}return x},
+  retell1(x,taken){if(!T)make();if(!U)lines();if(one(x,false))return'';/* it is in the new words already */const w=known(x,false,taken);if(w)return w;const S=(x.match(/[^.!?]+[.!?]+["”’]?/g)||[x]).map(q=>q.trim()),n=S.length;let out=[],ok=0;for(let i=0;i<n;){let s='',j=n;for(;j>i&&!s;j--)if(j-i<n)s=known(S.slice(i,j).join(' '),false,taken);if(!s)for(j=n;j>i&&!s;j--)s=known(S.slice(i,j).join(' '),true,taken);if(s){out.push(s);ok=1;i=j+1}else out.push(S[i++])}return ok?out.join(' '):''},
+  retone(){let n=0,k=0;for(const c of this.C)for(const v of c.V){const has=s=>c.V.some(q=>q!==v&&q.x===s);/* two slips of the older Book: a full stop too many, and a people that shrank from thirty and more to thirty and more */if(c.key[0]==='n')v.x=v.x.replace(/the people (grew|shrank) from [^,.]+? to [^,.]+?(?=,| and (?:a|one|they|three|two|\w+) |\.)/,(m,g)=>g==='grew'?'the people grew':'the people grew fewer').replace(/\.\.$/,'.');v.x=this.whole(v.x);n++;const M=v.m&&SCR_MANY[v.k];let x='';if(M&&M.app&&v.o&&v.o.x0){v.o.x0=this.retell1(v.o.x0)||v.o.x0;x=v.ti!=null?this.retell(v,v.k,M):''}else if(M&&v.ti!=null)x=this.retell(v,v.k,M);x=x||this.retell1(v.x,has);x=x&&this.whole(x);if(x&&!has(x)){v.x=x;k++}}
+    for(const c of this.C){      const A=V.amen[c.b],i=A&&c.am?A.indexOf(c.am):-1;if(i>=0)c.am=SCR_AMEN[c.b][i%SCR_AMEN[c.b].length];
+      if(c.ps)for(const[j,P]of(V.psalm[c.b]||[]).entries()){if(P[0]!==c.ps[0]&&!/\{/.test(P[0])||P.length!==c.ps.length)continue;let O={},ok=1;P.forEach((t,l)=>{const o=look(t),m=o.re.exec(c.ps[l]);if(m)Object.assign(O,holes(o,m));else ok=0});if(!ok)continue;const L=SCR_PSALM[c.b][j].map(s=>this.fill(s,O));if(L.every(Boolean))c.ps=L;break}}
+    T=null;U=null;this.toned=[k,n];return k},
+});}

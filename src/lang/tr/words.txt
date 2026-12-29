@@ -1,0 +1,452 @@
+After ⇒ Sonra
+Agronomy ⇒ Tarım bilimi
+Alehouse ⇒ Birahane
+Alliance ⇒ İttifak
+Anatomy ⇒ Anatomi
+Angry ⇒ Öfkeli
+Antibiotics ⇒ Antibiyotikler
+Apprentices ⇒ Çıraklar
+Architects ⇒ Mimarlar
+Arctic Fox ⇒ Kutup tilkisi
+Arctic Wolf ⇒ Kutup kurdu
+Artist ⇒ Sanatçı
+Astronomy ⇒ Gök bilimi
+Autosave ⇒ Otomatik kayıt
+Badger ⇒ Porsuk
+Bakehouse ⇒ Fırın
+Band ⇒ Oba
+Bank ⇒ Banka
+Banking ⇒ Bankacılık
+Barrenness ⇒ Kısırlık
+Baths ⇒ Hamam
+Bazaar ⇒ Çarşı
+Beasts ⇒ Yaratıklar
+Beautiful ⇒ Güzel
+Beds ⇒ Yataklar
+Before ⇒ Önce
+Benevolent ⇒ İyiliksever
+Betrayals ⇒ İhanetler
+Biological ⇒ Canlılar
+Black Bear ⇒ Kara ayı
+Blight ⇒ Ekin hastalığı
+Bloc ⇒ Blok
+Books ⇒ Kitaplar
+Border Settlement ⇒ Sınır anlaşması
+Born ⇒ Doğan
+Broken ⇒ Bozulan
+Brown Bear ⇒ Boz ayı
+Burned ⇒ Yanan
+Calamities ⇒ Felaketler
+Camp ⇒ Kamp
+Captives ⇒ Tutsaklar
+Care ⇒ Bakım
+Castle ⇒ Kale
+Cave ⇒ Mağara
+Chaos ⇒ Kaos
+Chiefdom ⇒ Reislik
+Civilization ⇒ Uygarlık
+Claim ⇒ Hak iddiası
+Claims ⇒ Hak iddiaları
+Cleanliness ⇒ Temizlik
+Cleansing ⇒ Arındırma
+Clear ⇒ Açık
+Climate ⇒ İklim
+Closed ⇒ Kapalı
+Clouds ⇒ Bulutlar
+Cloudy ⇒ Bulutlu
+Coinage ⇒ Para basımı
+Collapse ⇒ Çöküş
+Commanders ⇒ Komutanlar
+Confederation ⇒ Konfederasyon
+Cooperage ⇒ Fıçı atölyesi
+Copied ⇒ Kopyalandı
+Cosmic ⇒ Gökten gelen
+Cottage ⇒ Kır evi
+Cow ⇒ İnek
+Crafts ⇒ Zanaatlar
+Creation ⇒ Yaratılış
+Crimes ⇒ Suçlar
+Crisis ⇒ Bunalım
+Culture ⇒ Kültür
+Curfew ⇒ Sokağa çıkma yasağı
+Curses ⇒ Lanetler
+Custom ⇒ Âdet
+Customs ⇒ Âdetler
+Darkness ⇒ Karanlık
+Dead ⇒ Ölü
+Dear ⇒ Pahalı
+Deaths ⇒ Ölümler
+Decline ⇒ Gerileme
+Deer ⇒ Geyik
+Defensive Alliance ⇒ Savunma ittifakı
+Democracy ⇒ Demokrasi
+Desert Jerboa ⇒ Çöl araptavşanı
+Desert Lizard ⇒ Çöl kertenkelesi
+Destruction ⇒ Yıkım
+Devotion ⇒ Bağlılık
+Died ⇒ Ölen
+Diplomacy ⇒ Diplomasi
+Diplomats ⇒ Diplomatlar
+Disaster ⇒ Afet
+Disasters ⇒ Afetler
+Discovery ⇒ Keşif
+Distant ⇒ Uzak
+Divine Powers ⇒ İlahi güçler
+Dog ⇒ Köpek
+Domestic Pig ⇒ Evcil domuz
+Done ⇒ Bitti
+Doom ⇒ Kıyamet
+Drag ⇒ Sürükle
+Dread ⇒ Dehşet
+Dress ⇒ Giysi
+Drinking ⇒ Su içiyor
+Dromedary Camel ⇒ Tek hörgüçlü deve
+Duty ⇒ Görev
+Dynasty ⇒ Hanedan
+Early Medieval ⇒ Erken Orta Çağ
+Early Modern ⇒ Erken Yeni Çağ
+Earthquake ⇒ Deprem
+Eating ⇒ Yiyor
+Economy ⇒ Ekonomi
+Edicts ⇒ Fermanlar
+Eldermoss ⇒ Ulu Yosun
+Electricity ⇒ Elektrik
+Embassy ⇒ Elçilik
+Ended ⇒ Sona eren
+Enemies ⇒ Düşmanlar
+Energy ⇒ Enerji
+Engineering ⇒ Mühendislik
+Envoy ⇒ Elçi
+Eruption ⇒ Patlama
+Events ⇒ Olaylar
+Everything ⇒ Her şey
+Exploration ⇒ Keşif
+Explorer ⇒ Kâşif
+Explorers ⇒ Kâşifler
+Factories ⇒ Fabrikalar
+Factory ⇒ Fabrika
+Faiths ⇒ Dinler
+Fame ⇒ Ün
+Famine ⇒ Kıtlık
+Famines ⇒ Kıtlıklar
+Farmer ⇒ Çiftçi
+Farming ⇒ Çiftçilik
+Farmstead ⇒ Çiftlik
+Feasts ⇒ Şölenler
+Fed ⇒ Tokluk
+Fennec Fox ⇒ Çöl tilkisi
+Fertility ⇒ Verimlilik
+Festivals ⇒ Şenlikler
+Field ⇒ Tarla
+Fights ⇒ Çarpışmalar
+Firsts ⇒ İlkler
+Flood ⇒ Sel
+Follow ⇒ Takip et
+Footbridge ⇒ Yaya köprüsü
+Forest ⇒ Orman
+Founder ⇒ Kurucu
+Founders ⇒ Kurucular
+Frontier ⇒ Uç bölge
+Frost ⇒ Don
+Gaol ⇒ Zindan
+Gatherer ⇒ Toplayıcı
+Gentle ⇒ Yumuşak
+Go ⇒ Git
+God ⇒ Tanrı
+Golden Eagle ⇒ Kaya kartalı
+Good ⇒ İyi
+Grand Offering Shrine ⇒ Büyük adak sunağı
+Grand Sun Sanctuary ⇒ Büyük güneş tapınağı
+Grassland ⇒ Çayır
+Gray Wolf ⇒ Bozkurt
+Griffon Vulture ⇒ Kızıl akbaba
+Guarantee ⇒ Güvence
+Guard ⇒ Koruma
+Guildhall ⇒ Lonca konağı
+Hail ⇒ Dolu
+Harsh ⇒ Sert
+Heal ⇒ İyileştir
+Health ⇒ Sağlık
+Hedgehog ⇒ Kirpi
+Herder ⇒ Çoban
+Herding ⇒ Çobanlık
+Hero ⇒ Kahraman
+Heroes ⇒ Kahramanlar
+High ⇒ Yüksek
+Homes ⇒ Yurtlar
+Hope ⇒ Umut
+Hospital ⇒ Hastane
+Households ⇒ Haneler
+Hunter ⇒ Avcı
+Ice ⇒ Buz
+Important ⇒ Önemli
+Industrial ⇒ Sanayi Çağı
+Infant ⇒ Bebek
+Infirmary ⇒ Revir
+Inn ⇒ Han
+Inspect ⇒ İncele
+Inspiration ⇒ Esin
+Inspired ⇒ Esinli
+Irrigation ⇒ Sulama
+Journeys ⇒ Yolculuklar
+Justice ⇒ Adalet
+Keep ⇒ Sakla
+Kind ⇒ Tür
+Knowledge ⇒ Bilgi
+Landslide ⇒ Heyelan
+Language ⇒ Dil
+Large ⇒ Büyük
+Late Primitive ⇒ Geç İlkel Çağ
+Laws ⇒ Yasalar
+Learning ⇒ Öğrenme
+Leisure ⇒ Boş zaman
+Lessons ⇒ Dersler
+Library ⇒ Kütüphane
+Lighthouse ⇒ Deniz feneri
+Lightning ⇒ Yıldırım
+Listen ⇒ Dinle
+Living ⇒ Yaşayan
+Lore ⇒ Bilgelik
+Love ⇒ Sevgi
+Lower ⇒ Alçalt
+Major ⇒ Büyük
+Mansion ⇒ Konak
+Mapped ⇒ Haritada
+Maps ⇒ Haritalar
+Marks ⇒ İşaretler
+Marriage ⇒ Evlilik
+Masters ⇒ Ustalar
+Mathematics ⇒ Matematik
+Measured ⇒ Ölçülen
+Medieval ⇒ Orta Çağ
+Merchant ⇒ Tüccar
+Merciless ⇒ Acımasız
+Midden ⇒ Çöplük
+Migration ⇒ Göç
+Military ⇒ Askeri
+Milling ⇒ Değirmencilik
+Mind ⇒ Zihin
+Misfortune ⇒ Uğursuzluk
+Modern ⇒ Modern Çağ
+Mood ⇒ Ruh hali
+Moods ⇒ Ruh halleri
+More ⇒ Daha
+Mountain Goat ⇒ Dağ keçisi
+Mountains ⇒ Dağlar
+Music ⇒ Müzik
+Muster ⇒ Toplanma
+Names ⇒ Adlar
+Navigation ⇒ Seyir
+Notable ⇒ Kayda değer
+Observatory ⇒ Gözlemevi
+Off ⇒ Kapalı
+Oligarchy ⇒ Oligarşi
+Open Borders ⇒ Açık sınırlar
+Open the Book ⇒ Kitabı aç
+Order ⇒ Düzen
+Outlaws ⇒ Haydutlar
+Pay ⇒ Ücret
+Peoples ⇒ Halklar
+Person ⇒ Kişi
+Philosophy ⇒ Felsefe
+Pirates ⇒ Korsanlar
+Place ⇒ Yer
+Plague ⇒ Veba
+Playing ⇒ Oynuyor
+Politics ⇒ Siyaset
+Pottery ⇒ Çömlekçilik
+Primitive ⇒ İlkel
+Property ⇒ Mülkiyet
+Protection ⇒ Koruma
+Protective ⇒ Koruyucu
+Quiet ⇒ Sakin
+Raccoon ⇒ Rakun
+Railways ⇒ Demiryolları
+Rain ⇒ Yağmur
+Rainbow ⇒ Gökkuşağı
+Raise ⇒ Yükselt
+Rank ⇒ Yeri
+Rationing ⇒ Karne
+Realms ⇒ Ülkeler
+Red Fox ⇒ Kızıl tilki
+Region ⇒ Bölge
+Regrowth ⇒ Yeniden büyüme
+Relations ⇒ İlişkiler
+Religious ⇒ Dinî
+Renaissance ⇒ Rönesans
+Renewal ⇒ Yenilenme
+Rivals ⇒ Rakipler
+Robbed ⇒ Soyuldu
+Roofs ⇒ Çatılar
+Rootwalker ⇒ Kökyürür
+Rose ⇒ Yükselen
+Rulers ⇒ Yöneticiler
+Saddled Horse ⇒ Eyerli at
+Safety ⇒ Güvenlik
+Sandstorm ⇒ Kum fırtınası
+Scholar ⇒ Bilgin
+Scouts ⇒ Keşifçiler
+Seafaring ⇒ Denizcilik
+Seasons ⇒ Mevsimler
+Sent ⇒ Gönderilen
+Settlement ⇒ Yerleşim
+Settlements ⇒ Yerleşimler
+Sheep ⇒ Koyun
+Shipbuilding ⇒ Gemi yapımı
+Shipyard ⇒ Tersane
+Sickness ⇒ Hastalık
+Silent ⇒ Sessiz
+Since ⇒ O zamandan beri
+Sleeping ⇒ Uyuyor
+Slow ⇒ Yavaş
+Smokehouse ⇒ Tütsü evi
+Smooth ⇒ Düzelt
+Snares ⇒ Tuzaklar
+Snow ⇒ Kar
+Society ⇒ Toplum
+Sorrow ⇒ Keder
+Species ⇒ Türler
+Spirit ⇒ Ruh
+Spotted Horse ⇒ Benekli at
+Squirrel ⇒ Sincap
+Starfall Sanctuary ⇒ Yıldızdüşen tapınağı
+State ⇒ Durum
+Storyteller ⇒ Anlatıcı
+Strife ⇒ Çekişme
+Suits ⇒ Davalar
+Tannery ⇒ Tabakhane
+Tears ⇒ Gözyaşı
+Terms ⇒ Koşullar
+Terrain ⇒ Arazi
+Theatre ⇒ Tiyatro
+Time ⇒ Zaman
+Together ⇒ Birlikte
+Tongue ⇒ Dil
+Torches ⇒ Meşaleler
+Towns ⇒ Kasabalar
+Trade Agreement ⇒ Ticaret Anlaşması
+Traditions ⇒ Gelenekler
+Tragedy ⇒ Trajedi
+Treasury ⇒ Hazine
+Treaty ⇒ Antlaşma
+Trees ⇒ Ağaçlar
+Universities ⇒ Üniversiteler
+University ⇒ Üniversite
+Unknown ⇒ Bilinmiyor
+Unpredictable ⇒ Öngörülemez
+Unrest ⇒ Huzursuzluk
+Unsafe ⇒ Güvensiz
+Upkeep ⇒ Bakım gideri
+Vaccination ⇒ Aşı
+Variety ⇒ Çeşitlilik
+Vassal ⇒ Bağlı halk
+Volcano ⇒ Yanardağ
+Wanderings ⇒ Göçler
+Wars ⇒ Savaşlar
+Wary ⇒ Temkinli
+Watch ⇒ İzle
+Watermill ⇒ Su değirmeni
+Way ⇒ Yol
+Weather ⇒ Hava
+Weaving ⇒ Dokumacılık
+Well ⇒ Kuyu
+Whirlwind ⇒ Hortum
+Wild ⇒ Yabani
+Wild Boar ⇒ Yaban domuzu
+Withering ⇒ Kuruma
+Wonders ⇒ Harikalar
+Woodcutter ⇒ Oduncu
+Woodshed ⇒ Odunluk
+Words ⇒ Sözler
+Work ⇒ İş
+Workshop ⇒ Atölye
+Workshops ⇒ Atölyeler
+World Events ⇒ Dünya olayları
+World Laws ⇒ Dünya yasaları
+World-changing ⇒ Dünyayı değiştiren
+Worlds ⇒ Dünyalar
+Writing ⇒ Yazı
+Builder ⇒ Yapıcı
+Elder ⇒ Yaşlı
+Gatherers ⇒ Toplayıcılar
+tribe ⇒ kabile
+tribes ⇒ kabile
+lens ⇒ mercek
+ale ⇒ bira
+altar ⇒ sunak
+barley ⇒ arpa
+black yew ⇒ kara porsukağacı
+carved oak ⇒ oymalı meşe
+ash wood ⇒ dişbudak
+white marble ⇒ ak mermer
+green stone ⇒ yeşil taş
+red gold ⇒ kızıl altın
+beaten gold ⇒ dövme altın
+fired clay ⇒ pişmiş kil
+glazed clay ⇒ sırlı kil
+flint ⇒ çakmaktaşı
+axe ⇒ balta
+spear ⇒ mızrak
+cup ⇒ kupa
+crown ⇒ taç
+ring ⇒ yüzük
+harp ⇒ arp
+idol ⇒ put
+amulet ⇒ muska
+sword ⇒ kılıç
+drum ⇒ davul
+bow ⇒ yay
+bowl ⇒ çanak
+mask ⇒ maske
+knife ⇒ bıçak
+staff ⇒ asa
+peerless ⇒ eşsiz
+second ⇒ ikinci
+third ⇒ üçüncü
+fourth ⇒ dördüncü
+fifth ⇒ beşinci
+sixth ⇒ altıncı
+seventh ⇒ yedinci
+eighth ⇒ sekizinci
+ninth ⇒ dokuzuncu
+tenth ⇒ onuncu
+eleventh ⇒ on birinci
+twelfth ⇒ on ikinci
+first ⇒ ilk
+play ⇒ oyun
+carving ⇒ oyma
+painted wall ⇒ boyalı duvar
+mask for the feasts ⇒ şölen maskesi
+song ⇒ şarkı
+crime ⇒ suç
+feuds ⇒ kan davaları
+no grain ⇒ tahıl yok
+no map ⇒ harita yok
+no one ⇒ hiç kimse
+oil ⇒ yağ
+poor ⇒ yoksul
+rabbit ⇒ tavşan
+calm ⇒ sakin
+split off ⇒ ayrıldı
+navy ⇒ donanma
+trees ⇒ ağaçlar
+white ⇒ ak
+storm ⇒ fırtına
+tree ⇒ ağaç
+mountain ⇒ dağ
+marshal ⇒ mareşal
+court priest ⇒ saray rahibi
+chancellor ⇒ şansölye
+wolf ⇒ kurt
+bear ⇒ ayı
+fox ⇒ tilki
+eagle ⇒ kartal
+horse ⇒ at
+goat ⇒ keçi
+boar ⇒ domuz
+camel ⇒ deve
+island rabbit ⇒ ada tavşanı
+great wolf ⇒ büyük kurt
+the night wolf ⇒ Gece Kurdu
+sheep ⇒ koyun
+gray wolves ⇒ bozkurt

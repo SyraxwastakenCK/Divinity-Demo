@@ -1,0 +1,18 @@
+/* What a phone asks for while one looks about, and what a dragon costs it (src/core/big.js, src/render/relief.js, src/render/dragon_art.js).
+   Both ended the game on an iPhone: drawing surfaces made anew at every step of the zoom, and the dragon's pictures lying outside the store that is counted.
+   node tests/surfaces.js [seed] */
+const L=require('./lib.js'),seed=process.argv[2]||'4711';process.env.DV_LEAN='1';let bad=0,n=0;const T=(name,ok,x)=>{n++;if(!ok)bad++;console.log((ok?'PASS ':'FAIL ')+n+' '+name+(x!==undefined?'  ['+JSON.stringify(x).slice(0,500)+']':''))};
+(async()=>{const o=await L.open({dpr:3,vp:{width:393,height:760},touch:true}),p=o.p;p.setDefaultTimeout(0);try{
+ await L.world(p,{size:192,type:'continents',seed,wildlife:true,humans:true,opt:{tribes:3}});await p.waitForTimeout(3000);
+ /* every canvas made or given a new size, and every block of pixels read or made, counted in bytes */
+ await p.evaluate(()=>{window.SF={b:0,k:{}};const add=(b,k)=>{SF.b+=b;SF.k[k]=(SF.k[k]||0)+b},P=HTMLCanvasElement.prototype;for(const k of['width','height']){const D=Object.getOwnPropertyDescriptor(P,k);Object.defineProperty(P,k,{get:D.get,set(v){D.set.call(this,v);if(k==='height')add(this.width*this.height*4,'canvas')},configurable:true})}
+  const G=CanvasRenderingContext2D.prototype;for(const k of['getImageData','createImageData']){const f=G[k];G[k]=function(...a){const r=f.apply(this,a);add(r.data.length,k);return r}}});
+ const wander=k=>p.evaluate(async k=>{const C=[...Folk.tribes.values()],Z=[2,8,20,5];SF.b=0;SF.k={};speed=1;for(let i=0;i<k;i++){const c=C[i%C.length].camp,z=Z[i%4]/W.K;cam.x=cam.tx=c.x*W.K;cam.y=cam.ty=c.y*W.K;for(let s=0;s<6;s++){cam.z=cam.tz=z*(1+s*.05);await new Promise(r=>setTimeout(r,160))}}return[Math.round(SF.b/1e6),Object.fromEntries(Object.entries(SF.k).map(([a,b])=>[a,Math.round(b/1e6)]))]},k);
+ await wander(4);const w=await wander(8);T('looking about, near and far, asks for few new drawing surfaces (MB in 8 places)',w[0]<200,w);
+ const d=await p.evaluate(async()=>{const c=[...Folk.tribes.values()][0].camp;let D=null;for(let i=0;i<400&&!D;i++)D=Titans.raise('dragon',c.x+(Math.random()-.5)*20,c.y+(Math.random()-.5)*20,{until:W.time+DAY*.05,hunger:.8});if(!D)return null;speed=1;const O=DragonArt.old,R={mb:[],store:[],old:0,frames:0};DragonArt.old=function(){R.old++;return O.apply(this,arguments)};const Dr=DragonArt.draw;if(Dr)DragonArt.draw=function(){R.frames++;return Dr.apply(this,arguments)};
+  for(let i=0;i<16;i++){const D=Titans.live('dragon')[0];if(!D)break;cam.x=cam.tx=D.x*W.K;cam.y=cam.ty=D.y*W.K;cam.z=cam.tz=30/W.K;await new Promise(r=>setTimeout(r,900));let n=0;for(const q in DragonArt.S){const s=DragonArt.S[q];if(s&&s.L)for(const c of[...s.L,s.sh])if(c)n+=c.width*c.height*4}R.mb.push(Math.round(n/1e6));R.store.push(Math.round(Sheets.px*4/1e6))}DragonArt.old=O;if(Dr)DragonArt.draw=Dr;R.lim=Math.round(Sheets.TOP*4/1e6);return R});
+ T('a dragon near by: its pictures stay small',d&&d.mb.length>5&&Math.max(...d.mb)<70,d&&d.mb);T('and are counted with all the others, within the limit',d&&Math.max(...d.store)<d.lim*1.5,d&&[Math.max(...d.store),d.lim]);
+ T('it is never the old, simple drawing',d&&(!d.frames||d.old<d.frames*.05),d&&[d.old,d.frames]);
+ const b=await p.evaluate(async()=>{await new Promise(r=>setTimeout(r,3500));return[Big.out.length,Math.round([...Big.F.values()].flat().reduce((a,x)=>a+x.byteLength,0)/1e6)]}).catch(()=>null);T('the lent arrays all come back, and are not kept',b&&b[0]===0&&b[1]<4,b);
+ }catch(e){bad++;console.log('FAIL broke off',e.stack.slice(0,900))}
+ if(o.errs.length){bad++;console.log('FAIL page errors',o.errs.slice(0,6))}console.log(bad?bad+' of '+n+' failed':'all '+n+' passed');await o.close();process.exitCode=bad?1:0})();

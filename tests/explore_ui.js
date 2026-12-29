@@ -1,0 +1,2 @@
+/* Phase 9.10: the pages of the wide world.   VW=1280|390 SHOT=dir node tests/explore_ui.js u seed save.json */
+require('./kit.js')({mod:'Exped',key:'xpl',nan:'false',junk:[],min:150,pages:[['geo',"ParchMap.t=0;ExploreUI.panel([...Folk.tribes.values()].find(t=>t.xpl))+Folk.list.filter(p=>p.xpe).slice(0,3).map(p=>ExploreUI.one(p)).join('')"],['expeds'],['carto'],['frontier'],['contact'],['discov']]},async()=>{});

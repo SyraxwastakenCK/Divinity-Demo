@@ -1,0 +1,6 @@
+/* build time, memory and frame time of a world: node tests/size.js size [years] [gen] */
+const L=require('./lib'),{execSync}=require('child_process');(async()=>{const[,,n=576,y=1,type='continents']=process.argv;const o=await L.open();try{let t=Date.now();await L.world(o.p,{size:+n,type,seed:'4242',wildlife:true,humans:true});const tb=Date.now()-t;
+ const rss=()=>{try{return Math.round(execSync("ps -eo rss,args | grep -c x; ps -eo rss,args | grep 'chrom' | grep -v grep | awk '{s+=$1} END{print s/1024}'").toString().split('\n')[1])}catch(e){return-1}};
+ const r0=rss();const ms=await L.years(o.p,+y);const st=await L.state(o.p);
+ const f=await o.p.evaluate(async()=>{const C=[...Folk.tribes.values()][0].camp,out={};for(const z of[cam.z,2,8]){cam.tz=cam.z=z;cam.x=cam.tx=C.x*W.K;cam.y=cam.ty=C.y*W.K;await new Promise(r=>setTimeout(r,1500));let k=0,t0=performance.now();await new Promise(r=>{const g=()=>{if(++k>=20)r();else requestAnimationFrame(g)};requestAnimationFrame(g)});out['z'+z.toFixed(2)]=Math.round((performance.now()-t0)/20)}return out});
+ console.log(JSON.stringify({n,build:tb,heap:await o.p.evaluate(()=>{gc&&gc();return Math.round(performance.memory.usedJSHeapSize/1048576)}),rss0:r0,rss:rss(),msyr:ms,frame:f,K:await o.p.evaluate(()=>W.K),animals:st.animals,people:st.people,errs:o.errs.slice(0,3)}))}finally{await o.close()}})();

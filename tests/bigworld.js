@@ -1,0 +1,13 @@
+/* The larger worlds: node tests/bigworld.js [seed] [size]
+   sizes offered, canvases a phone can hold, first peoples within reach of one another, daughter peoples that go far enough for a town with a palace, save and load. */
+const L=require('./lib');let bad=0,n=0;const T=(name,v,x)=>{n++;if(!v)bad++;console.log((v?'PASS ':'FAIL ')+n+' '+name+(x!==undefined?'  '+JSON.stringify(x).slice(0,700):''))};
+(async()=>{const[,,seed='7',size='864']=process.argv,o=await L.open({vp:{width:900,height:600}}),p=o.p;p.setDefaultTimeout(0);try{
+ await p.waitForFunction(()=>{try{return!!Menu.blank&&!!HUD.mmc}catch(e){return false}});const m=await p.evaluate(()=>[Menu.blank().size,cfg.size]);T('a new world is 864 cells wide',m[0]===864&&m[1]===864,m);
+ const t0=Date.now();await L.world(p,{size:+size,type:'continents',seed,wildlife:true,humans:true,opt:{tribes:6}});const ms=Date.now()-t0;
+ const c=await p.evaluate(()=>({n:W.N,lc:W.LC.width,tr:Trails.cv.M,far:Math.max(1080*W.D0,1080*Trails.R),lod:W.LD.slice(0,3)}));T('no picture of the ground is wider than a phone can hold (4096)',c.lc<=4096&&c.tr<=4096&&c.far<=4096,Object.assign(c,{ms}));
+ const f=await p.evaluate(()=>{const A=[...Folk.tribes.values()],d=A.map(t=>Math.round(Math.min(...A.filter(o=>o!==t).map(o=>Math.hypot(o.camp.x-t.camp.x,o.camp.y-t.camp.y)))));return{n:A.length,d}});T('the first peoples wake apart, but within reach',f.n>=4&&f.d.every(v=>v>90)&&f.d.filter(v=>v<200).length>=f.n-1,f);
+ const s=await p.evaluate(()=>{const o=[];for(const t of[...Folk.tribes.values()])for(let k=0;k<6;k++){const q=Folk.newLand(t);o.push(q?Math.round(Math.min(...[...Folk.tribes.values()].map(u=>Math.hypot(u.camp.x-q.x,u.camp.y-q.y)))):0)}return o});T('a daughter people settles 30 cells or more from every fire',s.filter(v=>v>0).length>=s.length*.5&&s.filter(v=>v>0).every(v=>v>=29),s);
+ const y=await p.evaluate(async()=>{const a=performance.now();await Warp.run(.5);return Math.round((performance.now()-a)*2)});T('a year runs by in less than a minute',y<60000,y);
+ const v=await p.evaluate(()=>{const j=JSON.stringify(SaveGame.pack()),h=W.H.reduce((a,b)=>a+b,0),k=Folk.list.length;SaveGame.unpack(JSON.parse(j));return{mb:+(j.length/1e6).toFixed(1),same:Math.abs(W.H.reduce((a,b)=>a+b,0)-h)<.01&&Folk.list.length===k&&Trails.cv.M===W.N*Trails.R}});T('saved and opened again: the same world',v.same,v);
+ await L.world(p,{size:576,type:'continents',seed,wildlife:false,humans:false});const q=await p.evaluate(()=>[W.D0,Trails.R]);T('worlds of the old sizes keep their finer pictures',q[0]===4&&q[1]===4,q);
+ T('no errors',o.errs.length===0,o.errs.slice(0,3))}catch(e){bad++;console.log('ERROR '+(e.stack||e))}finally{await o.close()}console.log(bad?'FAILED '+bad:'all '+n+' passed');process.exit(bad?1:0)})();

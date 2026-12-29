@@ -1,0 +1,37 @@
+# what people call their own times (src/sim/times.js)
+the Long Dawn ⇒ Uzun Seher
+the Years beneath the Stars ⇒ Yıldız Altı Yılları
+the Time without Thresholds ⇒ Eşiksiz Zamanlar
+the Morning of the First Ear ⇒ İlk Başağın Sabahı
+the Promise of the Seed ⇒ Tohumun Vaadi
+the Rooting of the Hearths ⇒ Ocağın Kök Saldığı Yıllar
+the Song of the Plough ⇒ Sabanın Türküsü
+the Days of Ink and Stone ⇒ Mürekkep ve Taş Günleri
+the Rising of the Walls ⇒ Surların Yükselişi
+the Shadow of the Towers ⇒ Kulelerin Gölgesi
+the Crown of Stone ⇒ Taştan Taç
+the Noon of the Masters ⇒ Ustaların Öğle Vakti
+the Second Dawn ⇒ İkinci Seher
+the Opening of the Horizon ⇒ Ufkun Açılışı
+the Breath of Smoke ⇒ Dumanın Soluğu
+the Captive Lightning ⇒ Tutsak Şimşek
+the Long Hunt ⇒ Uzun Av
+the First Threshold ⇒ İlk Eşik
+the Green Years ⇒ Yeşeren Yıllar
+the Red Dawn of Copper ⇒ Bakırın Kızıl Seheri
+the Waking of the Iron ⇒ Demirin Uyanışı
+the Weighed Word ⇒ Tartılan Söz
+the Long Evening ⇒ Uzun Akşam
+the Years of Plough and Prayer ⇒ Saban ve Dua Yılları
+the Turning of the Millstone ⇒ Değirmen Taşının Dönüşü
+the Hour of the Bells ⇒ Çanların Saati
+§ entered the time they call §. § They are the first people in the world to do so. ⇒ §1, §2 denen zamana girdi. §3 Bunu yapan dünyadaki ilk halk onlar.
+§ entered the time they call §. § ⇒ §1, §2 denen zamana girdi. §3
+§ entered the time they call §. ⇒ §1, §2 denen zamana girdi.
+§ entered the time they call § ⇒ §1, §2 denen zamana girdi
+§ enter the time they call § ⇒ §1, §2 denen zamana giriyor
+The great days of the § are over: they live as people did in § again. ⇒ §1^in büyük günleri geride kaldı: insanlar yeniden §2 denen günlerdeki gibi yaşıyor.
+With writing, iron tools, the plough and stone walls, the village of § grew into a place that means to stay ⇒ Yazı, demir aletler, saban ve taş surlarla § köyü, kalmaya niyetli bir yer oldu
+With writing, iron tools, the wheel and stone walls, the village of § grew into a place that means to stay ⇒ Yazı, demir aletler, tekerlek ve taş surlarla § köyü, kalmaya niyetli bir yer oldu
+Guilds, stone halls, the mill and rotated fields made § a great town ⇒ Loncalar, taş konaklar, değirmen ve nöbetleşe ekilen tarlalar §^i büyük bir kasaba yaptı
+They call it ⇒ Kendi verdikleri ad

@@ -1,0 +1,45 @@
+/* ---- src/sim/contacts.js ---- */
+'use strict';
+/* ===== Phase 9.8 and 9.9: first contact, travel books and a name for travelling =====
+   First contact  that two peoples meet was noted before (Explore.meet). Now it is a day with a place, people and a mood. The mood comes from
+                  who came (an embassy, traders, scouts, a ship, soldiers), from who they are (rulers, how proud or open they are, whether
+                  they half understand each other, whether they pray alike) and how many stood there with spears; and it stays: it is the first
+                  thing each of them remembers of the other (Migrate.rel, Diplomacy.remember). Neighbours hear of it as a rumour (geoknow.js).
+                    Contacts.list {a,b,at,x,y,how,who,mood -1..1,w word,t text}
+   Travel books   who has been far and can write may write it down (Letters 'travels', w.geo the places). Whoever gets a copy, by trade,
+                  library or altar (letters.js, learning.js), hears of those places. So knowledge goes from people to people without feet.
+   A name         finding, mapping and coming home make a people known for it (rep): strangers meet them with more trust, the curious come. */
+LETTERS.travels='book of travels';
+const Contacts={
+  off:0,list:[],heard:{},now:null,reset(){this.list=[];this.heard={};this.now=null},
+  T(id){return Folk.tribes.get(id)},
+  how(a,b,p){const N=this.now;if(N)return N;if(!p||typeof p!=='object')return War.at(a,b)?'war':a.parent===b.id||b.parent===a.id?'kin':'near';if(p.war)return'war';if(p.trade)return'trade';if(p.ship)return'ship';const e=p.trip&&p.trip.ex&&Exped.get(p.trip.ex);if(e)return e.k==='envoy'?'envoy':e.k==='trade'?'trade':e.k==='scouts'?'scouts':'explorers';if(p.trip)return p.trip.k==='envoy'?'envoy':p.trip.k==='settle'?'settlers':'explorers';return'near'},
+  WORD:{envoy:'An embassy',trade:'Traders',ship:'A ship',scouts:'Scouts',explorers:'Travellers',settlers:'People looking for a new home',war:'Armed men',kin:'Kin',near:'Neighbours'},
+  mood(a,b,how){const V=(t,k)=>Ethnos.v(t,k),R=[],add=(v,s)=>{R.push([+v.toFixed(2),s]);return v};let m=add({envoy:.3,trade:.24,ship:.08,scouts:-.22,explorers:.05,settlers:-.03,war:-.7,near:0,kin:.3}[how]||0,'who came');for(const[t,o]of[[a,b],[b,a]]){m+=add((V(t,'mercantile')-.5)*.25-(V(t,'martial')-.5)*.35-(V(t,'traditional')-.5)*.15,'the ways of the '+t.name);const T=t.rulerTraits||[];if(T.includes('cruel')||T.includes('bold'))m+=add(-.09,'the ruler of the '+t.name);if(T.includes('wise')||T.includes('generous')||T.includes('just'))m+=add(.09,'the ruler of the '+t.name);if(Econ.days(t)<1)m+=add(-.1,'hunger among the '+t.name)}
+    if(a.lang&&b.lang&&a.lang.family&&a.lang.family===b.lang.family)m+=add(.14,'words they half understood');if(a.faith&&b.faith&&a.faith.rid&&a.faith.rid===b.faith.rid)m+=add(.16,'the same gods');m+=add(this.rep(a)*.12,'the good name of those who came');m+=(Math.random()-.5)*.3;return{m:cl(m,-1,1),R:R.filter(r=>Math.abs(r[0])>.03).sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).slice(0,4)}},
+  first(a,b,p){const how=this.how(a,b,p),M=this.mood(a,b,how),m=M.m,at=p&&p.x!=null?[p.x,p.y]:[(a.camp.x+b.camp.x)/2,(a.camp.y+b.camp.y)/2],w=m>.35?'friends':m>.08?'guests':m>-.15?'wary':m>-.4?'cold':'enemies',d=Math.round(m*14);if(how!=='kin'){Migrate.rel(a,b,d);Migrate.rel(b,a,d);if(Math.abs(d)>=4){Diplomacy.remember(a,b,d>0?'met us as friends the first time':'met us with spears the first time',Math.round(d*.5));Diplomacy.remember(b,a,d>0?'came to us as friends the first time':'came to us like thieves the first time',Math.round(d*.5))}}
+    const pl=b.camp.name,tx={friends:'There was bread and salt, and they parted with a promise to come again.',guests:'Small gifts went from hand to hand, and nobody turned their back.',wary:'They looked at each other for a long time, and not much was said.',cold:'They were given water, and shown the road.',enemies:'Stones flew before a word was spoken.'}[w],t=this.WORD[how]+' of the '+a.name+' met the '+b.name+' for the first time'+(how==='war'||how==='near'?'':' at '+pl)+'. '+tx,first=this.list.filter(q=>q.how!=='kin').length===0;
+    this.list.push({a:a.id,b:b.id,an:a.name,bn:b.name,ac:a.color,bc:b.color,at:W.time,x:+at[0].toFixed(1),y:+at[1].toFixed(1),how,who:p&&p.name||'',m:+m.toFixed(2),w,R:M.R,t});if(this.list.length>260)this.list.shift();a.fc=(a.fc||0)+1;b.fc=(b.fc||0)+1;if(how==='kin')return;Exped.chron(a,'contact',p&&p.trip&&p.trip.ex?Exped.get(p.trip.ex):null,t,{x:at[0],y:at[1],o:b.id,m:+m.toFixed(2)});
+    if(m<-.4&&how!=='war'&&p&&p.hp&&Math.random()<.5){p.hp=Math.max(.2,p.hp-.15);Folk.note(p,'Was driven off with stones by the '+b.name)}if(first||/envoy|ship/.test(how)&&W.time-(this.hA||-1e9)>YEAR*3){this.hA=W.time;History.add(a,'The '+a.name+' and the '+b.name+' met for the first time'+(p&&p.name?', through '+p.name:'')+'.','exploration')}DV.emit('firstContact',a,b,m,how)},
+  /* 0..1: how far a people is known for its travels */
+  rep(t){const X=t.xpl;if(!X)return 0;let f=0;for(const id in t.lnd||{}){const q=Lands.get(id);if(q&&q.first&&q.first.t===t.id)f++}return cl((X.ok||0)*.03+f*.025+(t.crt?t.crt.q*.2:0)-(X.lost||0)*.03)},
+  /* somebody who came home writes it down */
+  book(t,e,p){if(!t.knows.writing||e.k==='scouts'||!(e.new>4||e.F&&e.F.length>1)||Math.random()>.5)return;const L=e.who.map(id=>Folk.byId.get(id)).filter(q=>q&&!q.dead&&q.tribe===t.id&&Learning.reads(q)&&!q.pen&&!q.mapk),w=L[0]||(Math.random()<.4&&Folk.member(t,q=>q.role==='scribe'&&!q.pen)[0]);if(!w)return;const J=Object.keys(e.J||{}).map(Number).filter(k=>e.J[k]>=2);w.pen={k:'travels',at:W.time,geo:J.filter((k,i)=>i%Math.max(1,Math.ceil(J.length/40))===0),of:e.ln,ds:e.F.slice(0,2).map(f=>f.s).join(' and '),fr:e.from[2]}},
+  mend(){if(!Array.isArray(this.list))this.list=[];if(!this.heard||typeof this.heard!=='object')this.heard={};for(const k in this.heard){const[a,b]=k.split(':');if(!this.T(+a)||!this.T(+b))delete this.heard[k]}this.list=this.list.filter(c=>c&&Number.isFinite(c.at+c.x+c.y+c.m)&&typeof c.t==='string');this.now=null},
+};
+SAVE_MODS.Contacts=[()=>Contacts,'off now'];
+{const M=Explore.meet;Explore.meet=function(a,b,p){const bad=!a||!b||a===b||Contacts.off||!a.camp||!b.camp,k=bad?'':a.id<b.id?a.id+':'+b.id:b.id+':'+a.id,old=bad||Explore.met(a,b)&&!(k in Contacts.heard&&p),r=M.apply(this,arguments);if(old)return r;/* friends have told each of the other: that is not a meeting yet */if((!p||typeof p!=='object')&&!Contacts.now&&!War.at(a,b)&&a.parent!==b.id&&b.parent!==a.id&&Math.hypot(a.camp.x-b.camp.x,a.camp.y-b.camp.y)>40){Contacts.heard[k]=W.time;return r}delete Contacts.heard[k];Contacts.first(a,b,p);return r};
+ /* ships meet strangers through Sea.look: it knows them by t.met */
+ const S=Sea.look;Sea.look=function(t,s){const n0=Object.keys(t.met||{}),r=S.apply(this,arguments);if(!Contacts.off&&t.met)for(const id in t.met)if(!n0.includes(id)){const o=Folk.tribes.get(+id);if(o&&!Explore.met(t,o)){Contacts.now='ship';try{Explore.meet(t,o,Folk.byId.get(s.cap)||0)}finally{Contacts.now=null}}}return r};
+ const N=Letters.name;Letters.name=function(k,p,t,M1){const P=p.penW;if(k==='travels')return P&&P.of&&P.of!==p.name?'The Road of '+P.of:Doings.pick(['The Travels of '+p.name,'What Lies beyond '+(t?t.camp.name:'the Hills'),'Of Lands and Peoples','The Long Road']);return N.apply(this,arguments)};
+ const Wr=Letters.write;Letters.write=function(k,p,t,M1){if(k==='travels'){const P=p.penW||{};M1={k:'journey',text:P.ds?'the road from '+(P.fr||'home')+', where they saw '+P.ds:'the road from '+(P.fr||'home')}}const w=Wr.call(this,k,p,t,M1);if(k==='travels'&&w){w.geo=((p.penW||{}).geo||[]).slice(0,44);p.penW=undefined;if(t)Exped.chron(t,'book',null,p.name+' wrote down what the travellers saw: "'+w.title+'".',{w:w.id})}return w};
+ const E=Letters.effect;Letters.effect=function(w,t,own){const nw=!w.used[t.id],r=E.apply(this,arguments);if(nw&&!own&&w.k==='travels'&&Array.isArray(w.geo)&&!GeoKnow.off){const G=GeoKnow.of(t);let n=0;for(const i of w.geo)if(i<G.length&&(G[i]&7)<1){GeoKnow.mark(t,i,1);n++}GeoKnow.C=null;t.curious=cl((t.curious==null?.5:t.curious)+.04);if(n>4)Exped.chron(t,'book',null,'The '+t.name+' read "'+w.title+'" and heard of '+(n>20?'many':'some')+' places nobody at '+t.camp.name+' had known.',{w:w.id})}return r};
+ /* the pen is laid down before the work is made: keep what it was about */
+ const D=DOINGS.pen.work;DOINGS.pen.work=function(p){if(p.pen&&p.pen.k==='travels')p.penW=p.pen;return D.apply(this,arguments)};
+ const U=SaveGame.unpack;SaveGame.unpack=function(){const r=U.apply(this,arguments),m=()=>{try{Contacts.mend()}catch(e){console.warn('Contacts.mend',e)}};if(r&&r.then)return r.then(v=>{m();return v});m();return r}}
+DV.on('worldReset',()=>Contacts.reset());
+DV.on('expedHome',(t,e,p)=>{if(!Contacts.off)Contacts.book(t,e,p)});
+/* the curious come to those who are known for their roads */
+{const X=Exped.options;Exped.options=function(t){const L=X.apply(this,arguments),r=Contacts.off?0:Contacts.rep(t);if(r>.1)for(const o of L)if(o.k==='recon'||o.k==='scholar')o.w*=1+r*.25;return L}}
+
+;

@@ -1,0 +1,64 @@
+/* ---- src/ui/audio.js ---- */
+'use strict';
+/* ===== Sound: the place you look at, and music for what the world goes through =====
+   Nothing is loaded: every sound is made here (noise, filters, oscillators), so the game stays one page.
+     nature   wind, water, rain and fire play all the time, each as loud as what lies in view; birds, crickets, owls,
+              wolves, thunder and herds sound when they are really there (season, hour, habitat, animals near)
+     works    the strike of an axe, a hammer, a pick or a blade is heard when a person in view strikes (p.lunge);
+              bells ring from towns, voices murmur where many people stand
+     music    written as it plays: a slow pad and a plucked line over a mode chosen by the mood of the world: morning,
+              day, evening, night, winter, war, grief, wonder. The later the age, the fuller the voices.
+   A browser allows sound only after the first click; before that nothing runs. Volumes: Settings.v. */
+const Sound={
+  c:null,B:{},L:{},t:0,V:{},mood:'',next:0,step:0,chord:0,heat:0,wonder:0,grief:0,
+  start(){if(this.c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{const c=this.c=new A(),m=this.B.master=c.createGain(),q=c.createDynamicsCompressor();q.threshold.value=-16;q.ratio.value=5;m.connect(q);q.connect(c.destination);
+      for(const k of['music','ambient','fx','ui']){const g=this.B[k]=c.createGain();g.connect(m)}
+      /* a hall: a short decaying noise */const n=c.sampleRate*2.4,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}const v=this.hall=c.createConvolver();v.buffer=b;const vg=c.createGain();vg.gain.value=.3;v.connect(vg);vg.connect(this.B.music);const vf=this.hallF=c.createConvolver();vf.buffer=b;const fg=c.createGain();fg.gain.value=.16;vf.connect(fg);fg.connect(this.B.fx);
+      const N=c.sampleRate*3,w=this.noise=c.createBuffer(1,N,c.sampleRate),d=w.getChannelData(0);let p=0;for(let i=0;i<N;i++){const x=Math.random()*2-1;p=p*.97+x*.03;d[i]=x*.35+p*3.2}for(let i=0;i<4000;i++)d[i]=d[i]*(i/4000)+d[N-4000+i]*(1-i/4000);
+      this.loop('wind','bandpass',420,.6);this.loop('water','lowpass',520,.4);this.loop('rain','highpass',1500,.3);this.loop('surf','bandpass',300,.5);this.loop('fire','bandpass',900,.8);this.loop('crowd','bandpass',480,2.2);this.vol()}catch(e){this.c=null}},
+  loop(k,type,f,q){const c=this.c,s=c.createBufferSource(),F=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;s.loop=true;s.playbackRate.value=.8+Math.random()*.4;F.type=type;F.frequency.value=f;F.Q.value=q;g.gain.value=0;s.connect(F);F.connect(g);g.connect(this.B.ambient);s.start(0,Math.random()*2);this.L[k]={g,F}},
+  lev(k,v,f){const L=this.L[k],t=this.c.currentTime;L.g.gain.setTargetAtTime(v,t,.8);if(f)L.F.frequency.setTargetAtTime(f,t,.8)},
+  vol(){if(!this.c)return;const v=Settings.v,t=this.c.currentTime;for(const k of['master','music','ambient','fx','ui'])this.B[k].gain.setTargetAtTime(v[k],t,.05)},
+  /* one note or hit: {f,to,type,a attack,d decay,v,at,bus,pan,hall} */
+  tone(o){const c=this.c,t=Math.max(c.currentTime,o.at||0),s=c.createOscillator(),g=c.createGain();s.type=o.type||'sine';s.frequency.setValueAtTime(o.f,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to,t+(o.g||o.d));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v,t+(o.a||.005));g.gain.exponentialRampToValueAtTime(.0001,t+(o.a||.005)+o.d);let e=s;if(o.lp){const F=c.createBiquadFilter();F.type='lowpass';F.frequency.value=o.lp;s.connect(F);e=F}e.connect(g);this.out(g,o);s.start(t);s.stop(t+(o.a||0)+o.d+.05)},
+  hit(o){const c=this.c,t=Math.max(c.currentTime,o.at||0),s=c.createBufferSource(),F=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;F.type=o.type||'bandpass';F.frequency.setValueAtTime(o.f,t);if(o.to)F.frequency.exponentialRampToValueAtTime(o.to,t+o.d);F.Q.value=o.q||1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v,t+(o.a||.003));g.gain.exponentialRampToValueAtTime(.0001,t+(o.a||.003)+o.d);s.connect(F);F.connect(g);this.out(g,o);s.start(t,Math.random()*2,o.d+(o.a||0)+.1)},
+  out(g,o){let n=g;if(o.pan!=null&&this.c.createStereoPanner){const p=this.c.createStereoPanner();p.pan.value=cl(o.pan,-1,1);g.connect(p);n=p}n.connect(this.B[o.bus||'fx']);if(o.hall)n.connect(o.bus==='music'?this.hall:this.hallF)},
+  /* ---------- what is in view ---------- */
+  look(){const N=W.N,V=Iso.view(),zoom=cl(cam.z*W.K/26,.12,1),x0=Math.max(0,V.x0),x1=Math.min(N-1,V.x1),y0=Math.max(0,V.y0),y1=Math.min(N-1,V.y1),o={zoom,sea:0,river:0,wood:0,wet:0,warm:0,cold:0,people:0,fire:0,beasts:{},n:0};
+    for(let k=0;k<70;k++){const x=x0+(x1-x0)*((k*.618)%1),y=y0+(y1-y0)*((k*.382+.1)%1),i=(y|0)*N+(x|0);if(!(i>=0))continue;o.n++;if(W.H[i]<W.sea)o.sea++;else{if(Eco.Wet&&Eco.Wet[i])o.river++;const h=HAB[Env.hk[i]];if(h==='forest'||h==='taiga')o.wood++;if(h==='wetland')o.wet++}const T=W.T[i]+W.so;if(T>.45)o.warm++;if(T<.3)o.cold++}
+    for(const k of['sea','river','wood','wet','warm','cold'])o[k]/=o.n||1;const inV=p=>p.x>x0&&p.x<x1&&p.y>y0&&p.y<y1;if(Folk.list)for(const p of Folk.list)if(!p.dead&&inV(p))o.people++;for(const t of Folk.tribes?Folk.tribes.values():[])if(inV(t.camp)){o.fire++;if((t.era||1)>=3)o.town=t}for(const a of Eco.list)if(!a.dead&&inV(a))o.beasts[a.spId]=(o.beasts[a.spId]||0)+1;return this.V=o},
+  nature(){const o=this.look(),wx=Env.wx||'clear',h=hourAt(),s=seasonAt(),night=h<5.5||h>20,dawn=h>4.5&&h<9,z=.35+.65*o.zoom,g=typeof Atmos!=='undefined'?Atmos.gust(cam.x/W.K,cam.y/W.K):.5,q=speed>10?.5:1;
+    this.lev('wind',(.05+.16*g)*(1.25-o.zoom*.45)*(wx==='storm'?1.7:1),300+g*420);this.lev('surf',o.sea>.12?Math.min(.22,o.sea*.3)*z*(.7+.3*Math.sin(performance.now()/2600)):0,260+90*Math.sin(performance.now()/2600));this.lev('water',Math.min(.2,o.river*2.4)*o.zoom);this.lev('rain',wx==='rain'?.17:wx==='storm'?.3:0,wx==='storm'?1100:1700);this.lev('fire',o.fire&&o.zoom>.5?.07*o.zoom:0);this.lev('crowd',o.zoom>.35&&!night?Math.min(.12,o.people*.0032)*o.zoom:0,430+80*Math.sin(performance.now()/900));
+    const R=(p)=>Math.random()<p*q,pan=()=>Math.random()*1.6-.8,A={bus:'ambient'};
+    if(!night&&!/storm|snow/.test(wx)&&s!==3&&R((dawn?.55:.2)*(.25+o.wood*1.4)*(s===0?1.3:.8)*z)){const f=1900+Math.random()*2100,p=pan(),n=2+Math.random()*5|0,v=.018+.03*Math.random()*z;for(let k=0;k<n;k++)this.tone({f:f*(1+Math.random()*.25),to:f*(.8+Math.random()*.6),d:.07+Math.random()*.08,a:.01,v,at:this.c.currentTime+k*(.1+Math.random()*.07),pan:p,...A})}
+    if(night&&s!==3&&o.warm>.2&&wx==='clear'&&R(.6*z)){const f=4100+Math.random()*700,p=pan();for(let k=0;k<6;k++)this.tone({f,d:.035,v:.008*z,at:this.c.currentTime+k*.06,pan:p,type:'triangle',...A})}
+    if(night&&o.wood>.15&&R(.05)){const p=pan();for(const[k,f]of[[0,390],[.42,390],[.62,350]])this.tone({f,to:f*.94,d:.32,a:.05,v:.035,at:this.c.currentTime+k,pan:p,hall:1})}
+    if(night&&(o.beasts.wolf||o.beasts.arctic_wolf)&&R(.09)){const f=310+Math.random()*60;this.tone({f:f*.7,to:f*1.25,g:.9,d:2.6,a:.5,v:.045,type:'triangle',lp:900,pan:pan(),hall:1})}
+    if(o.zoom>.5&&!night&&R(.09)){const b=o.beasts;if(b.cattle||b.bison||b.buffalo)this.tone({f:150,to:105,d:.9,a:.12,v:.05,type:'sawtooth',lp:420,pan:pan()});else if(b.sheep||b.goat)for(let k=0;k<5;k++)this.tone({f:430+k%2*45,d:.09,a:.02,v:.022,type:'sawtooth',lp:1300,at:this.c.currentTime+k*.08})}
+    if(o.sea>.25&&!night&&R(.08*z)){const p=pan();for(let k=0;k<3;k++)this.tone({f:1500,to:950,d:.2,a:.03,v:.018,type:'triangle',at:this.c.currentTime+k*.28,pan:p,...A})}
+    if(wx==='storm'&&R(.09))this.thunder();
+    if(o.town&&o.zoom>.3&&speed&&speed<=5){const H=Math.floor(h);if(H!==this.hr){this.hr=H;if(H===6||H===12||H===18)this.bell(H===12?4:2)}}},
+  thunder(v){const t=this.c.currentTime+Math.random()*.5;this.hit({f:900,to:60,type:'lowpass',d:2.8,a:.03,v:v||.5,at:t,hall:1});this.hit({f:160,to:50,type:'lowpass',d:3.6,a:.25,v:.45,at:t+.12})},
+  bell(n){for(let k=0;k<n;k++)for(const[m,v]of[[1,.05],[2.01,.03],[2.76,.022],[5.4,.008]])this.tone({f:392*m,d:3.2/m+.4,v,at:this.c.currentTime+k*1.35,hall:1})},
+  /* ---------- works and blades ---------- */
+  strikes(){if(!this.V.zoom||this.V.zoom<.4||speed>5||!speed)return;const V=Iso.view(),now=performance.now();let n=0;for(const p of Folk.list){if(!(p.lunge>.18)||p.dead||p.sndT>now||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)continue;p.sndT=now+450;if(++n>4)break;const pan=cl((Iso.sx(p.x,p.y)/cv.width-.5)*1.7,-1,1),s=p.state,v=.1*this.V.zoom;
+      if(s==='chop'||s==='sticks')this.hit({f:620,d:.09,v:v*2.2,q:3,pan,hall:1});else if(/forge|smith|smelt/.test(s))this.tone({f:1750+Math.random()*250,d:.5,v:v*.55,type:'triangle',pan,hall:1});else if(/mine|dig|quarry|pan/.test(s))this.hit({f:2300,d:.06,v:v*1.7,q:4,pan,hall:1});else if(p.war||p.sol&&/fight|attack|duel/.test(s)||s==='brawl'||s==='fight'){this.tone({f:2100+Math.random()*1400,d:.22,v:v*.4,type:'square',lp:5200,pan,hall:1});this.hit({f:300,d:.1,v:v*1.4,pan})}else this.hit({f:950,d:.05,v:v*1.5,q:2.5,pan})}},
+  ui(k){if(!this.c)return;if(k==='open')this.tone({f:520,to:780,d:.14,v:.06,bus:'ui'});else if(k==='bad'){this.tone({f:210,to:150,d:.5,v:.12,type:'triangle',bus:'ui'})}else if(k==='good')[523,659,784].forEach((f,i)=>this.tone({f,d:.5,v:.05,at:this.c.currentTime+i*.09,bus:'ui'}));else this.tone({f:660,d:.05,v:.05,type:'triangle',bus:'ui'})},
+  /* ---------- music ---------- */
+  M:{title:{r:146.8,s:[0,2,4,7,9],ch:[0,3,1,4],t:2.6,d:.5,v:1},morning:{r:174.6,s:[0,2,4,7,9],ch:[0,2,3,1],t:2.1,d:.62,v:.9},day:{r:196,s:[0,2,4,7,9],ch:[0,3,4,1],t:2.2,d:.46,v:.75},evening:{r:164.8,s:[0,3,5,7,10],ch:[0,2,3,1],t:2.7,d:.42,v:.85},night:{r:130.8,s:[0,3,5,7,10],ch:[0,3,0,2],t:3.4,d:.24,v:.7},winter:{r:155.6,s:[0,2,3,7,8],ch:[0,2,1,3],t:3.1,d:.34,v:.8},war:{r:110,s:[0,1,5,7,8],ch:[0,1,0,3],t:1.5,d:.5,v:1,drum:1},grief:{r:123.5,s:[0,2,3,7,8],ch:[0,3,2,1],t:3.4,d:.28,v:.9},wonder:{r:185,s:[0,2,4,6,9],ch:[0,1,3,2],t:2.2,d:.7,v:1}},
+  tune(){if(typeof Menu!=='undefined'&&Menu.on&&!Menu.play)return'title';if(this.wonder>0)return'wonder';if(this.heat>0||this.V.people&&Folk.tribes&&War.list.some(w=>War.live(w)&&w.battle))return'war';if(this.grief>0)return'grief';const h=hourAt(),s=seasonAt();return h<5||h>21?'night':s===3?'winter':h<10?'morning':h<17?'day':'evening'},
+  play(){const c=this.c;if(!Settings.v.music)return;if(this.next<c.currentTime)this.next=c.currentTime+.1;let g=0;while(this.next<c.currentTime+1.2&&g++<8){const M=this.M[this.mood]||this.M.day,era=Folk.tribes?Math.max(1,...[...Folk.tribes.values()].map(t=>t.era||1)):1,at=this.next,b=M.t/4,k=this.step%16,note=(i,o)=>M.r*Math.pow(2,o+Math.floor(i/5)+M.s[((i%5)+5)%5]/12);
+        if(k===0){this.mood=this.tune();const rt=M.ch[this.chord++%4];this.rt=rt;for(const[i,o]of[[rt,-1],[rt+2,0],[rt+4,0]].concat(era>=3?[[rt+1,1]]:[]))for(const dt of[-1.5,1.5])this.tone({f:note(i,o)+dt*.35,type:era>=5?'sawtooth':'triangle',lp:era>=5?620:900,a:M.t*1.1,d:M.t*4,v:.028*M.v,at,bus:'music',hall:1})}
+        if(M.drum&&(k%4===0||k%8===6)){this.tone({f:78,to:42,d:.5,v:.26,at,bus:'music'});this.hit({f:190,type:'lowpass',d:.16,v:.2,at,bus:'music'})}
+        if(Math.random()<M.d*(k%2?.55:1)){this.ln=cl((this.ln==null?5:this.ln)+[-2,-1,-1,1,1,2][Math.random()*6|0],0,11);const f=note(this.ln+(this.rt||0)%2,1),v=(.045+Math.random()*.035)*M.v;this.tone({f,type:'triangle',d:1.7,v,at,bus:'music',hall:1,lp:2600});if(era>=2)this.tone({f:f*2,d:.7,v:v*.22,at,bus:'music',hall:1})}
+        this.step++;this.next+=b}},
+  frame(dt){if(!this.c)return;if(typeof Cinema!=='undefined'&&Cinema.on)return;/* the opening has its own score */if(document.hidden){if(this.c.state==='running')this.c.suspend();return}if(this.c.state==='suspended'&&this.armed)this.c.resume();if(this.c.state!=='running'||!W||!Env.G||!Settings.v.master)return;for(const k of['heat','wonder','grief'])if(this[k]>0)this[k]-=dt;this.t+=dt;if(this.t>.4){this.t=0;try{this.nature()}catch(e){if(!this.er){this.er=1;console.warn(e)}}}try{this.strikes()}catch(e){}this.play()},
+};
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{Sound.armed=1;Sound.start()},{capture:true});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))Sound.ui('tap')});
+document.addEventListener('visibilitychange',()=>{if(Sound.c&&document.hidden)Sound.c.suspend()});
+DV.on('settings',()=>Sound.vol());DV.on('frame',dt=>Sound.frame(dt));
+DV.on('memory',m=>{const w=m.importance||m.imp||m.w||0;if(/war|battle/.test(m.kind||m.type||''))Sound.heat=60;else if(/plague|famine|disaster|collapse|death/.test(m.kind||m.type||''))Sound.grief=45;else if(w>=3)Sound.wonder=30});
+{const T=HUD.toast;HUD.toast=function(t,x,o={}){const n=this.queue.length;T.call(this,t,x,o);if(this.queue.length>n)Sound.ui(o.cls==='bad'?'bad':o.long?'good':'open')}}
+
+;

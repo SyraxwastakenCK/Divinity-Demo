@@ -1,0 +1,149 @@
+# words that come before all the others: names of wars, ages and places in titles
+More of the § Age of Hope ⇒ §1 Dönen Işık Çağı Üzerine (devamı)
+More of the Age of Hope ⇒ Dönen Işık Çağı Üzerine (devamı)
+More of the § Age of Sun ⇒ §1 Altın Öğle Çağı Üzerine (devamı)
+More of the Age of Sun ⇒ Altın Öğle Çağı Üzerine (devamı)
+More of the § Age of Tears ⇒ §1 Ağlayan Gök Çağı Üzerine (devamı)
+More of the Age of Tears ⇒ Ağlayan Gök Çağı Üzerine (devamı)
+More of the § Age of the Moon ⇒ §1 Uzun Geceler Çağı Üzerine (devamı)
+More of the Age of the Moon ⇒ Uzun Geceler Çağı Üzerine (devamı)
+More of the § Age of Wonders ⇒ §1 Uyanan Akıl Çağı Üzerine (devamı)
+More of the Age of Wonders ⇒ Uyanan Akıl Çağı Üzerine (devamı)
+More of the § Age of Chaos ⇒ §1 Kırık Terazi Çağı Üzerine (devamı)
+More of the Age of Chaos ⇒ Kırık Terazi Çağı Üzerine (devamı)
+More of the § Age of Ice ⇒ §1 Ak Sessizlik Çağı Üzerine (devamı)
+More of the Age of Ice ⇒ Ak Sessizlik Çağı Üzerine (devamı)
+More of the § Age of Darkness ⇒ §1 Karanlık Çağ Üzerine (devamı)
+More of the Age of Darkness ⇒ Karanlık Çağ Üzerine (devamı)
+More of the § Age of Sorrow ⇒ §1 Ağır Yürek Çağı Üzerine (devamı)
+More of the Age of Sorrow ⇒ Ağır Yürek Çağı Üzerine (devamı)
+More of the § Age of Ash ⇒ §1 Boz Gök Çağı Üzerine (devamı)
+More of the Age of Ash ⇒ Boz Gök Çağı Üzerine (devamı)
+More of the § ⇒ § Üzerine (devamı)
+More of § ⇒ § Üzerine (devamı)
+The war of § ⇒ § savaşı
+The § war of § ⇒ §2^in §1 savaşı
+The war of §, the § ⇒ §1 (§2) savaşı
+The § war of §, the § ⇒ §2 (§3) uğruna §1 savaş
+The war of § Coast ⇒ § Kıyısı savaşı
+The § war of § Coast ⇒ §2 Kıyısı §1 savaşı
+The war of the § Coast ⇒ § Kıyısı savaşı
+The § war of the § Coast ⇒ §2 Kıyısı §1 savaşı
+The war of § Hills ⇒ § Tepeleri savaşı
+The § war of § Hills ⇒ §2 Tepeleri §1 savaşı
+The war of the § Hills ⇒ § Tepeleri savaşı
+The § war of the § Hills ⇒ §2 Tepeleri §1 savaşı
+The war of § Pass ⇒ § Geçidi savaşı
+The § war of § Pass ⇒ §2 Geçidi §1 savaşı
+The war of the § Pass ⇒ § Geçidi savaşı
+The § war of the § Pass ⇒ §2 Geçidi §1 savaşı
+The war of § Narrows ⇒ § Darboğazı savaşı
+The § war of § Narrows ⇒ §2 Darboğazı §1 savaşı
+The war of the § Narrows ⇒ § Darboğazı savaşı
+The § war of the § Narrows ⇒ §2 Darboğazı §1 savaşı
+The war of § Neck ⇒ § Kıstağı savaşı
+The § war of § Neck ⇒ §2 Kıstağı §1 savaşı
+The war of the § Neck ⇒ § Kıstağı savaşı
+The § war of the § Neck ⇒ §2 Kıstağı §1 savaşı
+The war of § Strait ⇒ § Boğazı savaşı
+The § war of § Strait ⇒ §2 Boğazı §1 savaşı
+The war of the § Strait ⇒ § Boğazı savaşı
+The § war of the § Strait ⇒ §2 Boğazı §1 savaşı
+The war of § Valley ⇒ § Vadisi savaşı
+The § war of § Valley ⇒ §2 Vadisi §1 savaşı
+The war of the § Valley ⇒ § Vadisi savaşı
+The § war of the § Valley ⇒ §2 Vadisi §1 savaşı
+The war of § Bay ⇒ § Koyu savaşı
+The § war of § Bay ⇒ §2 Koyu §1 savaşı
+The war of the § Bay ⇒ § Koyu savaşı
+The § war of the § Bay ⇒ §2 Koyu §1 savaşı
+The war of § Ford ⇒ § Sığ Geçidi savaşı
+The § war of § Ford ⇒ §2 Sığ Geçidi §1 savaşı
+The war of the § Ford ⇒ § Sığ Geçidi savaşı
+The § war of the § Ford ⇒ §2 Sığ Geçidi §1 savaşı
+The war of § Heights ⇒ § Tepeleri savaşı
+The § war of § Heights ⇒ §2 Tepeleri §1 savaşı
+The war of the § Heights ⇒ § Tepeleri savaşı
+The § war of the § Heights ⇒ §2 Tepeleri §1 savaşı
+The war of § Oasis ⇒ § Vahası savaşı
+The § war of § Oasis ⇒ §2 Vahası §1 savaşı
+The war of the § Oasis ⇒ § Vahası savaşı
+The § war of the § Oasis ⇒ §2 Vahası §1 savaşı
+The war of § Mouth ⇒ § Ağzı savaşı
+The § war of § Mouth ⇒ §2 Ağzı §1 savaşı
+The war of the § Mouth ⇒ § Ağzı savaşı
+The § war of the § Mouth ⇒ §2 Ağzı §1 savaşı
+The war of § River Mouth ⇒ § Irmak Ağzı savaşı
+The § war of § River Mouth ⇒ §2 Irmak Ağzı §1 savaşı
+The war of the § River Mouth ⇒ § Irmak Ağzı savaşı
+The § war of the § River Mouth ⇒ §2 Irmak Ağzı §1 savaşı
+The war of the Isle of § ⇒ § Adası savaşı
+The war of Mount § ⇒ § Dağı savaşı
+The war for § ⇒ § savaşı
+The § war for § ⇒ §2^in §1 savaşı
+The war for §, the § ⇒ §1 (§2) savaşı
+The § war for §, the § ⇒ §2 (§3) uğruna §1 savaş
+The war for § Coast ⇒ § Kıyısı savaşı
+The § war for § Coast ⇒ §2 Kıyısı §1 savaşı
+The war for the § Coast ⇒ § Kıyısı savaşı
+The § war for the § Coast ⇒ §2 Kıyısı §1 savaşı
+The war for § Hills ⇒ § Tepeleri savaşı
+The § war for § Hills ⇒ §2 Tepeleri §1 savaşı
+The war for the § Hills ⇒ § Tepeleri savaşı
+The § war for the § Hills ⇒ §2 Tepeleri §1 savaşı
+The war for § Pass ⇒ § Geçidi savaşı
+The § war for § Pass ⇒ §2 Geçidi §1 savaşı
+The war for the § Pass ⇒ § Geçidi savaşı
+The § war for the § Pass ⇒ §2 Geçidi §1 savaşı
+The war for § Narrows ⇒ § Darboğazı savaşı
+The § war for § Narrows ⇒ §2 Darboğazı §1 savaşı
+The war for the § Narrows ⇒ § Darboğazı savaşı
+The § war for the § Narrows ⇒ §2 Darboğazı §1 savaşı
+The war for § Neck ⇒ § Kıstağı savaşı
+The § war for § Neck ⇒ §2 Kıstağı §1 savaşı
+The war for the § Neck ⇒ § Kıstağı savaşı
+The § war for the § Neck ⇒ §2 Kıstağı §1 savaşı
+The war for § Strait ⇒ § Boğazı savaşı
+The § war for § Strait ⇒ §2 Boğazı §1 savaşı
+The war for the § Strait ⇒ § Boğazı savaşı
+The § war for the § Strait ⇒ §2 Boğazı §1 savaşı
+The war for § Valley ⇒ § Vadisi savaşı
+The § war for § Valley ⇒ §2 Vadisi §1 savaşı
+The war for the § Valley ⇒ § Vadisi savaşı
+The § war for the § Valley ⇒ §2 Vadisi §1 savaşı
+The war for § Bay ⇒ § Koyu savaşı
+The § war for § Bay ⇒ §2 Koyu §1 savaşı
+The war for the § Bay ⇒ § Koyu savaşı
+The § war for the § Bay ⇒ §2 Koyu §1 savaşı
+The war for § Ford ⇒ § Sığ Geçidi savaşı
+The § war for § Ford ⇒ §2 Sığ Geçidi §1 savaşı
+The war for the § Ford ⇒ § Sığ Geçidi savaşı
+The § war for the § Ford ⇒ §2 Sığ Geçidi §1 savaşı
+The war for § Heights ⇒ § Tepeleri savaşı
+The § war for § Heights ⇒ §2 Tepeleri §1 savaşı
+The war for the § Heights ⇒ § Tepeleri savaşı
+The § war for the § Heights ⇒ §2 Tepeleri §1 savaşı
+The war for § Oasis ⇒ § Vahası savaşı
+The § war for § Oasis ⇒ §2 Vahası §1 savaşı
+The war for the § Oasis ⇒ § Vahası savaşı
+The § war for the § Oasis ⇒ §2 Vahası §1 savaşı
+The war for § Mouth ⇒ § Ağzı savaşı
+The § war for § Mouth ⇒ §2 Ağzı §1 savaşı
+The war for the § Mouth ⇒ § Ağzı savaşı
+The § war for the § Mouth ⇒ §2 Ağzı §1 savaşı
+The war for § River Mouth ⇒ § Irmak Ağzı savaşı
+The § war for § River Mouth ⇒ §2 Irmak Ağzı §1 savaşı
+The war for the § River Mouth ⇒ § Irmak Ağzı savaşı
+The § war for the § River Mouth ⇒ §2 Irmak Ağzı §1 savaşı
+The war for the Isle of § ⇒ § Adası savaşı
+The war for Mount § ⇒ § Dağı savaşı
+The war of the claim on § ⇒ § üzerindeki hak savaşı
+The § war of the claim on § ⇒ §2 üzerindeki §1 hak savaşı
+pious and learned ⇒ dindar ve bilgili
+hard-working,set in their ways ⇒ çalışkan, alışkanlığından vazgeçmez
+§ the sick feel better where they pass ⇒ §, geçtiği yerde hastalar iyileşir
+It shows this: § ⇒ Üzerinde şu görülüyor: §
+The rain flooded the low ground: § places under water. ⇒ Yağmur alçak yerleri bastı: § yer su altında.
+Great storm: The rain flooded the low ground: § places under water. ⇒ Büyük fırtına: Yağmur alçak yerleri bastı: § yer su altında.
+§ of § led to a kill, mostly § ⇒ §2 avın §1 tanesi başarılı oldu, çoğu §3
+§ of § led to a kill ⇒ §2 avın §1 tanesi başarılı oldu

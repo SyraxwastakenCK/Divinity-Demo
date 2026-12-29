@@ -1,0 +1,9 @@
+# made by python3 tools/lang.py, python3 build.py and python3 tools/app.py
+dist/index.html
+dist/lang_tr.js
+site/
+node_modules
+__pycache__/
+undefined/
+a/
+.env*

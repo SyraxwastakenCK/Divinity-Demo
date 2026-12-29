@@ -1,0 +1,8 @@
+/* The same seed gives the same land: twice in this version, and the same land as the original build. usage: node tests/seeds.js */
+const L=require('./lib.js'),fs=require('fs'),path=require('path');let bad=0;const ok=(n,v,x)=>{console.log((v?'PASS ':'FAIL ')+n+(x!==undefined?' '+JSON.stringify(x):''));if(!v)bad++};
+const print=()=>{let h=2166136261;const u=new Uint8Array(W.H.buffer,W.H.byteOffset,W.H.byteLength);for(let i=0;i<u.length;i++){h^=u[i];h=Math.imul(h,16777619)}let t=0;for(const c of W.veg.chunks)t+=c.trees.length;return[h>>>0,t]};
+(async()=>{const o=await L.open(),p=o.p;try{const mk=async(seed,type)=>{await L.world(p,{size:192,type,seed,wildlife:false,humans:false,opt:null,gen:2,oldLand:2});return p.evaluate(print)};
+ const a=await mk('500','continents'),b=await mk('77','islands'),c=await mk('500','continents');ok('same seed, same land',a[0]===c[0],[a,c]);ok('other seed, other land',a[0]!==b[0]);
+ await p.route('**/old',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync(path.join(__dirname,'../original/index.v1798037489.html'),'utf8')}));await p.goto(p.url().replace(/\?.*/,'old'),{waitUntil:'commit'});await p.waitForFunction(()=>{try{return W&&$('#load').style.display==='none'}catch(e){return false}},null,{timeout:120000});
+ await p.evaluate(()=>{Object.assign(cfg,{size:192,type:'continents',seed:'500',wildlife:false,humans:false,gen:2});W=null;build()});await p.waitForFunction(()=>W&&$('#load').style.display==='none',null,{timeout:120000});const q=await p.evaluate(print);ok('the same land as in the version before',q[0]===a[0],[a,q])
+}catch(e){ok('run',false,e.message.slice(0,400))}finally{await o.close()}process.exit(bad?1:0)})();

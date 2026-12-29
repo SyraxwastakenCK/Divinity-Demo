@@ -1,0 +1,5 @@
+/* one world, some years, print state and what the new systems did: node tests/smoke.js size seed years */
+const L=require('./lib');(async()=>{const[,,n=192,seed='4242',y=8]=process.argv;const o=await L.open();try{await L.world(o.p,{size:+n,type:'continents',seed,wildlife:true,humans:true});
+ const ms=await L.years(o.p,+y);console.log(JSON.stringify(await L.state(o.p),null,1),ms+' ms/yr');
+ console.log(JSON.stringify(await o.p.evaluate(()=>({name:Cosmos.name,dT:Cosmos.dT,veins:Geology.list.map(v=>v.k).join(' '),q:Psyche.quarrels,th:Psyche.thefts,mv:Psyche.moves,sent:Journey.sent,lost:Journey.lost,env:Diplomacy.sent,pacts:Diplomacy.P,cult:Ethnos.list.map(c=>c.name+':'+c.people),census:Census.world.slice(-2),ev:Folk.log.filter(e=>/exploration|diplomacy|justice|contact|migration|fame|crisis|climate|culture/.test(e.kind)).slice(-40).map(e=>e.kind+': '+e.text),pr:[...Folk.tribes.values()].map(t=>t.mkt&&Object.entries(t.mkt.p).map(x=>x[0]+x[1].toFixed(1)).join(' '))})),null,1));
+ console.log('errors',o.errs.length,[...new Set(o.errs)].slice(0,8).join('\n'))}finally{await o.close()}})();

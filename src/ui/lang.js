@@ -1,0 +1,112 @@
+/* ---- src/ui/lang.js ---- */
+'use strict';
+/* ===== The language of the game =====
+   The world thinks and writes in English (events, chronicles, saves); what is shown is put into the chosen language at the moment it is shown. So an
+   old world is read in the new language too, and the language can be changed at any time.
+   dist/lang_tr.js (made by tools/lang.py from src/lang/tr/*.txt) holds sentences with gaps: '§ and § are at war' -> '§ ile § savaşta'. A gap may be moved
+   (§2 is the second gap of the English line) and may carry a Turkish ending that follows the sound of the word: §^i §^in §^e §^de §^den §^le §^li §^ler §^si §^siz.
+   Dil.t(s) gives the words; a watcher puts every text that comes into the page through it; words drawn on a canvas go through it too. */
+const Dil={
+  cur:'en',D:null,X:null,C:new Map(),LIST:{en:'English',tr:'Türkçe'},log:null,
+  want(){let v='';try{v=localStorage.getItem('divinity.lang')||''}catch(e){}if(this.LIST[v])return v;return/^tr\b/i.test(navigator.language||'')?'tr':'en'},
+  /* ---------- the endings ---------- */
+  UN:{0:'sıfır',1:'bir',2:'iki',3:'üç',4:'dört',5:'beş',6:'altı',7:'yedi',8:'sekiz',9:'dokuz',10:'on',20:'yirmi',30:'otuz',40:'kırk',50:'elli',60:'altmış',70:'yetmiş',80:'seksen',90:'doksan'},
+  SOFT:{kurt:'kurd',ağaç:'ağac',kitap:'kitab',yurt:'yurd',kanat:'kanad',geçit:'geçid',amaç:'amac',kılıç:'kılıc',mızrakçı:'mızrakçı',oğul:'oğl',şehir:'şehr',nehir:'nehr',ırk:'ırk',borç:'borc',sulh:'sulh',vakit:'vakt',karın:'karn',ağız:'ağz',boğaz:'boğaz',çocuk:'çocuğ',denk:'deng',renk:'reng',halk:'halk',göç:'göç',savaş:'savaş',at:'at',ot:'ot',et:'et',devlet:'devlet',millet:'millet',ürün:'ürün',inanç:'inanc',kazanç:'kazanc',sevinç:'sevinc',grup:'grub',mektup:'mektub',cilt:'cild'},
+  /* 'three of five' -> 5'in 3'ü; the third person with a case after it */
+  end(w,k,own){const m=/^si(ni|ne|nin|nde|nden)$/.exec(k);if(!m)return this.end1(w,k,own);const a=this.end1(w,'si',own),v=/[ıiuü](?=[^ıiuüaeoö]*$)/.exec(a),I=v?v[0]:'i',A='ıu'.includes(I)?'a':'e';return a+{ni:'n'+I,ne:'n'+A,nin:'n'+I+'n',nde:'nd'+A,nden:'nd'+A+'n'}[m[1]]},
+  num(s){const m=/(\d+)\D*$/.exec(s);if(!m)return s;const n=+m[1];if(!n)return'sıfır';if(n%10)return this.UN[n%10];if(n%100)return this.UN[n%100];return n%1000?'yüz':n%1e6?'bin':'milyon'},
+  end1(w,k,own){const raw=w.replace(/[\s"”’')\].,;:!?]+$/,'');if(!raw)return w;const dig=/\d[%°]?$/.test(raw),b=(dig?this.num(raw):raw).toLocaleLowerCase('tr'),vs=b.replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/[áàä]/g,'a').replace(/[éèêë]/g,'e').replace(/[íì]/g,'i').replace(/[óòô]/g,'o').replace(/[úù]/g,'u').replace(/[yý]$/,'i').match(/[aeıioöuü]/g),v=vs?vs[vs.length-1]:'i';
+    const back='aıou'.includes(v),I={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[v],A=back?'a':'e',L=b[b.length-1],vow=/[aeıioöuüâîûy]/.test(L)&&!(L==='y'&&!own),hard=/[fstkçşhpx]/.test(L);
+    /* '... teknesi', 'halkın evi': a word that already says whose it is takes an n */
+    const pos=!own&&!dig&&/ /.test(b)&&/[bcçdfgğhjklmnprsştvyz][ıiuü]$/.test(b),q=own||dig?"'":'';let r=raw,e='';
+    if(!q&&!vow&&/^(i|in|e|si|im)$/.test(k)){const lw=(/[^ -]+$/.exec(raw)||[raw])[0],lo=lw.toLocaleLowerCase('tr'),so=this.SOFT[lo]||(/[aeıioöuü].*[aeıioöuü]k$/.test(lo)?lo.slice(0,-1)+'ğ':'');if(so)r=raw.slice(0,-lw.length)+(lw[0]!==lo[0]?so[0].toLocaleUpperCase('tr')+so.slice(1):so)}
+    if(k==='i')e=(vow?pos?'n':'y':'')+I;else if(k==='in')e=(vow?'n':'')+I+'n';else if(k==='e')e=(vow?pos?'n':'y':'')+A;
+    else if(k==='de')e=(pos?'n':'')+(hard&&!pos?'t':'d')+A;else if(k==='den')e=(pos?'n':'')+(hard&&!pos?'t':'d')+A+'n';else if(k==='le')e=(vow?'y':'')+'l'+A;
+    else if(k==='li')return raw+(dig?"'":'')+'l'+I;else if(k==='siz')return raw+'s'+I+'z';else if(k==='ler')return raw+(q&&!own?q:'')+'l'+A+'r';else if(k==='si')e=(vow?'s':'')+I;else if(k==='ce')e=(pos?'n':'')+(hard?'ç':'c')+A;else return w;
+    return r+q+e},
+  /* 'hundred and twenty-first' -> 'yüz yirmi birinci' */
+  ORD:null,ordw(s,c){/* c: 'twenty-one', not 'twenty-first' */if(!this.ORD){const O=this.ORD=new Map(),S=Scripture;S.O1.forEach((w,i)=>w&&O.set(w,[i,1]));S.T2.forEach((w,i)=>w&&O.set(w,[i*10,1]));S.T1.forEach((w,i)=>w&&O.set(w,[i*10,0]));S.W1.forEach((w,i)=>i&&O.set(w,[i,0]));O.set('hundred',[100,0]);O.set('hundredth',[100,1]);O.set('thousand',[1000,0]);O.set('thousandth',[1000,1])}
+    let n=0,k=0,end=0;for(const w of s.toLowerCase().split(/[ -]/)){if(w==='and')continue;if(end)return 0;const q=this.ORD.get(w)||(/^\d+$/.test(w)?[+w,0]:null);if(!q)return 0;if(q[0]===1000){n+=(k||1)*1000;k=0}else if(q[0]===100)k=(k||1)*100;else k+=q[0];end=q[1]}return end?c?0:n+k:c?n+k:0},
+  ordt(n,c){const L=[],h=Math.floor(n%1000/100),t=Math.floor(n%100/10)*10,u=n%10,k=Math.floor(n/1000),U=this.UN;if(k)L.push(...(k>1?[k<10?U[k]:String(k)]:[]),'bin');if(h)L.push(...(h>1?[U[h]]:[]),'yüz');if(t)L.push(U[t]);if(u)L.push(U[u]);if(c)return L.join(' ');const w=L.pop(),v=w.match(/[aeıioöuü]/g).pop(),I={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[v];L.push((w==='dört'?'dörd':w)+(/[aeıioöuü]$/.test(w)?'':I)+'nc'+I);return L.join(' ')},
+  /* ---------- finding the words ---------- */
+  build(D){this.D=new Map();const P=[],F=new Map();for(const k in D){const v=D[k];this.D.set(k,v);if(k.includes('§')){const w=[...new Set(k.replace(/§/g,' ').match(/[A-Za-z][A-Za-z']+/g)||[])];if(w.length){P.push([k,v,w]);for(const x of w)F.set(x,(F.get(x)||0)+1)}}}
+    this.X=new Map();for(const[k,v,w]of P){let b=w[0];for(const x of w)if(F.get(x)<F.get(b))b=x;let L=this.X.get(b);if(!L)this.X.set(b,L=[]);L.push({k,v,n:k.replace(/§/g,'').length,g:k.split('§').length-1,re:null,gen:/^(?:[Tt]he )?§ (?:of|and)(?: the)? §$/.test(k)})}
+    /* 'Wild Boar' is also found as 'wild boar' */for(const[k,v]of[...this.D])if(k.length<34&&/^[A-Z][a-z]+(?: [A-Z][a-z]+)+$/.test(k)){const l=k.toLowerCase();if(!this.D.has(l))this.D.set(l,v[0]+v.slice(1).toLocaleLowerCase('tr'))}
+    this.C.clear();this.M.clear()},
+  isName(s){return/^(?:[Tt]he )?[A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]*(?:(?: (?:of|the|ibn|bint|von|af|the of|(?!(?:a|an|and|are|as|at|ate|but|by|came|did|died|fell|felt|for|from|gave|goes|got|had|has|have|he|her|hid|him|his|if|in|into|is|it|its|knew|laid|led|left|lost|made|may|met|must|near|nor|not|now|off|on|onto|or|our|out|over|owes|own|paid|past|per|put|ran|rode|sang|sat|saw|says|see|sent|set|she|slew|so|sold|than|that|they|to|took|told|under|up|upon|via|vs|was|went|were|when|who|will|with|won)\b)[a-z]{2,4})){0,2} (?:al-)?[A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]*)*$/.test(s)},
+  TITLE:/^(Consul|Emperor|Empress|King|Queen|Lord|Lady|Chief|Captain|Prince|Princess|President|Elder|Shaman|Regent|Marshal|General|High Priest|High Priestess|Hero|Saint) (.+)$/,
+  name(s){s=s.replace(/^[Tt]he /,'');let m=this.TITLE.exec(s);if(m){const q=this.one(m[1]);if(q)return this.cap(q[0])+' '+this.name(m[2])}m=/^(.+? of .+?) (\d+)$/.exec(s);if(m)return this.name(m[1])+' '+m[2];m=/^(.+?) of (?:the )?(.+)$/.exec(s);if(m)return this.end(this.name(m[2]),'li')+' '+m[1];m=/^(.+?) the (.+)$/.exec(s);if(m){const q=this.D.get('the '+m[2])||this.D.get(m[2]);return q?q.replace(/^./,c=>c.toLocaleUpperCase('tr'))+' '+m[1]:s}return s},
+  cap(s){return s.replace(/^[^\wçğıöşüÇĞİÖŞÜ]*./,c=>c.toLocaleUpperCase('tr'))},
+  fill(p,G){/* G: [words, is it a name of its own] */let i=0;return p.replace(/§(\d?)(?:\^(sinden|sinde|sinin|sini|sine|ler|den|siz|in|de|le|li|si|ce|i|e))?/g,(m,n,k,at)=>{let g=G[n?n-1:i];if(!n)i++;if(!g)return'';if(at>1&&/[.!?] $/.test(p.slice(at-2,at)))g=[this.cap(g[0]),g[1]];if(!k)return g[0];const E=/^([\uE000-\uE0FF])$/.exec(g[0]);if(E&&this.kids){const w=this.kids(E[1]),full=this.end(w,k,this.own(w));/* an ending on a word that stands in an element of its own */return g[0]+(full.startsWith(w)?full.slice(w.length):this.end(w,k,true).slice(w.length))}return this.end(g[0],k,g[1])})},
+  SEN:/[^\s.][.!?]["”]? +["“]?[A-ZÀ-Þ]/,
+  own(w){return/^[A-ZÀ-ÞÇĞİÖŞÜ]/.test(w)&&!this.R.has(w)},R:new Set(),
+  one(s){/* -> [words, found?, a name?] */let v=this.D.get(s);if(v!==undefined)return[v,1,0];
+    const c=s[0],lo=c.toLowerCase(),up=c.toUpperCase();if(c!==lo){v=this.D.get(lo+s.slice(1));if(v!==undefined)return[this.cap(v),1,0]}else if(c!==up){v=this.D.get(up+s.slice(1));if(v!==undefined)return[v[0].toLocaleLowerCase('tr')+v.slice(1),1,0]}
+    if(/^(?:the|a|an|The|A|An) /.test(s)){const q=s.replace(/^(?:the|a|an) +/i,'');if(!q)return null;v=this.D.get(q)||this.D.get(q[0].toLowerCase()+q.slice(1));if(v!==undefined)return[c===up?this.cap(v):v,1,0]}
+    return null},
+  /* what was looked up is kept: a sentence is tried in many ways, and its pieces come back in most of them */
+  M:new Map(),go(s,d,ns){const k=ns?'\n'+s:s,q=this.M.get(k);if(q&&(q[0][1]||q[1]<=d))return q[0];const r=this.go1(s,d,ns);if(this.M.size>30000)this.M.clear();this.M.set(k,[r,d]);return r},
+  go1(s,d,ns){/* s without blanks at its ends; ns: only as one whole */
+    if(!/[A-Za-zÀ-ÿ]/.test(s))return[s,1,0];if(d&&/(?:th|st|nd|rd)$/.test(s)){const n=this.ordw(s);if(n){const o=n===1?'ilk':this.ordt(n);return[/^[A-Z]/.test(s)?this.cap(o):o,1,0]}}let r=this.one(s);if(r)return r;if(d&&/^[a-z]+(?:[ -][a-z]+){0,6}$/.test(s)){const n=this.ordw(s,1);if(n>1)return[this.ordt(n,1),1,0]}if(d&&s==='one')return['bir',1,0];if(d&&(r=/^an? ([a-z][a-z ]+)$/.exec(s))){const q=this.one(r[1]);if(q)return q}if(d>5)return[s,0,0];
+    /* the points at the end are no part of what is looked up */let m=/^([^]*[^.:,;])([.:,;])$/.exec(s);if(m){r=this.go(m[1],d,ns);return[m[2]==='.'&&/[.!?…]$/.test(r[0])?r[0]:r[0]+m[2],r[1],0]}
+    m=/^(.*[^!?…])([!?…]+)$/.exec(s);if(m){r=this.one(m[1]);if(r)return[r[0]+m[2],1,0]}
+    m=/^([“"'(‘])(.*?)([”"')’]?[.,!?]?)$/.exec(s);if(m&&m[2]&&!/^\W*$/.test(m[2])){r=this.go(m[2],d+1);if(r[1])return[m[1]+r[0]+m[3],1,r[2]]}
+    /* a sign before or behind the words */
+    m=/^([–—−+·•:*▸▾>]\s*)(\S[^]*)$/.exec(s);if(m){r=this.go(m[2],d+1);if(r[1])return[m[1]+r[0],1,0]}m=/^([^]*\S)(\s*[*▾▸›…])$/.exec(s);if(m){r=this.go(m[1],d+1);if(r[1])return[r[0]+m[2],1,0]}
+    if(/^[a-z-]+(?:,[a-z-]+)+$/.test(s)){const Q=s.split(',').map(x=>this.one(x));if(Q.every(Boolean))return[Q.map(q=>q[0]).join(', '),1,0]}
+    /* a banner: the name and how many they are */m=/^(.+) (\d+)$/.exec(s);if(m&&this.isName(m[1])&&!this.one(m[1].replace(/^[Tt]he /,'').split(' ')[0]))return[this.name(m[1])+' '+m[2],1,1];
+    /* 'the A at X; and the B at Y' */
+    if(d&&/; /.test(s)&&!this.SEN.test(s)){const Q=s.split(/;\s+(?:and\s+)?/).map(x=>this.go(x,d+1));if(Q.every(q=>q[1]))return[Q.map(q=>q[0]).join('; '),1,Q[Q.length-1][2]]}
+    /* 'A of the X, B of the Y and C of the Z' */
+    if(d&&/^[^;:.]*(?:, | and )[^;:.]*$/.test(s)&&/^(?:[Tt]he )?[A-ZÀ-Þ]/.test(s)){const Q=[];for(const x of s.split(/,\s+(?:and\s+)?|\s+and\s+/)){const m=/^(.+?) (of the|among the|at) (.+)$/.exec(x),A=m?[m[1],m[3]]:[x];if(!m&&Q.length&&/^the /.test(x)&&!/^[Tt]he /.test(s)||!A.every(q=>this.isName(q)&&!this.one(q.replace(/^[Tt]he /,'').split(' ')[0]))){Q.length=0;break}const N=A.map(q=>[this.name(q),1]);Q.push(m?this.fill({'of the':'§2 halkından §1','among the':'§2^den §1',at:'§2^de §1'}[m[2]],N):N[0][0])}if(Q.length>1)return[Q.slice(0,-1).join(', ')+' ve '+Q[Q.length-1],1,1]}
+    /* sentences with gaps */
+    const W=new Set((s.match(/[A-Za-z][A-Za-z']+/g)||[]).flatMap(w=>w.includes("'")?[w,w.replace(/'.*/,'')]:w)),K=[];for(const w of W){const L=this.X.get(w);if(L)for(const p of L)K.push(p)}
+    let low=null;if(/^[A-Z]/.test(s)){const l=s[0].toLowerCase()+s.slice(1),w0=/^[A-Za-z']{2,}/.exec(l),L=w0&&this.X.get(w0[0]);if(L)for(const p of L)K.push(p);low=l}else if(/^[a-z]/.test(s)&&d){const l=s[0].toUpperCase()+s.slice(1),w0=/^[A-Za-z']{2,}/.exec(l),L=w0&&this.X.get(w0[0]);if(L)for(const p of L)K.push(p);low=l}
+    /* 'Karim of the Osan' is a name, 'the walls of the town' is not */const nm=this.isName(s)&&!this.one(s.replace(/^[Tt]he /,'').split(' ')[0]);
+    const c0=/^[A-Z]/.test(s);let best=null;if(K.length){K.sort((a,b)=>b.n-a.n);let tried=0;for(const p of K){if(p.n>s.length||nm&&p.gen)continue;if(best&&best.ok)break;if(!p.re)p.re=new RegExp('^'+p.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').split('§').join('([^]*?)')+'$');let g=p.re.exec(s),lc=0;if(!g&&low){g=p.re.exec(low);lc=c0?1:-1}if(!g)continue;
+      /* a gap does not run over the end of a sentence, unless it holds whole ones */let over=0;for(let i=1;i<g.length;i++)if(this.SEN.test(g[i])){if(!p.b)p.b=p.k.split('§');const a=p.b[i-1],z=p.b[i];if(a&&!/[.:!?–"“(]\s*$/.test(a)||z&&!/[.!?"”]\s*$/.test(g[i])){over=1;break}}if(over)continue;
+      /* a gap that the new sentence leaves out may hold nothing */if(!p.u){const U=new Set();let i=0;p.v.replace(/§(\d?)/g,(m,n)=>U.add(n?+n:++i));p.u=U}let lost=0;for(let i=1;i<g.length;i++)if(!p.u.has(i)&&g[i].trim()&&!g.some((x,j)=>j&&j!==i&&p.u.has(j)&&x.toLowerCase()===g[i].toLowerCase()))lost=1;if(lost)continue;
+      const G=[];let ok=1;for(let i=1;i<g.length;i++){const q=/^(\s*)([^]*?)(\s*)$/.exec(g[i]);if(!q[2]){G.push([g[i],0]);continue}let u=null;/* a word that is great only because it begins the sentence */if(/^[A-Z]/.test(q[2])&&/(?:^|[.!?] )$/.test((p.b||(p.b=p.k.split('§')))[i-1])){const l=this.D.get(q[2][0].toLowerCase()+q[2].slice(1));const n=l===undefined&&this.ordw(q[2],1);if(l!==undefined)u=[l,1,0];else if(n>1)u=[this.ordt(n,1),1,0];else if(/^In the .+ year of the world$/.test(q[2]))u=this.go('i'+q[2].slice(1),d+1)}
+        if(!u)u=this.go(q[2],d+1);if(u[2]&&/(?:^|\W)[Tt]he $/.test((p.b||(p.b=p.k.split('§')))[i-1])){/* 'the Red Hunger' has words, 'Red Hunger' may be anybody's name */const w=this.one('the '+q[2]);if(w)u=w}if(!u[1])ok=0;G.push([q[1]+u[0]+q[3],u[2]])}
+      const frac=p.n/s.length;if(ok||(!best&&frac>.45)){let t=this.fill(p.v,G);if(lc>0||c0&&(p.k[0]==='§'||p.v[0]==='§'))t=this.cap(t);else if(lc<0&&!/^§/.test(p.v))t=t[0].toLocaleLowerCase('tr')+t.slice(1);best={t,ok,nm:/^the §$/i.test(p.k)&&G[0][1]?1:0}}if(++tried>14)break}}
+    if(best&&best.ok)return[best.t,1,best.nm||0];
+    /* 'the mayor Miretra' */
+    if((m=/^[Tt]he ([a-z]+(?: [a-z]+)?) ([A-ZÀ-Þ].*)$/.exec(s))&&this.isName(m[2])){const q=this.one(m[1]);if(q)return[this.cap(q[0])+' '+this.name(m[2]),1,1]}
+    if(this.isName(s)&&!/^(The|A|An|In|On|At|No|All|Their|Its|It|He|She|They) [a-z]/.test(s))return[this.name(s),1,1];
+    if(ns)return best?[best.t,0,0]:[s,0,0];
+    /* 'X, which A made; and Y, which B made' */
+    if(/, (?:which .+? (?:made|wrote)|who called it )/.test(s)){const P=s.split(/(?<=, which [^,;]+? (?:made|wrote)|, who called it [^,;]+?)(?:[,;] and |[,;] | and )(?=\S+[^]*?, wh)/);if(P.length>1){const Q=P.map(x=>this.go(x.trim(),d+1));if(Q.every(q=>q[1]))return[Q.length>1?Q.slice(0,-1).map(q=>q[0]).join(', ')+' ve '+Q[Q.length-1][0]:Q[0][0],1,0]}}
+    /* a list, or several sentences: as many of them together as there are words for */
+    const SN=s.split(/(?<=[.!?…]["”]?)\s+/);if(SN.length>2&&SN.length<13){const O=[];let all=1,joined=0;for(let i=0;i<SN.length;){let q=null,j=Math.min(SN.length,i+6);if(i===0&&j===SN.length)j--;for(;j>i+1&&!q;j--){const z=this.go(SN.slice(i,j).join(' '),d+1,1);if(z[1]){q=z;break}}if(q){joined=1;i=j}else{q=this.go(SN[i++],d+1);if(!q[1])all=0}O.push(q[0])}if(all||joined)return[O.map((q,i)=>i?this.cap(q):q).join(' '),all,0]}
+    for(const[re,j]of[[/(?<=[.!?…]["”]?)\s+/,' '],[/\s+·\s+/,' · '],[/\s+[–—]\s+/,' – '],[/\n+/,'\n'],[/;\s+/,'; '],[/:\s+/,': '],[/,\s+(?:and\s+)?/,', '],[/\s+and\s+/,' ve ']]){const P=s.split(re);if(P.length<2)continue;const Q=P.map(x=>x?this.go(x.trim(),d+1):[x,1,0]),k=Q.filter(q=>q[1]).length;if(k===P.length||(!best&&k&&j.length!==4&&re.source[0]!==',')){const t=Q.map((q,i)=>j===' '&&i&&/[.!?…"”]$/.test(Q[i-1][0])?this.cap(q[0]):q[0]).join(j);if(k===P.length)return[t,1,/^(?:, | ve )$/.test(j)?Q[k-1][2]:0];best={t,ok:0}}}
+    if(/\([^()]*\)/.test(s)){const m=/^([^]*?)\s*\(([^()]*)\)([^]*)$/.exec(s);if(m&&m[1]){const a=this.go(m[1],d+1),b=this.go(m[2],d+1);if(a[1]&&b[1])return[a[0]+' ('+b[0]+')'+m[3],1,0]}}
+    if((m=/^([+−-]?[\d.,/%×x°]+)\s+(.+)$/.exec(s))){r=this.go(m[2],d+1);if(r[1]&&!r[2])return[m[1]+' '+r[0],1,0]}
+    if((m=/^(.+?)\s+([+−-]?[\d.,/%×°]+)$/.exec(s))){r=this.go(m[1],d+1);if(r[1])return[r[0]+' '+m[2],1,r[2]]}
+    return best?[best.t,0,0]:[s,0,0]},
+  /* 13% -> %13 */pct(s){return s.replace(/(^|[^%\d.,])(\d+(?:[.,]\d+)?)%/g,'$1%$2')},
+  t(s){if(this.cur==='en'||!this.D||!s||!/[A-Za-z]{2}|\d%/.test(s))return s;if(!/[A-Za-z]{2}/.test(s))return this.pct(s);let r=this.C.get(s);if(r!==undefined)return r;const m=/^(\s*)([^]*?)(\s*)$/.exec(s),q=m[2].replace(/[ \t]+/g,' '),g=this.go(q,0);if(this.log&&!g[1])this.log.set(q,(this.log.get(q)||0)+1);r=m[1]+(g[0].includes('%')?this.pct(g[0]):g[0])+m[3];if(this.C.size>24000)this.C.clear();this.C.set(s,r);return r},
+  /* ---------- the page ---------- */
+  INL:/^(B|I|EM|STRONG|SPAN|A|U|SMALL|KBD|BUTTON|IMG|SVG|svg|CANVAS)$/,NO:/^(SCRIPT|STYLE|TEXTAREA|svg|SVG|CANVAS)$/,
+  text(n){if(n.__tr!==undefined&&n.nodeValue===n.__tr)return;const e=n.nodeValue;if(!/[A-Za-z]{2}|\d%/.test(e))return;const t=n.parentNode&&n.parentNode.nodeName==='TH'&&this.D.get('th:'+e)||this.t(e);if(t!==e){n.__en=e;n.__tr=t;n.nodeValue=t}else{n.__en=n.__tr=undefined}},
+  /* a sentence with elements inside ('The <b>X</b> took <b>Y</b>'): the whole of it first, and the elements go where the new sentence wants them */
+  mixed(P){let tx=0,el=0;for(const c of P.childNodes){if(c.nodeType===3){if(/[A-Za-z]{2}/.test(c.nodeValue))tx++}else if(c.nodeType===1){if(!this.INL.test(c.nodeName))return false;el++}}if(!tx||!el||el>40)return false;const N=[...P.childNodes];if(N.some(n=>n.nodeType===3&&n.__tr!==undefined&&n.nodeValue===n.__tr))return false;
+    const E=[];let s='';for(const c of N)if(c.nodeType===3)s+=c.nodeValue;else if(c.nodeType===1){s+=String.fromCharCode(0xE000+E.length);E.push(c)}const q=s.replace(/\s+/g,' ').trim();
+    this.kids=c=>E[c.charCodeAt(0)-0xE000].textContent;let g;const M0=this.M;this.M=new Map();try{g=this.go(q,0)}finally{this.kids=null;this.M=M0}if(!g[1])return false;const t=(/^\s/.test(s)?' ':'')+this.pct(g[0])+(/\s$/.test(s)?' ':'');for(let i=0;i<E.length;i++)if(t.split(String.fromCharCode(0xE000+i)).length!==2)return false;
+    P.__mix={N,V:N.map(n=>n.nodeType===3?n.nodeValue:null)};const F=[];for(const x of t.split(/([\uE000-\uE0FF])/)){if(!x)continue;if(/^[\uE000-\uE0FF]$/.test(x))F.push(E[x.charCodeAt(0)-0xE000]);else{const n=document.createTextNode(x);n.__tr=x;n.__part=1;F.push(n)}}
+    P.replaceChildren(...F);return true},
+  AT:['title','placeholder','aria-label','data-tt','alt'],
+  attr(e){for(const a of this.AT){const v=e.getAttribute(a);if(!v)continue;const o=e.__at&&e.__at[a];if(o&&o[1]===v)continue;const t=this.t(v);if(t!==v){(e.__at=e.__at||{})[a]=[v,t];e.setAttribute(a,t)}}},
+  walk(n){if(n.nodeType===3){const p=n.parentNode;if(!p||this.NO.test(p.nodeName)||p.closest&&p.closest('[data-own]'))return;if(n.__part)return;if(!this.mixed(p))this.text(n);return}if(n.nodeType!==1||this.NO.test(n.nodeName)||n.hasAttribute('data-own'))return;this.attr(n);for(const c of[...n.childNodes])if(c.nodeType===1)this.walk(c);let t=0;for(const c of n.childNodes)if(c.nodeType===3){t=1;break}if(t&&!this.mixed(n))for(const c of[...n.childNodes])if(c.nodeType===3&&!c.__part)this.text(c)},
+  /* back to the words of the world */
+  back(n){if(n.__mix){const M=n.__mix;n.__mix=null;const live=n.contains&&[...n.childNodes].some(c=>c.__part);if(live){M.N.forEach((x,i)=>{if(M.V[i]!==null)x.nodeValue=M.V[i]});n.replaceChildren(...M.N)}}if(n.nodeType===3){if(n.__tr!==undefined&&n.nodeValue===n.__tr&&n.__en!==undefined)n.nodeValue=n.__en;n.__tr=n.__en=undefined;return}if(n.__at&&n.__at.title&&!n.__at['data-tt']&&n.dataset&&n.dataset.tt===n.__at.title[1])n.dataset.tt=n.__at.title[0];if(n.__at){for(const a in n.__at)if(n.getAttribute(a)===n.__at[a][1])n.setAttribute(a,n.__at[a][0]);n.__at=null}for(const c of[...n.childNodes])this.back(c)},
+  /* what the game itself had written there (for code that compares) */
+  src(e){if(this.cur==='en')return e.textContent;if(e.__mix)return e.__mix.N.map((x,i)=>e.__mix.V[i]!==null?e.__mix.V[i]:x.textContent).join('');let s='';for(const c of e.childNodes)s+=c.nodeType===3?(c.__en!==undefined&&c.nodeValue===c.__tr?c.__en:c.nodeValue):this.src(c);return s},
+  watch(){if(!this.ob)this.ob=new MutationObserver(R=>{const S=new Set();for(const r of R){if(r.type==='attributes')S.add(r.target);else if(r.type==='characterData')S.add(r.target);else for(const n of r.addedNodes)S.add(n)}for(const n of S)if(n.isConnected){if(n.nodeType===1&&n.__mix&&[...n.childNodes].some(c=>c.__part))continue;this.walk(n)}this.ob.takeRecords()});
+    this.ob.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:this.AT})},
+  canvas(){if(this.cv)return;this.cv=1;const P=CanvasRenderingContext2D.prototype;for(const f of['fillText','strokeText','measureText']){const O=P[f];P[f]=function(s){if(Dil.cur!=='en'&&typeof s==='string'){arguments[0]=Dil.t(s);return O.apply(this,arguments)}return O.apply(this,arguments)}}},
+  /* the choice of the language, in its own words: it can be found whatever is chosen now */
+  chips(){const d=document.createElement('div');d.className='langs';d.setAttribute('data-own','');d.setAttribute('role','group');d.setAttribute('aria-label','Language / Dil');for(const k in this.LIST){const b=document.createElement('button');b.className='chip'+(k===this.cur?' on':'');b.lang=k;b.textContent=this.LIST[k];b.setAttribute('aria-pressed',k===this.cur);b.onclick=async()=>{if(k===this.cur)return;for(const x of d.children)x.disabled=true;const ok=await this.set(k,1);for(const x of d.children){x.disabled=false;x.classList.toggle('on',x.lang===this.cur);x.setAttribute('aria-pressed',x.lang===this.cur)}if(!ok)b.textContent=this.LIST[k]+' ✗'};d.append(b)}return d},
+  get(l){return new Promise(ok=>{if(l==='en'||window['DV_LANG_'+l])return ok(1);const s=document.createElement('script');s.src='lang_'+l+'.js';s.onload=()=>{s.remove();ok(1)};s.onerror=()=>{s.remove();ok(0)};document.head.append(s)})},
+  async set(l,keep){if(!this.LIST[l])l='en';if(l!=='en'&&!await this.get(l))return false;if(this.ob)this.ob.disconnect();if(this.cur!=='en'){this.back(document.body)}this.cur=l;document.documentElement.lang=l;
+    if(l!=='en'){this.build(window['DV_LANG_'+l]);this.canvas();this.walk(document.body);this.watch()}if(keep)try{localStorage.setItem('divinity.lang',l)}catch(e){}DV.emit('lang',l);return true},
+};

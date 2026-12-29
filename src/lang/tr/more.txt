@@ -1,0 +1,980 @@
+§ tribe ⇒ § kabile
+§ tribes ⇒ § kabile
+Speed §x ( [ and ] ) ⇒ Hız §x ( [ ve ] )
+The Holy Book: the world, written while it lives (K) ⇒ Kutsal Kitap: yaşanırken yazılan dünya (K)
+the Holy Book: the world, written while it lives ⇒ Kutsal Kitap: yaşanırken yazılan dünya
+Find a page, a people, a person or a town ⇒ Bir sayfa, halk, kişi ya da kasaba bul
+Find a page, a people, a person, a town ⇒ Bir sayfa, halk, kişi, kasaba bul
+Seed §, § × § cells. Press ? for the controls. ⇒ Tohum §, § × § kare. Denetimler için ? tuşuna bas.
+§ people at §, Band ⇒ §2 yerinde §1 kişi, Oba
+§ people, §, §, chief § ⇒ § kişi, §, §, önder §
+§ people under § stopped working and stood before the ruler's door ⇒ §2 önderliğinde §1 kişi işi bırakıp yöneticinin kapısına dikildi
+people, § ⇒ kişi, §
+temporary camp ⇒ geçici kamp
+cave camp ⇒ mağara kampı
+permanent camp ⇒ kalıcı konak
+chief § ⇒ önder §
+Warriors of § ⇒ § savaşçıları
+§ still open ⇒ § tanesi hâlâ açık
+§ were won ⇒ § tanesi kazanıldı
+§ years after § of year § ⇒ §3 yılındaki olaydan §1 yıl sonra: §2
+§ years before § of year § ⇒ §3 yılındaki olaydan §1 yıl önce: §2
+the realm breaks apart ⇒ ülke parçalanıyor
+§ years old boy of the ⇒ § yaşında oğlan; halkı
+§ years old girl of the ⇒ § yaşında kız; halkı
+§ years old man of the ⇒ § yaşında erkek; halkı
+§ years old woman of the ⇒ § yaşında kadın; halkı
+to another lord ⇒ başka bir efendiye
+§% came down, §% stayed, §% rose ⇒ §% düştü, §% yerinde kaldı, §% yükseldi
+§% of the weight ⇒ ağırlığın §%'i
+hunters ⇒ avcı
+gatherers ⇒ toplayıcı
+fishers ⇒ balıkçı
+builders ⇒ yapıcı
+toolmakers ⇒ alet ustası
+toolmaker ⇒ alet ustası
+elders ⇒ yaşlı
+children ⇒ çocuk
+farmers ⇒ çiftçi
+herders ⇒ çoban
+soldiers ⇒ asker
+priests ⇒ rahip
+merchants ⇒ tüccar
+woodcutters ⇒ oduncu
+§ getting by ⇒ § idare ediyor
+§ well-off ⇒ § hali vakti yerinde
+§ rich ⇒ § zengin
+§ poor ⇒ § yoksul
+the first house is that of ⇒ ilk hane:
+did not repay their debt, year § ⇒ borcunu ödemedi, § yılı
+took in §'s people, year § ⇒ §^in insanlarını yanına aldı, § yılı
+took in §'s hungry, year § ⇒ §^in açlarını yanına aldı, § yılı
+fought beside §, year § ⇒ §^in yanında savaştı, § yılı
+came to §'s help in war, year § ⇒ savaşta §^in yardımına geldi, § yılı
+laws that are kept ⇒ uyulan yasalar
+the good name of those who came ⇒ gelenlerin iyi adı
+there is bread ⇒ ekmek var
+words they half understood ⇒ yarı anlaşılan sözler
+hunger among the § ⇒ §^in arasında açlık
+hunger among § ⇒ §^in arasında açlık
+the ruler is feared ⇒ yöneticiden korkuluyor
+too many to know each other ⇒ birbirini tanımayacak kadar kalabalık
+a § § of of § ⇒ § bir §; §
+a peerless § of of § ⇒ eşsiz bir §; §
+a masterful § of of § ⇒ usta işi bir §; §
+a superb § of of § ⇒ olağanüstü bir §; §
+a fine § of of § ⇒ güzel bir §; §
+a carving by § ⇒ bir oyma; yapan §
+a play by § ⇒ bir oyun; yazan §
+a song by § ⇒ bir şarkı; söyleyen §
+a painted wall by § ⇒ boyalı bir duvar; yapan §
+a § by § of the § ⇒ bir §1; §3^den §2
+a § by § of § ⇒ bir §1; §3^den §2
+a epic by § ⇒ bir destan; yazan §
+a treatise by § ⇒ bir inceleme; yazan §
+a chronicle by § ⇒ bir vakayiname; yazan §
+a satire by § ⇒ bir yergi; yazan §
+a holy book by § ⇒ bir kutsal kitap; yazan §
+a mask for the feasts by § ⇒ bir şölen maskesi; yapan §
+§ made a § people come to see ⇒ § insanların görmeye geldiği bir şey yaptı: §
+§ approved a § at §, because § ⇒ §1 §3 yerine §2 yapılmasını onayladı, çünkü §4
+the traders' pack animals need shade and water ⇒ tüccarların yük hayvanlarına gölge ve su gerek
+the people want a market on the square ⇒ halk meydanda bir pazar istiyor
+the boats need somewhere to land ⇒ kayıklara yanaşacak yer gerek
+the book "§" ⇒ "§" kitabı
+how the old people did their § ⇒ eskilerin § işini nasıl yaptığı
+A copy of "§" went to § ⇒ "§" kitabının bir kopyası §^e gitti
+A life ⇒ Bir ömür
+A new name for § ⇒ § için yeni bir ad
+A quarrel ⇒ Bir kavga
+A remnant ⇒ Bir kalıntı
+Beginnings ⇒ Başlangıç
+Under strain ⇒ Baskı altında
+Settled ⇒ Yerleşik
+Waning ⇒ Sönüyor
+Renewed ⇒ Yenilenmiş
+year § to today ⇒ § yılından bugüne
+year § to § ⇒ § – § yılları
+After § years § of § gave up trying to § ⇒ §1 yıl sonra §3^den §2 bir amaçtan vazgeçti: §4
+grow rich by trade ⇒ ticaretle zengin olmak
+make their borders safe ⇒ sınırlarını güvenli kılmak
+§ instead of § ⇒ §2 yerine §1
+§ no longer holds ⇒ artık geçerli değil: §
+make good the harm ⇒ zararı ödemek
+an eye for an eye ⇒ göze göz
+And still in the spring there was grass on the § ⇒ Yine de baharda §^de ot vardı
+Average genes (§ = founders) ⇒ Ortalama genler (§ = ilk atalar)
+Average genes (§ = founders): speed §, size §, life §, cold §, heat §, disease §, stamina §, vision § ⇒ Ortalama genler (§ = ilk atalar): hız §, boy §, ömür §, soğuk §, sıcak §, hastalık §, dayanıklılık §, görüş §
+Between these two ⇒ Bu ikisi arasında
+By the fire § swore that § was §. § laughed, and said it was only §. They did not agree. ⇒ Ateş başında § §^in § olduğuna yemin etti. § güldü, o yalnızca § dedi. Anlaşamadılar.
+Came home from § long journeys into unknown country ⇒ Bilinmeyen topraklara yaptığı § uzun yolculuktan döndü
+Counted in § of § years ⇒ §2 yılın §1^sinde sayıldı
+Cow * ⇒ İnek *
+Day §: § ⇒ Gün §: §
+A golden eagle egg, left alone too long, has gone cold ⇒ Çok uzun yalnız kalan bir kaya kartalı yumurtası soğudu
+A griffon vulture egg, left alone too long, has gone cold ⇒ Çok uzun yalnız kalan bir kızıl akbaba yumurtası soğudu
+A golden eagle has laid an egg in her nest in the mountains ⇒ Bir kaya kartalı dağlardaki yuvasına yumurtladı
+A griffon vulture has laid an egg in her nest on the rocks ⇒ Bir kızıl akbaba kayalıktaki yuvasına yumurtladı
+§ and her mate are nesting: a golden eagle pair in the mountains ⇒ § ile eşi yuva kuruyor: dağlarda bir kaya kartalı çifti
+§ and her mate are nesting: a griffon vulture pair on the rocks ⇒ § ile eşi yuva kuruyor: kayalıkta bir kızıl akbaba çifti
+Two § groups clashed at the edge of their ranges; §'s held its ground ⇒ İki § sürüsü bölgelerinin kıyısında çatıştı; §^in sürüsü yerini korudu
+Day and night, weather, seasons and the balance of nature are switched in the tab "World Laws". ⇒ Gece gündüz, hava, mevsimler ve doğanın dengesi "Dünya Yasaları" bölümünden açılıp kapatılır.
+Died out here: § ⇒ Burada soyu tükenenler: §
+§ battle in the open ⇒ § meydan savaşı
+§ fight for the town at § ⇒ §2 yerinde kasaba için §1 çarpışma
+§ sea fight off § ⇒ §2 açığında §1 deniz çarpışması
+Sea fight off § ⇒ § açığında deniz çarpışması
+Sea fight in § ⇒ § içinde deniz çarpışması
+Raid on § ⇒ § baskını
+§ of § made §, the § ⇒ §2^den §1 bir eser yaptı: §3, §4
+Gave § § works of art ⇒ §^e § sanat eseri verdi
+Grain over the years (§ = usual) ⇒ Yıllar içinde tahıl (§ = alışılan)
+Price of food (§ = usual) ⇒ Yiyecek fiyatı (§ = alışılan)
+In year § § moved to §, because the land around § was exhausted. It followed § at § ⇒ §1 yılında §2 §3^e taşındı, çünkü §4 çevresindeki toprak tükenmişti. Öncesinde §6 yerinde §5 vardı
+§ moved to §, because the land around § was exhausted ⇒ §1 §2^e taşındı, çünkü §3 çevresindeki toprak tükenmişti
+§ moved to §, because the cold drove them away ⇒ §1 §2^e taşındı, çünkü soğuk onları sürdü
+§ moved to §, because there was no ground left at § to build a house on ⇒ §1 §2^e taşındı, çünkü §3 yerinde ev yapacak yer kalmamıştı
+It followed § at § ⇒ Öncesinde §2 yerinde §1 vardı
+It followed the great pestilence at § ⇒ Öncesinde § yerinde büyük salgın vardı
+It had consequences ⇒ Sonuçları oldu
+It is a §'s work ⇒ Bu § işi
+§ is known to everyone in § for § ⇒ §^i § yerinde herkes tanıyor: §
+§ is known far beyond the borders for § ⇒ § sınırların çok ötesinde tanınıyor: §
+§ lies with open eyes and answers no one ⇒ § gözleri açık yatıyor ve kimseye yanıt vermiyor
+Lost a child, § (§) ⇒ Bir çocuğunu yitirdi: § (§)
+Lost a parent, § (§) ⇒ Anne ya da babasını yitirdi: § (§)
+People at § fell down sweating and shaking, healthy one morning and dying by night ⇒ § yerinde insanlar terleyip titreyerek düştü; sabah sağlam, gece ölüm döşeğindeydiler
+The keel of a § was laid on the shore of § ⇒ §2 kıyısında bir §1 omurgası kızağa kondu
+war cog ⇒ savaş koçası
+§ came home learned in § ⇒ § eve § öğrenmiş döndü
+number and stars ⇒ sayı ve yıldızlar
+building ⇒ yapıcılık
+healing ⇒ şifacılık
+law and accounts ⇒ yasa ve hesap
+§ went to study among § ⇒ § öğrenmek için §^in yanına gitti
+Kingdom, vassals of ⇒ Krallık; bağlı olduğu halk
+Lordship, vassals of ⇒ Beylik; bağlı olduğu halk
+Republic, vassals of ⇒ Cumhuriyet; bağlı olduğu halk
+Empire, vassals of ⇒ İmparatorluk; bağlı olduğu halk
+Chiefdom, vassals of ⇒ Reislik; bağlı olduğu halk
+Made § treaties for § ⇒ §2 için §1 antlaşma yaptı
+§: no one has mended it for a long time ⇒ §: uzun süredir kimse onarmadı
+Most in year §: §% ⇒ En çok § yılında: §%
+§ and § were heard over § and shook hands ⇒ § ile § dinlendi ve el sıkıştı; konu: §
+a beast that got into the field ⇒ tarlaya giren bir hayvan
+who may draw water first ⇒ suyu önce kimin çekeceği
+an inheritance ⇒ bir miras
+§ came running toward §, with § behind ⇒ §1 §2^e doğru koşarak geldi, ardında §3 vardı
+§ carried § to § and bartered it for § ⇒ §1 §3^e §2 götürüp §4 ile takas etti
+some coin ⇒ biraz para
+some grain ⇒ biraz tahıl
+a little gold ⇒ biraz altın
+§ died on the way (§) ⇒ § yolda öldü (§)
+chart of the coasts ⇒ kıyılar haritası
+map of the land ⇒ toprak haritası
+map of the trade roads ⇒ ticaret yolları haritası
+map of settlements ⇒ yerleşimler haritası
+§ drew the new § of the §: § ⇒ §1 §3^in yeni haritasını çizdi, §2: §4
+§ held; § battle, § dead; § ⇒ § tuttu; § savaş, § ölü; §
+§ held; § battles, § dead; § ⇒ § tuttu; § savaş, § ölü; §
+§ won; § battle, § dead; § ⇒ § kazandı; § savaş, § ölü; §
+§ won; § battles, § dead; § ⇒ § kazandı; § savaş, § ölü; §
+Peace of § ⇒ § Barışı
+§ Peace of § ⇒ §2 §1 Barışı
+There is § in the §, and hardly any metal at § ⇒ §2 yönünde §1 var, §3 yerinde ise neredeyse hiç metal yok
+§ let the people off half their taxes for three years ⇒ § halkın vergilerinin yarısını üç yıl bağışladı
+§ let the people off half their taxes for a year ⇒ § halkın vergilerinin yarısını bir yıl bağışladı
+§ listened, but there was nothing to give ⇒ § dinledi ama verecek bir şey yoktu
+§ looked down and saw us, how small ⇒ § aşağı baktı ve bizi gördü, ne kadar küçüğüz
+§, do not count. Look down on us again ⇒ §, sayma. Yine bize bak
+We were § at the fire; now count us at dawn ⇒ Ateş başında § kişiydik; şafakta say bizi
+Who counts now the fires on the § hill? ⇒ § tepesindeki ateşleri şimdi kim sayıyor?
+The fire is low, §, and your place is bare ⇒ Ateş kısıldı, §, yerin de boş
+and that is how § began ⇒ § işte böyle başladı
+They came with the spring wind, and the dogs were still ⇒ Bahar rüzgârıyla geldiler, köpekler sustu
+O §, if the road should not lead to your door ⇒ Ey §, yol kapına varmayacaksa
+§ gave everyone one day in eight for themselves ⇒ § herkese sekiz günde bir kendi gününü verdi
+§ ordered every door shut after dark ⇒ § karanlıktan sonra her kapının kapanmasını buyurdu
+§ left everything to live with § at §. Both peoples danced, in the end ⇒ §1 §3 yerinde §2 ile yaşamak için her şeyi bıraktı. Sonunda iki halk da dans etti
+§ stumbled over a vein of § while looking for a lost goat ⇒ § yitik bir keçiyi ararken bir § damarına rastladı
+§ took a staff and set out for §, to speak of § there ⇒ § asasını alıp §^e doğru yola çıktı, orada § anlatacak
+§ has shut themselves in the §, speaks to no one and asks for § ⇒ § kendini kapattı (§), kimseyle konuşmuyor ve § istiyor
+§ has shut themselves in, speaks to no one and asks for § ⇒ § kendini kapattı, kimseyle konuşmuyor ve § istiyor
+wood and stone ⇒ odun ve taş
+clay and gold ⇒ kil ve altın
+§ came out with §, §, §, §. § ⇒ § elinde bir eserle çıktı: §, §, §, §. §
+It shows §, §, looking down on § ⇒ Üstünde § var: §, §^e bakıyor
+§ left § for § because of § ⇒ §1 §2^den ayrılıp §3^e gitti; nedeni §4
+§ left § and § ⇒ § §^den ayrıldı ve §
+§ sent them away ⇒ § onları geri gönderdi
+the sick feel better where they pass ⇒ geçtiği yerde hastalar kendini daha iyi duyuyor
+§ works like three people ⇒ § üç kişilik çalışıyor
+§, once a § of § people, is a place of its own now ⇒ Bir zamanlar §3 kişilik bir §2 olan §1^in artık kendi adı var
+colony over the sea ⇒ deniz ötesi koloni
+Neighbours of § met § for the first time ⇒ §^in komşuları ilk kez § ile karşılaştı
+No one remembers any more what helped against the § ⇒ § hastalığına neyin iyi geldiğini artık kimse hatırlamıyor
+bloody flux ⇒ kanlı ishal
+great pestilence ⇒ büyük salgın
+spotted pox ⇒ benekli çiçek
+sweating sickness ⇒ ter hastalığı
+Other crews ⇒ Öteki tayfalar
+Place humans: Tap land to place the chosen number of people. They start as wanderers with no tribe: they forage, look for each other, pair up, and three or more who stay together found a tribe of their own. ⇒ İnsan yerleştir: Seçilen sayıda insan için toprağa dokun. Kabilesiz gezginler olarak başlarlar: yiyecek toplar, birbirlerini arar, eşleşirler; bir arada kalan üç ya da daha çok kişi kendi kabilesini kurar.
+Peoples at war in red, with lines between the enemies. Dots are soldiers, triangles war camps, banners armies on the march with the road before them. Lines with a point are the bodies of a running battle and the way they face; crosses are the fields of the last two years. A tower over a town: it is besieged, with the ring as far as it is closed, or was in the last two years (red if it fell). A small tower with its colour: a watchtower or a fort and who holds it, orange while its beacon burns. ⇒ Savaştaki halklar kırmızı, düşmanlar arasında çizgiler. Noktalar askerler, üçgenler savaş kampları, sancaklar önlerindeki yolla yürüyen ordular. Uçlu çizgiler süren bir savaşın birlikleri ve yönleri; çarpılar son iki yılın savaş alanları. Kasabanın üstünde kule: kuşatılmış ya da son iki yılda kuşatılmıştı (düştüyse kırmızı), halka ne kadar kapandıysa o kadar. Renkli küçük kule: bir gözetleme kulesi ya da kale ve kimin elinde olduğu; işaret ateşi yanarken turuncu.
+Plain cloth, taken from § ⇒ Sade kumaş, §^den alındı
+§ built ⇒ § yapıldı
+The § began its work ⇒ § işe başladı
+army office ⇒ Ordu dairesi
+town school ⇒ Kent okulu
+the chief hunts the deer ⇒ önder geyiği avlar
+§ against ⇒ § karşı
+agreed on a § ⇒ § üzerinde anlaştı
+§ and § agreed on a § ⇒ § ile § anlaştı: §
+market accord ⇒ pazar anlaşması
+§ and § agreed to share: § ⇒ § ile § paylaşmada anlaştı: §
+§ send § § § four times a year ⇒ §1 yılda dört kez §2^e §3 §4 gönderir
+§ sends § § § four times a year ⇒ §1 yılda dört kez §2^e §3 §4 gönderir
+§ send § § four times a year ⇒ §1 yılda dört kez §2^e §3 gönderir
+The § send the § § § four times a year ⇒ §1 yılda dört kez §2^e §3 §4 gönderir
+The § send the § of § § § four times a year ⇒ §1 yılda dört kez §3 yerindeki §2^e §4 §5 gönderir
+smoked meat and dried fruit ⇒ füme et ve kuru meyve
+§ began to keep § differently: § now ⇒ §1 artık §2 bayramını başka türlü kutluyor: §3
+with a feast ⇒ şölenle
+§ came out of § in year § ⇒ §1 §3 yılında §2^den çıktı
+From year § other peoples stood under them ⇒ § yılından beri altlarında başka halklar vardı
+§ came to our help in war ⇒ § savaşta yardımımıza geldi
+§ chased away one who spoke of our gods ⇒ § tanrılarımızı anlatan birini kovdu
+§ did not repay their debt ⇒ § borcunu ödemedi
+The § family, once §, is § now: § ⇒ Bir zamanlar §2 olan §1 ailesi artık §3: §4
+The § family, once §, is known in the lane now: § ⇒ Bir zamanlar §2 olan §1 ailesi artık yalnız sokakta tanınıyor: §3
+the § family ⇒ § ailesi
+§ fed us when we were hungry ⇒ § açken bizi doyurdu
+§ fell into want: § came any more ⇒ § yokluğa düştü: gelmeyenler §
+no grain and no stone and no tools ⇒ tahıl, taş ve alet
+§ let us off when we could not pay ⇒ § ödeyemediğimizde bizi bağışladı
+§ lost a § from their herd (§) ⇒ § sürüsünden bir hayvan yitirdi: § (§)
+§ made our § last with us ⇒ § antlaşmamızı sürdürdü: §
+§ move ⇒ § göçüyor
+§ huts were left behind ⇒ geride § kulübe bırakıldı
+§ read the names of their fallen aloud, as they do every year ⇒ § her yıl yaptığı gibi düşenlerinin adını yüksek sesle okudu
+§ told their story from the beginning, as they do every year ⇒ § her yıl yaptığı gibi öyküsünü baştan anlattı
+§ read § as a sign of the end of days ⇒ § bunu günlerin sonunun işareti saydı: §
+the lord § ⇒ Lord §
+the consul § ⇒ konsül §
+the king § ⇒ kral §
+the queen § ⇒ kraliçe §
+the emperor § ⇒ imparator §
+the empress § ⇒ imparatoriçe §
+the chief § ⇒ önder §
+§ rule over them ⇒ onları § yönetiyor
+§ settled at §, where § had stood until § years before ⇒ §1 §2 yerine yerleşti; §4 yıl öncesine kadar orada §3 vardı
+§ took in our hungry ⇒ § açlarımızı yanına aldı
+§ took in our people ⇒ § insanlarımızı yanına aldı
+§ took over a belief of §: § (§) ⇒ §1 §2^den bir inanç aldı: §3 (§4)
+from their lords ⇒ efendilerinden
+§ traded fairly with us ⇒ § bizimle dürüst ticaret yaptı
+The books of § did not agree. §, their §, had been taking from the treasury for herself ⇒ §1 defterleri birbirini tutmuyordu. §3 §2 hazineden kendine alıyormuş
+The books of § did not agree. §, their §, had been taking from the treasury for himself ⇒ §1 defterleri birbirini tutmuyordu. §3 §2 hazineden kendine alıyormuş
+§ had them driven from the hall ⇒ § onları konaktan attırdı
+§ rioted for bread and broke into the stores ⇒ § ekmek için ayaklandı ve ambarlara girdi
+The § § raised a special levy: § went to the treasury, and the people grumbled ⇒ § § özel bir vergi koydu: hazineye § girdi, halk homurdandı
+§ led a great hunt with the warriors through the ruler's woods ⇒ § savaşçılarla yöneticinin ormanında büyük bir ava çıktı
+§ made a law – §: § ⇒ § bir yasa koydu – §: §
+Work began on a § near §, because § ⇒ §2 yakınında bir yapıma başlandı, §1, çünkü §3
+Wrote "§" ⇒ Yazdı: "§"
+On § ⇒ § Üzerine
+the Building of Walls ⇒ Sur Yapımı
+the Stars ⇒ Yıldızlar
+Healing Herbs ⇒ Şifalı Otlar
+Good Rule ⇒ İyi Yönetim
+the Nature of Rivers ⇒ Irmakların Doğası
+Told at the fire of §: § ⇒ § ateşinde anlatıldı: §
+Laid in the grave with § ⇒ § ile birlikte gömüldü
+Left behind when its people were gone ⇒ Halkı gidince geride kaldı
+Lost when § died, far from home ⇒ § evinden uzakta ölünce yitti
+Lost when § was crushed by §, far from home ⇒ § evinden uzakta §^e ezilince yitti
+Lost when § was drowned when the § went down, far from home ⇒ §2 batıp §1 evinden uzakta boğulunca yitti
+Lost when § was murdered: §, far from home ⇒ § evinden uzakta öldürülünce yitti (§)
+was drowned when the § went down ⇒ § batınca boğuldu
+§ became captain ⇒ § kaptan oldu
+ate and drank at the harbour of §, and bought § meals for the hold ⇒ § limanında yiyip içti ve ambar için § öğün aldı
+ate and drank at the inn of §, and bought § meals for the hold ⇒ § hanında yiyip içti ve ambar için § öğün aldı
+set sail for the harbour of § ⇒ § limanına yelken açtı
+set sail for the inn of § ⇒ § hanına yelken açtı
+set sail to plunder § ⇒ §^i yağmalamak için yelken açtı
+their captain § is dead (§) ⇒ kaptanları § öldü (§)
+killed as a pirate by § ⇒ korsan olduğu için § öldürdü
+took ship on the § for § ⇒ § gemisiyle §^e yola çıktı
+took the § of § with § of food, and § of its crew ⇒ §2^in §1 gemisini aldı; içinde §3 yiyecek, tayfadan da §4 kişi
+claim land of ⇒ toprağında hak iddia et
+from a preacher, § years ago ⇒ bir vaizden, § yıl önce
+from a preacher, this year ⇒ bir vaizden, bu yıl
+good fishing · § fishers ⇒ balık bol · § balıkçı
+§% of their food comes from the sea ⇒ yiyeceklerinin §%'i denizden geliyor
+grain below the price of ⇒ tahılı daha ucuza veriyor:
+§ in § journeys, § lost on the road ⇒ §2 seferde §1, §3 tanesi yolda kayboldu
+§ in § journeys ⇒ §2 seferde §1
+grave, from § ⇒ mezar, §^den
+grumbling a little ⇒ biraz homurdanıyor
+left it § year ago: § ⇒ § yıl önce terk etti: §
+left it § years ago: § ⇒ § yıl önce terk etti: §
+left it this year: § ⇒ bu yıl terk etti: §
+live just well enough ⇒ ancak idare eder yaşıyor
+live very well ⇒ çok iyi yaşıyor
+live well ⇒ iyi yaşıyor
+live in misery ⇒ sefalet içinde yaşıyor
+now · § h ⇒ şimdi · § sa
+old age: §k ⇒ yaşlılık: §b
+predation: §k ⇒ yırtıcılar: §b
+starvation: §k ⇒ açlık: §b
+open syllables, and a beginning that tells what kind of thing it is ⇒ açık heceler ve ne tür bir şey olduğunu söyleyen bir ön ek
+one kind of vowel through the whole word, endings strung like beads ⇒ bütün sözcükte tek tür ünlü, boncuk gibi dizilen ekler
+short, heavy words welded into long ones ⇒ uzun sözcüklere kaynaklanmış kısa, ağır sözcükler
+soft consonants, and vowels that lean upon each other ⇒ yumuşak ünsüzler ve birbirine yaslanan ünlüler
+clear vowels between soft hushing sounds ⇒ yumuşak hışırtıların arasında açık ünlüler
+words that grow from three consonants ⇒ üç ünsüzden büyüyen sözcükler
+peoples ⇒ halklar
+houses ⇒ hanedanlar
+places ⇒ yerler
+men ⇒ erkekler
+women ⇒ kadınlar
+from § ⇒ §^den
+the § war for § ⇒ §2 için §1 savaş
+the § war of the claim on § ⇒ §2 hak iddiasının §1 savaşı
+In our parents’ time ⇒ Anne babalarımızın zamanında
+When the grown ones were children ⇒ Şimdiki büyükler çocukken
+Many speak well of § ⇒ Birçok kişi §^i iyi anar
+My grandmother did not ⇒ Ninem anmazdı
+More than ten of us died ⇒ Bizden ondan çok kişi öldü
+It was in the days of § ⇒ §^in günlerindeydi
+We stood beside our friends in that war, as we had sworn ⇒ O savaşta, ant içtiğimiz gibi dostlarımızın yanında durduk
+The town school began its work ⇒ Kent okulu işe başladı
+law of the crown ⇒ tahtın yasası
+law of the lords ⇒ beylerin yasası
+law of the town ⇒ kentin yasası
+§ asks nothing ⇒ § bir şey istemiyor
+The keepers of the altar copied "§" ⇒ Sunağın bekçileri "§" kitabını kopyaladı
+The Deeds of § ⇒ §^in Yaptıkları
+The Night of § ⇒ § Gecesi
+The Rise and Fall of § ⇒ §^in Yükselişi ve Düşüşü
+Chronicle of § ⇒ § Vakayinamesi
+§ at the Gate ⇒ § Kapıda
+§ Strait ⇒ § Boğazı
+§ Narrows ⇒ § Geçidi
+§ Coast ⇒ § Kıyısı
+§ River Mouth ⇒ § Irmak Ağzı
+§ Watchtower ⇒ § Gözetleme Kulesi
+§ Pass ⇒ § Geçidi
+§ Hills ⇒ § Tepeleri
+§ Mountains ⇒ § Dağları
+§ Lake ⇒ § Gölü
+§ Forest ⇒ § Ormanı
+§ Desert ⇒ § Çölü
+§ Island ⇒ § Adası
+§ Fort ⇒ § Kalesi
+a play by ⇒ bir oyun; yazan
+a song by ⇒ bir şarkı; söyleyen
+a painted wall by ⇒ boyalı bir duvar; yapan
+a carving by ⇒ bir oyma; yapan
+a mask for the feasts by ⇒ bir şölen maskesi; yapan
+§ drew the new chart of the coasts of the §: § ⇒ §1 §2^in yeni kıyı haritasını çizdi: §3
+§ drew the new map of the land of the §: § ⇒ §1 §2^in yeni toprak haritasını çizdi: §3
+§ drew the new map of the trade roads of the §: § ⇒ §1 §2^in yeni ticaret yolları haritasını çizdi: §3
+§ drew the new map of the settlements of the §: § ⇒ §1 §2^in yeni yerleşim haritasını çizdi: §3
+true in every line ⇒ her çizgisi doğru
+a good map ⇒ iyi bir harita
+§ and § other set out from § to see with their own eyes what the books only mention ⇒ § ve § kişi daha kitapların yalnızca sözünü ettiğini kendi gözleriyle görmek için §^den yola çıktı
+§ and § others set out from § to see with their own eyes what the books only mention ⇒ § ve § kişi daha kitapların yalnızca sözünü ettiğini kendi gözleriyle görmek için §^den yola çıktı
+The scribes of § argue about § ⇒ § kâtipleri bunu tartışıyor: §
+the empty houses of § in the § ⇒ §2 yönündeki §1 yerinin boş evleri
+the empty houses of § ⇒ § yerinin boş evleri
+§ came home to § after § days with pages about § ⇒ §1 §3 gün sonra §2^e döndü; sayfalarında §4 var
+§ came home to § after § days and had little to tell ⇒ §1 §3 gün sonra §2^e döndü, anlatacak pek bir şeyi yoktu
+§ came home to § after § days ⇒ §1 §3 gün sonra §2^e döndü
+One of them did not come back ⇒ İçlerinden biri dönmedi
+§ and § others of the § caught up with §, the slave master, and opened the chain: § is free ⇒ §3^den §1 ve §2 kişi köle efendisi §4^e yetişip zinciri açtı: §5 özgür
+§ and § of the § caught up with §, the slave master, and opened the chain: § is free ⇒ §3^den §1 ve §2 köle efendisi §4^e yetişip zinciri açtı: §5 özgür
+§ are free ⇒ § özgür
+He rode for his life ⇒ Canını kurtarmak için at sürdü
+She rode for her life ⇒ Canını kurtarmak için at sürdü
+The § made it once ⇒ Onu bir zamanlar § yapmıştı
+§ found §, lost for § years ⇒ §1 §3 yıldır kayıp olan §2^i buldu
+They are too many for their land, and theirs lies next to it ⇒ Kendi toprakları onlara dar geliyor ve bu toprak hemen yanlarında
+They have a friend in common ⇒ Ortak bir dostları var
+The road called § was given up ⇒ § adlı yol bırakıldı
+the § Road of § ⇒ §2 §1 Yolu
+Tool ⇒ Alet
+Stone ⇒ Taş
+Grain ⇒ Tahıl
+Timber ⇒ Kereste
+Salt ⇒ Tuz
+Cloth ⇒ Kumaş
+Hide ⇒ Post
+Copper ⇒ Bakır
+Iron ⇒ Demir
+Gold ⇒ Altın
+Fish ⇒ Balık
+Wood ⇒ Odun
+The § war of the unavenged ⇒ öcü alınmayanların § savaşı
+the § war of the captives ⇒ tutsakların § savaşı
+public granary ⇒ Halk ambarı
+wardens of the place ⇒ Yerin bekçileri
+town wardens ⇒ Kent bekçileri
+town council ⇒ Kent meclisi
+§ wild boar with foam at their mouths came out of the wild straight at § ⇒ Ağzı köpüren § yaban domuzu yabandan çıkıp dosdoğru §^e geldi
+§ gray wolves with foam at their mouths came out of the wild straight at § ⇒ Ağzı köpüren § bozkurt yabandan çıkıp dosdoğru §^e geldi
+§ § with foam at their mouths came out of the wild straight at § ⇒ Ağzı köpüren § § yabandan çıkıp dosdoğru §^e geldi
+§ lines ⇒ § satır
+§ proclaimed a great fair: traders from all around were promised safe roads ⇒ § büyük bir panayır ilan etti: çevredeki bütün tüccarlara güvenli yol sözü verildi
+§ held a great feast for all the people at § ⇒ § § yerinde bütün halka büyük bir şölen verdi
+§ paid labourers from the treasury to hurry the building ⇒ § yapım hızlansın diye hazineden işçi tuttu
+the open sea belongs to the dead ⇒ açık deniz ölülerindir
+§ led § pilgrims of § to §, the sanctuary of § ⇒ §1 §3^den §2 hacıyı §4^e, §5^in kutsal yerine götürdü
+the anger of a hidden power ⇒ gizli bir gücün öfkesi
+a great wolf, that had grown used to people ⇒ insanlara alışmış bir büyük kurt
+The old § § was broken up at § after § years and § voyages ⇒ Eski § § § yerinde, § yıl ve § seferden sonra söküldü
+§ of § made a § ⇒ §2^den §1 bir eser yaptı: §3
+People stand before it and forget what they had come for ⇒ İnsanlar önünde durup niçin geldiklerini unutuyor
+Autumn ⇒ Sonbahar
+Spring ⇒ İlkbahar
+Summer ⇒ Yaz
+Winter ⇒ Kış
+Year §, § ⇒ § yılı, §
+They celebrated: § ⇒ Kutladılar: §
+the harvest is in ⇒ hasat kaldırıldı
+Too few came: § was left undone ⇒ Pek az kişi geldi: § yarım kaldı
+sweeping the lanes ⇒ sokakları süpürme
+They waited, and went home with nothing ⇒ Beklediler ve eli boş döndüler
+The § sent § to ask for § ⇒ §1 §3 istemek için §2^i gönderdi
+day labourers ⇒ gündelikçiler
+labourers ⇒ işçiler
+decent houses ⇒ doğru dürüst evler
+came out of the § in year § ⇒ §2 yılında §1^den çıktı
+Their home: a stone fort on the skull rock in the open sea, whose guns fire at whoever comes for them ⇒ Yuvaları: açık denizde kurukafa kayasının üstünde, üstlerine gelene topları ateşlenen taş bir kale
+they were their own people ⇒ onlar kendi insanlarıydı
+they wished them well ⇒ onlara iyilik dilediler
+over §. Judged by ⇒ konu: §. Yargılayan:
+over an inheritance. Judged by ⇒ miras yüzünden. Yargılayan:
+The ships of § had found § ⇒ § gemileri §^i bulmuştu
+Not yet: nobody found ground to live on there ⇒ Henüz değil: orada yaşayacak toprak bulunamadı
+§ led § people from § to § to dig for ore ⇒ § maden kazmak için § kişiyi §^den §^e götürdü
+last time killed a § ⇒ son kez vurulan: §
+The world, written while it lives: kingdoms and their fall, wars, holy beasts, dragons, sickness, chains and the ages of heaven. Every verse stands for something that happened. ⇒ Yaşanırken yazılan dünya: krallıklar ve çöküşleri, savaşlar, kutsal hayvanlar, ejderhalar, hastalık, zincirler ve göğün çağları. Her ayet gerçekten olmuş bir şeyi anlatır.
+The empire of § ⇒ §^in imparatorluğu
+The Rise and Fall of the Empire of §, by § ⇒ §^in İmparatorluğunun Yükselişi ve Düşüşü, yazan §
+§ left § to seek a living at §, the town of § ⇒ §1 geçimini aramak için §2^den ayrılıp §4^in kasabası §3^e gitti
+§ took in § and § more, who had fled the hunger at § ⇒ §1 §4 yerindeki açlıktan kaçan §2^i ve §3 kişiyi daha yanına aldı
+The people of § send out people who count and collect ⇒ § halkı sayıp toplayan görevliler çıkarıyor
+The people of § have judges now, and set days on which they sit ⇒ § halkının artık yargıçları ve belli duruşma günleri var
+The people of § keep a court now ⇒ § halkının artık bir sarayı var
+the officials ⇒ görevliler
+officials ⇒ görevliler
+nobles ⇒ soylular
+those of the altar ⇒ sunağın insanları
+free farmers ⇒ özgür çiftçiler
+craftspeople ⇒ zanaatkârlar
+ruling house ⇒ yönetici hane
+peasants ⇒ köylüler
+they are not paid ⇒ paraları ödenmiyor
+Stripes: land that an enemy army holds. ⇒ Çizgili yerler: düşman ordusunun elindeki toprak.
+wooden wall ⇒ ahşap sur
+stone wall ⇒ taş sur
+a lord sits over the land ⇒ toprağın başında bir bey oturur
+the citizens rule themselves ⇒ yurttaşlar kendilerini yönetir
+blunt ⇒ dobra
+curious ⇒ meraklı
+footloose ⇒ yerinde duramayan
+unworldly ⇒ dünyadan uzak
+easy-going ⇒ rahat
+generous ⇒ eli açık
+self-seeking ⇒ çıkarcı
+loyal ⇒ vefalı
+tactful ⇒ ince düşünceli
+bold ⇒ gözü pek
+cruel ⇒ acımasız
+wise ⇒ bilge
+ambitious ⇒ hırslı
+grass ⇒ ot
+steppe ⇒ bozkır
+river ⇒ ırmak
+desert ⇒ çöl
+feasts ⇒ şölenler
+customs ⇒ âdetler
+the cold drove them away ⇒ soğuk onları sürdü
+§ is free ⇒ § özgür
+officials § of § ⇒ görevliler §/§
+nobles § of § ⇒ soylular §/§
+those of the altar § of § ⇒ sunağın insanları §/§
+free farmers § of § ⇒ özgür çiftçiler §/§
+craftspeople § of § ⇒ zanaatkârlar §/§
+ruling house § of § ⇒ yönetici hane §/§
+peasants § of § ⇒ köylüler §/§
+merchants § of § ⇒ tüccarlar §/§
+soldiers § of § ⇒ askerler §/§
+scholars § of § ⇒ bilginler §/§
+labourers § of § ⇒ işçiler §/§
+slaves § of § ⇒ köleler §/§
+The first creation ⇒ İlk Yaratılış
+The sick feel better where they pass ⇒ Geçtiği yerde hastalar kendini daha iyi duyuyor
+War between the § and the § ⇒ § ile § arasında savaş
+Peace between the § and the § ⇒ § ile § arasında barış
+between the § and the § ⇒ § ile § arasında
+between § and § ⇒ § ile § arasında
+It is a builder's work ⇒ Bu yapıcı işi
+It is a toolmaker's work ⇒ Bu alet ustası işi
+famine at § ⇒ § yerinde kıtlık
+§ makes the sick feel better wherever they pass ⇒ § geçtiği yerde hastalara iyi geliyor
+makes the sick feel better wherever they pass ⇒ geçtiği yerde hastalara iyi geliyor
+Shaping the world ⇒ Dünya biçimleniyor
+Shaping dünya ⇒ Dünya biçimleniyor
+many light syllables, and a hiss at the end ⇒ birçok hafif hece ve sonda bir ıslık
+black ⇒ kara
+stone ⇒ taş
+star ⇒ yıldız
+The people of § have wardens who look after wells and lanes ⇒ § halkının artık kuyulara ve sokaklara bakan bekçileri var
+§ has run off into the wild ⇒ § yabana kaçtı
+Learned about § and § ⇒ § ile § arasındakini öğrendi
+§ let their young sit with the hunters for the first time, as they do every year ⇒ § her yıl yaptığı gibi gençlerini ilk kez avcıların yanına oturttu
+§ finished a great work, "§", on this: § ⇒ § büyük bir eser bitirdi: "§". Konusu: §
+§ finished a treatise, "§" ⇒ § bir inceleme bitirdi: "§"
+§ finished a play, "§", on this: § ⇒ § bir oyun bitirdi: "§". Konusu: §
+§ finished a song, "§", on this: § ⇒ § bir şarkı bitirdi: "§". Konusu: §
+After hard times § gave food to §, so the gods would turn their anger away ⇒ Zor günlerin ardından § tanrıların öfkesi dinsin diye §^e yiyecek adadı
+§ began to preach: §: §. § were divided: many held to "§" ⇒ § vaaz vermeye başladı: §: §. § ikiye bölündü: birçoğu "§" inancına bağlı kaldı
+§ began to preach: § ⇒ § vaaz vermeye başladı: §
+§ were divided: many held to "§" ⇒ § ikiye bölündü: birçoğu "§" inancına bağlı kaldı
+cleansed by water ⇒ suyla arınma
+the dead are burned ⇒ ölüler yakılır
+sick huts are burned ⇒ hasta kulübeleri yakılır
+fire makes all things clean ⇒ ateş her şeyi temizler
+Fire makes all things clean: the dead are burned, sick huts are burned ⇒ Ateş her şeyi temizler: ölüler yakılır, hasta kulübeleri yakılır
+§ smashes whatever stands in reach ⇒ § eline ne geçerse kırıyor
+Lost her husband § (§) ⇒ Kocası §^i yitirdi (§)
+Lost his wife § (§) ⇒ Karısı §^i yitirdi (§)
+lost a parent, § (§) ⇒ anne ya da babasını yitirdi: § (§)
+lost a parent, § ⇒ anne ya da babasını yitirdi: §
+lost a child, § (§) ⇒ bir çocuğunu yitirdi: § (§)
+killed when pirates took the § ⇒ korsanlar § gemisini alınca öldürüldü
+killed in a fight at sea ⇒ denizde çarpışmada öldü
+drowned when the § went down ⇒ § batınca boğuldu
+childbirth ⇒ doğum
+illness ⇒ hastalık
+A flux of the bowels broke out at §: the water was blamed ⇒ § yerinde ishal salgını çıktı: suçu suya buldular
+§ opened the stores of the treasury to the hungry: § meals were given out ⇒ § hazinenin ambarlarını açlara açtı: § öğün dağıtıldı
+§ wanted § to pray as they did: § ⇒ § §^in de kendileri gibi dua etmesini istedi: §
+a devout people, and gods who bear no others ⇒ dindar bir halk ve başkasına katlanmayan tanrılar
+The ruling house of § died out with §: by the marriage of their houses, § passed to the § § of § ⇒ §1^in yönetici hanesi §2^le birlikte söndü: hanelerinin evliliği yoluyla §3 §6^den §4 §5^e geçti
+§ of § live at § now. The part of the village where their houses stand is called §, which is "§" in their tongue ⇒ §2^den §1 kişi artık §3 yerinde yaşıyor. Evlerinin durduğu mahallenin adı §4; kendi dillerinde "§5" demek
+home ⇒ yurt
+§ swore to take back from § what had been lost: §, and they are strong enough now ⇒ § yitirileni §^den geri almaya ant içti: §; artık yeterince güçlüler
+the land § took from them ⇒ §^in onlardan aldığı toprak
+§ has a thing in mind that no one ever made ⇒ §^in aklında kimsenin yapmadığı bir şey var
+§ forbade all hunting for a year ⇒ § bir yıl boyunca her türlü avı yasakladı
+§ forbade the felling of any living tree ⇒ § yaşayan ağaçların kesilmesini yasakladı
+§ went for whoever was nearest, in a blind rage ⇒ § kör bir öfkeyle en yakınındakine saldırdı
+§ hums and beats time and hears nothing else ⇒ § mırıldanıp tempo tutuyor, başka bir şey duymuyor
+§ was found on the shore, more dead than alive, the only one left of the § ⇒ § kıyıda yarı ölü bulundu, §^den geriye kalan tek kişiydi
+She speaks of arms as thick as trees, rising out of the sea at the end of the world ⇒ Dünyanın ucunda denizden yükselen, ağaç kalınlığında kollardan söz ediyor
+He speaks of arms as thick as trees, rising out of the sea at the end of the world ⇒ Dünyanın ucunda denizden yükselen, ağaç kalınlığında kollardan söz ediyor
+§ went to war against § for § ⇒ §1 §3 için §2^e savaş açtı
+§ and § stood by § ⇒ § ve § §^in yanında durdu
+§ closed the gates to everyone from outside ⇒ § kapıları dışarıdan gelen herkese kapattı
+§ every throw finds its mark ⇒ §^in her atışı hedefini buluyor
+mother § ⇒ annesi §
+father § ⇒ babası §
+It is an elder's work ⇒ Bu yaşlı işi
+It is a smith's work ⇒ Bu demirci işi
+It is a fisher's work ⇒ Bu balıkçı işi
+It is a soldier's work ⇒ Bu asker işi
+It is a hunter's work ⇒ Bu avcı işi
+It is a farmer's work ⇒ Bu çiftçi işi
+It is a herder's work ⇒ Bu çoban işi
+It is a priest's work ⇒ Bu rahip işi
+It is a merchant's work ⇒ Bu tüccar işi
+It is a gatherer's work ⇒ Bu toplayıcı işi
+raise a family ⇒ bir aile kurmak
+to raise a family ⇒ bir aile kurmak
+Wants to raise a family ⇒ Bir aile kurmak istiyor
+Wants to become a master of their craft ⇒ Zanaatında usta olmak istiyor
+They threw stones after § at § ⇒ §2 yerinde §1^in ardından taş attılar
+The gods of § were not wanted there ⇒ §^in tanrıları orada istenmiyordu
+hunting §, gathering §, fishing §, building §, § kills ⇒ av §, toplama §, balıkçılık §, yapıcılık §, § av
+hunting §, gathering §, fishing §, building § ⇒ av §, toplama §, balıkçılık §, yapıcılık §
+plain spear ⇒ düz mızrak
+sound shield ⇒ sağlam kalkan
+war horse ⇒ savaş atı
+fine sword ⇒ iyi kılıç
+fine mail shirt ⇒ iyi zincir zırh
+good suit of plate ⇒ iyi plaka zırh
+plain § ⇒ düz §
+sound § ⇒ sağlam §
+fine § ⇒ iyi §
+good § ⇒ iyi §
+Went with § to see with their own eyes what the books only mention ⇒ Kitapların yalnızca sözünü ettiğini kendi gözleriyle görmek için § ile gitti
+Broke down: § (§) ⇒ Kendini yitirdi: § (§)
+smashing things ⇒ bir şeyler kırdı
+in a blind rage ⇒ kör bir öfkeyle
+(has seen it) ⇒ (gördü)
+By the water I saw you, the reeds were not high, / you laughed, and the whole of the winter went by. / O §, if the road should not lead to your door, / then what are roads, what is walking for? ⇒ Su başında gördüm seni, sazlar alçaktı, / güldün, koca bir kış o an geçip gitti. / Ey §, yol kapına varmayacaksa, / o zaman yollar ne, yürümek ne için?
+Bring out the drum, for the barley is in, / the old man is dancing, the baby will grin. / Tomorrow is work and tomorrow is rain, / but tonight we are all of us children again. ⇒ Getirin davulu, arpa girdi içeri, / yaşlı adam oynuyor, gülecek bebek. / Yarın iş var, yarın yağmur var, / ama bu gece hepimiz yeniden çocuğuz.
+people of the § ⇒ § halkı
+Medieval age ⇒ Orta Çağ
+Primitive age ⇒ İlkel Çağ
+founded § years ago (split from an older tribe) ⇒ § yıl önce kuruldu (daha eski bir kabileden ayrıldı)
+founded § years ago ⇒ § yıl önce kuruldu
+§ fell in over the years ⇒ yıllar içinde § yapı çöktü
+§ building in need of mending ⇒ § yapının onarıma gereksinimi var
+§% of their food comes from the sea (§ meals from the shore, § by boat so far) ⇒ yiyeceklerinin §%'i denizden (bugüne dek kıyıdan §, tekneyle § öğün)
+§ fisher ⇒ § balıkçı
+§ taken in tolls ⇒ geçiş parası olarak § alındı
+§ days of food ⇒ § günlük yiyecek
+wages paid ⇒ ücretler ödendi
+§ arms in reserve ⇒ yedekte § silah
+medicine § ⇒ ilaç §
+§ won ⇒ § kazandı
+§ held ⇒ § tuttu
+Won off § ⇒ § açığında kazanıldı
+Building a § ⇒ § yapıyor
+their old holy ground ⇒ eski kutsal toprakları
+§ wants a seat worthy of the kingdom ⇒ § krallığa yaraşır bir konut istiyor
+§ wants a seat worthy of the empire ⇒ § imparatorluğa yaraşır bir konut istiyor
+killed § ⇒ öldürdüğü: §
+dialect of § ⇒ § lehçesi
+§ family ⇒ § ailesi
+before a last consonant ⇒ son ünsüzden önce
+Black swellings and fever: a great pestilence broke out in § ⇒ Kara şişlikler ve ateş: § yerinde büyük bir salgın çıktı
+arms for §% of the warriors ⇒ savaşçıların §%'ine silah var
+§ towers ⇒ § kule
+novices ⇒ acemiler
+is on the way to § with § ⇒ §2 ile §1^e gidiyor
+is coming home with § ⇒ § ile eve dönüyor
+content ⇒ hoşnut
+§ quarrel over the succession ⇒ § taht kavgası
+§ quarrels over the succession ⇒ § taht kavgası
+It had all been too much ⇒ Hepsi ona fazla gelmişti
+§ wrote "§" ⇒ § yazdı: "§"
+§ discontented: § ⇒ § hoşnutsuz: §
+they have no decent roof ⇒ başlarında doğru dürüst çatı yok
+the treasury is empty ⇒ hazine boş
+the first citizen's house ⇒ birinci yurttaşın hanesi
+hare ⇒ yaban tavşanı
+sun ⇒ güneş
+moon ⇒ ay
+sea ⇒ deniz
+bone ⇒ kemik
+old ⇒ yaşlı
+Hunters of § found §; the place is holy to them now ⇒ § avcıları bir yer buldu: §; orası artık onlar için kutsal
+§ living young ⇒ § yaşayan yavru
+generation § ⇒ § kuşak
+in the family for § generations ⇒ § kuşaktır ailede
+under construction, §% ⇒ yapım sürüyor, §%
+Bush blueberry ⇒ Yaban mersini çalısı
+Bush golden ⇒ Altın çalı
+a peerless § of § ⇒ eşsiz bir §; §
+a masterful § of § ⇒ usta işi bir §; §
+a superb § of § ⇒ olağanüstü bir §; §
+a fine § of § ⇒ güzel bir §; §
+a finely made § of § ⇒ ince işlenmiş bir §; §
+Red Sword ⇒ Kızıl Kılıç
+Red Spear ⇒ Kızıl Mızrak
+Red Axe ⇒ Kızıl Balta
+Red Shield ⇒ Kızıl Kalkan
+Red Mail ⇒ Kızıl Zırh
+Red Crown ⇒ Kızıl Taç
+Red Ring ⇒ Kızıl Yüzük
+Red Amulet ⇒ Kızıl Muska
+Red Harp ⇒ Kızıl Arp
+Red Drum ⇒ Kızıl Davul
+Red Idol ⇒ Kızıl İdol
+Red Cup ⇒ Kızıl Kupa
+Red Cloak ⇒ Kızıl Pelerin
+Silent Sword ⇒ Sessiz Kılıç
+Silent Spear ⇒ Sessiz Mızrak
+Silent Axe ⇒ Sessiz Balta
+Silent Shield ⇒ Sessiz Kalkan
+Silent Mail ⇒ Sessiz Zırh
+Silent Crown ⇒ Sessiz Taç
+Silent Ring ⇒ Sessiz Yüzük
+Silent Amulet ⇒ Sessiz Muska
+Silent Harp ⇒ Sessiz Arp
+Silent Drum ⇒ Sessiz Davul
+Silent Idol ⇒ Sessiz İdol
+Silent Cup ⇒ Sessiz Kupa
+Silent Cloak ⇒ Sessiz Pelerin
+Last Sword ⇒ Son Kılıç
+Last Spear ⇒ Son Mızrak
+Last Axe ⇒ Son Balta
+Last Shield ⇒ Son Kalkan
+Last Mail ⇒ Son Zırh
+Last Crown ⇒ Son Taç
+Last Ring ⇒ Son Yüzük
+Last Amulet ⇒ Son Muska
+Last Harp ⇒ Son Arp
+Last Drum ⇒ Son Davul
+Last Idol ⇒ Son İdol
+Last Cup ⇒ Son Kupa
+Last Cloak ⇒ Son Pelerin
+Weeping Sword ⇒ Ağlayan Kılıç
+Weeping Spear ⇒ Ağlayan Mızrak
+Weeping Axe ⇒ Ağlayan Balta
+Weeping Shield ⇒ Ağlayan Kalkan
+Weeping Mail ⇒ Ağlayan Zırh
+Weeping Crown ⇒ Ağlayan Taç
+Weeping Ring ⇒ Ağlayan Yüzük
+Weeping Amulet ⇒ Ağlayan Muska
+Weeping Harp ⇒ Ağlayan Arp
+Weeping Drum ⇒ Ağlayan Davul
+Weeping Idol ⇒ Ağlayan İdol
+Weeping Cup ⇒ Ağlayan Kupa
+Weeping Cloak ⇒ Ağlayan Pelerin
+Bright Sword ⇒ Parlak Kılıç
+Bright Spear ⇒ Parlak Mızrak
+Bright Axe ⇒ Parlak Balta
+Bright Shield ⇒ Parlak Kalkan
+Bright Mail ⇒ Parlak Zırh
+Bright Crown ⇒ Parlak Taç
+Bright Ring ⇒ Parlak Yüzük
+Bright Amulet ⇒ Parlak Muska
+Bright Harp ⇒ Parlak Arp
+Bright Drum ⇒ Parlak Davul
+Bright Idol ⇒ Parlak İdol
+Bright Cup ⇒ Parlak Kupa
+Bright Cloak ⇒ Parlak Pelerin
+Hungry Sword ⇒ Aç Kılıç
+Hungry Spear ⇒ Aç Mızrak
+Hungry Axe ⇒ Aç Balta
+Hungry Shield ⇒ Aç Kalkan
+Hungry Mail ⇒ Aç Zırh
+Hungry Crown ⇒ Aç Taç
+Hungry Ring ⇒ Aç Yüzük
+Hungry Amulet ⇒ Aç Muska
+Hungry Harp ⇒ Aç Arp
+Hungry Drum ⇒ Aç Davul
+Hungry Idol ⇒ Aç İdol
+Hungry Cup ⇒ Aç Kupa
+Hungry Cloak ⇒ Aç Pelerin
+Winter Sword ⇒ Kış Kılıcı
+Winter Spear ⇒ Kış Mızrağı
+Winter Axe ⇒ Kış Baltası
+Winter Shield ⇒ Kış Kalkanı
+Winter Mail ⇒ Kış Zırhı
+Winter Crown ⇒ Kış Tacı
+Winter Ring ⇒ Kış Yüzüğü
+Winter Amulet ⇒ Kış Muskası
+Winter Harp ⇒ Kış Arpı
+Winter Drum ⇒ Kış Davulu
+Winter Idol ⇒ Kış İdolü
+Winter Cup ⇒ Kış Kupası
+Winter Cloak ⇒ Kış Pelerini
+Laughing Sword ⇒ Gülen Kılıç
+Laughing Spear ⇒ Gülen Mızrak
+Laughing Axe ⇒ Gülen Balta
+Laughing Shield ⇒ Gülen Kalkan
+Laughing Mail ⇒ Gülen Zırh
+Laughing Crown ⇒ Gülen Taç
+Laughing Ring ⇒ Gülen Yüzük
+Laughing Amulet ⇒ Gülen Muska
+Laughing Harp ⇒ Gülen Arp
+Laughing Drum ⇒ Gülen Davul
+Laughing Idol ⇒ Gülen İdol
+Laughing Cup ⇒ Gülen Kupa
+Laughing Cloak ⇒ Gülen Pelerin
+Hollow Sword ⇒ Oyuk Kılıç
+Hollow Spear ⇒ Oyuk Mızrak
+Hollow Axe ⇒ Oyuk Balta
+Hollow Shield ⇒ Oyuk Kalkan
+Hollow Mail ⇒ Oyuk Zırh
+Hollow Crown ⇒ Oyuk Taç
+Hollow Ring ⇒ Oyuk Yüzük
+Hollow Amulet ⇒ Oyuk Muska
+Hollow Harp ⇒ Oyuk Arp
+Hollow Drum ⇒ Oyuk Davul
+Hollow Idol ⇒ Oyuk İdol
+Hollow Cup ⇒ Oyuk Kupa
+Hollow Cloak ⇒ Oyuk Pelerin
+Sleepless Sword ⇒ Uykusuz Kılıç
+Sleepless Spear ⇒ Uykusuz Mızrak
+Sleepless Axe ⇒ Uykusuz Balta
+Sleepless Shield ⇒ Uykusuz Kalkan
+Sleepless Mail ⇒ Uykusuz Zırh
+Sleepless Crown ⇒ Uykusuz Taç
+Sleepless Ring ⇒ Uykusuz Yüzük
+Sleepless Amulet ⇒ Uykusuz Muska
+Sleepless Harp ⇒ Uykusuz Arp
+Sleepless Drum ⇒ Uykusuz Davul
+Sleepless Idol ⇒ Uykusuz İdol
+Sleepless Cup ⇒ Uykusuz Kupa
+Sleepless Cloak ⇒ Uykusuz Pelerin
+Ninth Sword ⇒ Dokuzuncu Kılıç
+Ninth Spear ⇒ Dokuzuncu Mızrak
+Ninth Axe ⇒ Dokuzuncu Balta
+Ninth Shield ⇒ Dokuzuncu Kalkan
+Ninth Mail ⇒ Dokuzuncu Zırh
+Ninth Crown ⇒ Dokuzuncu Taç
+Ninth Ring ⇒ Dokuzuncu Yüzük
+Ninth Amulet ⇒ Dokuzuncu Muska
+Ninth Harp ⇒ Dokuzuncu Arp
+Ninth Drum ⇒ Dokuzuncu Davul
+Ninth Idol ⇒ Dokuzuncu İdol
+Ninth Cup ⇒ Dokuzuncu Kupa
+Ninth Cloak ⇒ Dokuzuncu Pelerin
+Faithful Sword ⇒ Sadık Kılıç
+Faithful Spear ⇒ Sadık Mızrak
+Faithful Axe ⇒ Sadık Balta
+Faithful Shield ⇒ Sadık Kalkan
+Faithful Mail ⇒ Sadık Zırh
+Faithful Crown ⇒ Sadık Taç
+Faithful Ring ⇒ Sadık Yüzük
+Faithful Amulet ⇒ Sadık Muska
+Faithful Harp ⇒ Sadık Arp
+Faithful Drum ⇒ Sadık Davul
+Faithful Idol ⇒ Sadık İdol
+Faithful Cup ⇒ Sadık Kupa
+Faithful Cloak ⇒ Sadık Pelerin
+Dawn Sword ⇒ Şafak Kılıcı
+Dawn Spear ⇒ Şafak Mızrağı
+Dawn Axe ⇒ Şafak Baltası
+Dawn Shield ⇒ Şafak Kalkanı
+Dawn Mail ⇒ Şafak Zırhı
+Dawn Crown ⇒ Şafak Tacı
+Dawn Ring ⇒ Şafak Yüzüğü
+Dawn Amulet ⇒ Şafak Muskası
+Dawn Harp ⇒ Şafak Arpı
+Dawn Drum ⇒ Şafak Davulu
+Dawn Idol ⇒ Şafak İdolü
+Dawn Cup ⇒ Şafak Kupası
+Dawn Cloak ⇒ Şafak Pelerini
+Bitter Sword ⇒ Acı Kılıç
+Bitter Spear ⇒ Acı Mızrak
+Bitter Axe ⇒ Acı Balta
+Bitter Shield ⇒ Acı Kalkan
+Bitter Mail ⇒ Acı Zırh
+Bitter Crown ⇒ Acı Taç
+Bitter Ring ⇒ Acı Yüzük
+Bitter Amulet ⇒ Acı Muska
+Bitter Harp ⇒ Acı Arp
+Bitter Drum ⇒ Acı Davul
+Bitter Idol ⇒ Acı İdol
+Bitter Cup ⇒ Acı Kupa
+Bitter Cloak ⇒ Acı Pelerin
+th:People ⇒ Halk
+Sound ⇒ Ses
+to ⇒ –
+Follow ⇒ Takip et
+Following ⇒ Takipte
+Slave master ⇒ Köle efendisi
+Clear filters ⇒ Süzgeçleri temizle
+§ and 1 other set out from § to pray at a far holy place. ⇒ § ile bir kişi daha §^den uzak bir kutsal yerde dua etmeye çıktı.
+§ and § others set out from § to pray at a far holy place. ⇒ § ve § kişi daha §^den uzak bir kutsal yerde dua etmeye çıktı.
+The § and the § agreed to share: the § send the § § four times a year; the § send the § § four times a year. ⇒ §1 ile §2 paylaşmakta anlaştı: §3 yılda dört kez §4^e §5 gönderiyor; §6 yılda dört kez §7^e §8 gönderiyor.
+The § send the § § four times a year; the § send the § § four times a year. ⇒ § yılda dört kez §^e § gönderiyor; § yılda dört kez §^e § gönderiyor.
+the § send the § § four times a year ⇒ § yılda dört kez §^e § gönderiyor
+The § sent what was agreed ⇒ § anlaşılanı gönderdi
+The § fell into want: no § and no § and no § came any more. ⇒ § yokluğa düştü: artık ne § ne § ne de § geliyor.
+The § fell into want: no § and no § came any more. ⇒ § yokluğa düştü: artık ne § ne de § geliyor.
+The § fell into want: no § came any more. ⇒ § yokluğa düştü: artık § gelmiyor.
+no § ⇒ § yok
+Died out here: § ⇒ Burada soyu tükenenler: §
+The § and the § agreed on free markets: no tolls between them any more. ⇒ § ile § serbest pazarda anlaştı: aralarında artık geçiş parası yok.
+The first raids on § ⇒ § üzerine ilk akın
+The second raids on § ⇒ § üzerine ikinci akın
+The third raids on § ⇒ § üzerine üçüncü akın
+§ soldiers drove them off ⇒ § asker onları püskürttü
+went hunting for ships ⇒ gemi avına çıktı
+Year §: § ⇒ § yılı: §
+the horned rock in the open sea, whose guns fire at whoever comes for them ⇒ açık denizdeki boynuzlu kaya; topları üstlerine gelen herkese ateş eder
+a fortress of ship timber, whose guns fire at whoever comes for them ⇒ gemi kerestesinden bir hisar; topları üstlerine gelen herkese ateş eder
+a stone fort on the skull rock, whose guns fire at whoever comes for them ⇒ kurukafa kayası üstünde taş bir kale; topları üstlerine gelen herkese ateş eder
+Their home: § ⇒ Yuvaları: §
+§, the strong man of the §, came over to them ⇒ §^in güçlü adamı § onların yanına geçti
+§ in 1 journey ⇒ 1 seferde §
+§ in § journeys ⇒ § seferde §
+20 years before § ⇒ §^den 20 yıl önce
+20 years after § ⇒ §^den 20 yıl sonra
+the new form of rule of year § ⇒ § yılındaki yeni yönetim biçimi
+remembers: § ⇒ hatırlıyor: §
+Lost his wife § ⇒ Eşi §^i yitirdi
+Lost her husband § ⇒ Eşi §^i yitirdi
+When the grown ones were children. ⇒ Büyükler daha çocukken.
+In our parents’ time. ⇒ Anne babalarımızın zamanında.
+We had done wrong. ⇒ Yanlış yapmıştık.
+A great storm was sent to teach us. ⇒ Bize ders olsun diye büyük bir fırtına gönderildi.
+A handful of us died. ⇒ Bir avucumuz öldü.
+There was a war with the §. ⇒ § ile bir savaş vardı.
+Neither side can say any more what it was for. ⇒ Artık iki yan da ne uğruna olduğunu söyleyemiyor.
+The § held their spring fair, as they do every year. ⇒ § her yıl olduğu gibi bahar panayırını kurdu.
+The old § § was broken up at § after § years and § voyages. ⇒ Eski § §, § yıl ve § yolculuktan sonra § yerinde söküldü.
+The § held a great feast for all the people at §. ⇒ § § yerinde bütün halka büyük bir şölen verdi.
+§ of the §, §, said: "Let it be me." They set out for the stone of §. ⇒ §2^den §1 (§3) dedi ki: "Ben gideyim." §4^in taşına doğru yola çıktılar.
+The § became a lordship, and § its lord. ⇒ § bir beylik oldu, § de beyi.
+§ the shaman had a vision: every people should know the true gods. The § believe it now: "Spread the word". ⇒ Şaman § bir düş gördü: her halk gerçek tanrıları bilmeli. § artık buna inanıyor: "Sözü yay".
+The people of § mended the house of a neighbour together. No one had ordered it. ⇒ § halkı bir komşunun evini birlikte onardı. Kimse buyurmamıştı.
+The § let the people off half their taxes for a year. ⇒ § bir yıllığına halkın vergisinin yarısını sildi.
+The § proclaimed a great fair: traders from all around were promised safe roads. ⇒ § büyük bir panayır ilan etti: çevredeki bütün tüccarlara güvenli yol sözü verildi.
+§ could make peace between fire and water. ⇒ § ateşle suyu bile barıştırabilirdi.
+For the first time the § brought down § (hunter: §). ⇒ § ilk kez §^i avladı (avcı: §).
+The § moved to §, because the land around § was exhausted. ⇒ § §^e göçtü, çünkü § çevresindeki toprak tükenmişti.
+It followed §. ⇒ Öncesinde: §.
+famine at § ⇒ § yerinde açlık
+the great pestilence at § ⇒ § yerindeki büyük salgın
+hard winter ⇒ çetin kış
+§ huts were left behind. ⇒ Geride § kulübe kaldı.
+No one could settle it between § and §: § ⇒ § ile § arasını kimse bulamadı: §
+a beast that got into the field ⇒ tarlaya giren bir hayvan
+§ struck down § ⇒ § bunu kaldırdı: §
+the labour for the lord ⇒ bey için çalışma yükümlülüğü
+§ fixed a wage below which no one may be hired ⇒ § altında kimsenin çalıştırılamayacağı bir ücret koydu
+§ paid for timber and builders, so that everyone may have a roof ⇒ § herkesin bir çatısı olsun diye kereste ve ustaların parasını ödedi
+worship § and give it one of their own, and it counts them as its own ⇒ §^e tapıyor ve kendilerinden birini veriyorlar; o da onları kendinden sayıyor
+the third raids on § ⇒ § üzerine üçüncü akın
+the second raids on § ⇒ § üzerine ikinci akın
+desert lizard ⇒ çöl kertenkelesi
+red fox ⇒ kızıl tilki
+raccoon ⇒ rakun
+great wolf ⇒ büyük kurt
+long-legged deer ⇒ uzun bacaklı geyik
+white-maned hare ⇒ ak yeleli tavşan
+island hare ⇒ ada tavşanı
+ringed rabbit ⇒ halkalı ada tavşanı
+ringed hare ⇒ halkalı tavşan
+lesser hare ⇒ küçük tavşan
+smoked meat and dried fruit ⇒ tütsülenmiş et ve kuru meyve
+Peoples at war in red, with lines between the enemies. Dots are soldiers, triangles war camps, banners armies on the march with the road before them. Lines with a point are the bodies of a running battle and the way they face; crosses are the fields of the last two years. A tower over a town: it is besieged, with the ring as far as it is closed, or was in the last two years (red if it fell). A small tower with its colour: a watchtower or a fort and who holds it, orange while its beacon burns. Stripes: land that an enemy army holds. ⇒ Savaştaki halklar kırmızı, düşmanlar arasında çizgiler. Noktalar askerler, üçgenler savaş kampları, sancaklar önlerindeki yolla yürüyen ordular. Uçlu çizgiler süren bir savaşın birlikleri ve yönleri; çarpılar son iki yılın savaş alanları. Kasabanın üstünde kule: kuşatılmış ya da son iki yılda kuşatılmıştı (düştüyse kırmızı). Renkli küçük kule: bir gözetleme kulesi ya da kale ve kimin elinde olduğu; işaret ateşi yanarken turuncu. Şeritler: düşman ordusunun elindeki toprak.
+Miner ⇒ Madenci
+forgetting. ⇒ unutuluşu bu.
+A masterpiece ⇒ Bir başyapıt
+A dragon ⇒ Bir ejderha
+Locusts ⇒ Çekirgeler
+A comet ⇒ Bir kuyruklu yıldız
+A new faith ⇒ Yeni bir inanç
+A prophet ⇒ Bir peygamber
+Schism ⇒ Bölünme
+Flight ⇒ Kaçış
+Whispers ⇒ Fısıltılar
+A warning ⇒ Bir uyarı
+An alliance ends ⇒ Bir ittifak bitiyor
+Betrayed ⇒ İhanet
+Dragged ⇒ Sürüklenenler
+second well ⇒ ikinci kuyu
+timber warehouse ⇒ kereste ambarı
+tool shelter ⇒ alet sundurması
+garden ⇒ bahçe
+carpentry ⇒ marangozhane
+bakery ⇒ fırın
+printing house ⇒ basımevi
+chapel ⇒ küçük tapınak
+parish church ⇒ mahalle tapınağı
+spirit tree face ⇒ yüzlü ruh ağacı
+standing stones ⇒ dikili taşlar
+watchtower prim ⇒ ilk gözetleme kulesi
+armory yard ⇒ silahhane avlusu
+soldiers hall ⇒ asker konağı
+arsenal ⇒ cephanelik
+stone barracks ⇒ taş kışla
+great hall ⇒ büyük konak
+site tower ⇒ gözetleme kulesi
+site fort ⇒ kale
+Soldiers' hall ⇒ Asker konağı
+Armoury yard ⇒ Silahhane avlusu
+Slave masters ⇒ Köle efendileri
+§ years old man ⇒ § yaşında erkek
+§ years old woman ⇒ § yaşında kadın

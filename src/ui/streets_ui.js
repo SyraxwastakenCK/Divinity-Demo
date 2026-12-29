@@ -1,0 +1,20 @@
+/* ---- src/ui/streets_ui.js ---- */
+'use strict';
+/* ===== Streets and quarters on the screen =====
+   Panel of a people: the quarters of its settlement, what they live from, how many live there and their streets.
+   Panel of a house: its address. On the map, from the middle distance: the names of the quarters, and close by those of the streets. */
+const StreetUI={
+  tribe(t){if(!Streets.has(t))return'';const Q=Streets.list(t),f=t.fort,uniq=a=>{const c={};for(const n of a)c[n]=(c[n]||0)+1;return Object.entries(c).map(([n,k])=>n.toLowerCase()+(k>1?' ('+k+')':'')).join(', ')};
+    const g=f&&f.wide&&f.gates?f.gates.length:0,area=f&&f.wide?Math.round((f.box[2]-f.box[0])*(f.box[3]-f.box[1])):0;
+    return'<div class="sec">Streets and quarters</div><div class="kv">'+Q.filter(q=>q.homes||q.other.length).map(q=>'<span>'+cap(q.name.replace(/^the /,''))+'</span><b>'+(q.homes?q.homes+(q.homes===1?' house, ':' houses, ')+q.people+(q.people===1?' person':' people'):'no houses')+(q.other.length?'; '+uniq(q.other):'')+(q.st.size?' <span class="dim">('+[...q.st].join(', ')+')</span>':'')+'</b>').join('')+(area?'<span>Within the wall</span><b>'+(f.done?'':'to be: ')+'some '+area+' plots of land'+(g>1?', '+g+' gates':'')+'</b>':'')+'</div>'},
+  house(b){const t=Folk.tribes.get(b.tribe);if(!t||!b.done&&!b.prog)return'';const a=Streets.address(t,b);if(!a||!a.q)return'';return'<span>'+(SHELTER[b.kind].cat==='shelter'?'Address':'Stands')+'</span><b>'+(a.s?(SHELTER[b.kind].cat==='shelter'?a.no+' ':'on ')+a.s.name+', ':'')+a.q.name+'</b>'},
+  /* names on the map */
+  names(pc){if(pc<13||pc>70||document.body.classList.contains('noui')||typeof Cinema!=='undefined'&&Cinema.d)return;const V=Iso.view(),g=ctx;g.save();g.setTransform(1,0,0,1,0,0);g.textAlign='center';g.lineJoin='round';
+    for(const t of Folk.tribes.values()){const c=t.camp;if(!Streets.has(t)||Math.abs(c.x-V.cx)>V.hw+18||Math.abs(c.y-V.cy)>V.hh+18)continue;const P=t.street;
+      if(P.stage>1&&pc<44){const a=Math.min(1,(pc-13)/5)*Math.min(1,(44-pc)/8);g.font=Math.round(cl(pc*.62,11,19)*dpr)+'px DivTitle,Georgia,serif';g.globalAlpha=a*.8;const r=Streets.R[P.stage]*.56;for(const q of Streets.list(t)){if(!q.homes&&!q.other.length||q.role==='square')continue;const z=P.Q.find(k=>k.role===q.role),x=Iso.sx(c.x+z.sx*r,c.y+z.sy*r),y=Iso.sy(c.x+z.sx*r,c.y+z.sy*r);if(x<-100||y<0||x>cv.width+100||y>cv.height+20)continue;const s=cap(q.name.replace(/^the /,''));g.lineWidth=3*dpr;g.strokeStyle='rgba(22,14,8,.7)';g.strokeText(s,x,y);g.fillStyle='#f0e2c0';g.fillText(s,x,y)}}
+      if(pc>=30){const a=Math.min(1,(pc-30)/8)*Math.min(1,(70-pc)/10),fs=Math.round(cl(pc*.24,8,12)*dpr);g.font='italic '+fs+'px Georgia,serif';g.globalAlpha=a*.85;const op=t.stOpen&&t.stOpenK===t.netKey?t.stOpen:(t.stOpenK=t.netKey,t.stOpen=Streets.open(t)),done=new Set();P.S.forEach((s,i)=>{const n=op[i];if(n<9||done.has(s.name))return;done.add(s.name);const k=Math.min(n-2,Math.max(9,Math.round(n*.6))),p=s.p[k],q=s.p[k-2],X=Iso.sx(p[0],p[1]),Y=Iso.sy(p[0],p[1]);if(X<-60||Y<0||X>cv.width+60||Y>cv.height+20)return;let an=Math.atan2(Y-Iso.sy(q[0],q[1]),X-Iso.sx(q[0],q[1]));if(an>Math.PI/2)an-=Math.PI;if(an<-Math.PI/2)an+=Math.PI;g.save();g.translate(X,Y);g.rotate(an);g.lineWidth=2.5*dpr;g.strokeStyle='rgba(22,14,8,.65)';g.strokeText(s.name,0,fs*.35);g.fillStyle='#f3e8cf';g.fillText(s.name,0,fs*.35);g.restore()})}}
+    g.restore()},
+};
+{const H=Urban.house;Urban.house=function(b){return H.apply(this,arguments)+StreetUI.house(b)};
+ const T=PeopleUI.renderTribe;PeopleUI.renderTribe=function(){T.apply(this,arguments);const b=$('#trb'),t=Folk.tribes.get(this.selT);if(!b||b.hidden||!t||!b.querySelector('.kv'))return;const h=StreetUI.tribe(t);if(!h)return;const s=el('div','lifes');s.innerHTML=h;const w=[...b.querySelectorAll('.sec')].find(q=>/^town$/i.test(q.textContent.trim()));if(w)w.before(s);else{const L=b.querySelectorAll('.lifes');(L[L.length-1]||b.lastElementChild).after(s)}};
+ const L0=PeopleArt.labels;PeopleArt.labels=function(pc){StreetUI.names(pc);return L0.apply(this,arguments)}}

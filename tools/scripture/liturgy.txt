@@ -1,0 +1,174 @@
+# The liturgy of the Holy Book: how a chapter opens (o), the line that comes back in it (r), and the proverbs (s). English | Turkish. " / " parts the lines.
+# Made into src/content/scripture_lit.js and src/lang/tr/z_lit.txt by tools/scripture/lit.py. It says nothing that happened, only how one speaks of it.
+[begin]
+o What writes is not known; what is written is not wiped away. / Read, you who have a lamp. / Listen, you who have none. | Yazan bilinmez, yazılan silinmez. / Oku, ey kandili olan. / Dinle, ey kandili olmayan.
+[people]
+o By the first fire, / and by those who sat about it, / and by the hand that kept it from the wind: / no people ever made itself. | Andolsun ilk ateşe, / ve başında oturanlara, / ve onu rüzgârdan esirgeyen ele: / hiçbir kavim kendini yaratmadı.
+o What is a people? Do you know? / It is a handful of seed before the wind. / Some of it falls on stone, and some on earth, / and the seed does not know which. | Kavim nedir, bilir misin? / Rüzgârın önünde bir avuç tohumdur. / Kimi taşa düşer, kimi toprağa; / ve hangisine düştüğünü tohum bilmez.
+o Before they came the river ran; / when they are gone the river will run. / But for a time it ran under their name. | Onlar yokken ırmak akardı, / onlar gidince yine akacak; / ama bir vakit, onların adıyla aktı.
+o O you who sit by the hearth, / whence came the fire of your fathers? Have you asked? / Ask while there is flame. The ashes do not answer. | Ey ocak başında oturanlar, / babalarınızın ateşi nereden geldi, sordunuz mu? / Alev varken sorun; kül cevap vermez.
+o The threshold wears away, the house remains; / the house falls, the name remains; / the name is forgotten, the earth remains. | Eşik aşınır, ev kalır; / ev yıkılır, ad kalır; / ad unutulur, toprak kalır.
+o The mountain was older than they, and the sky was older than the mountain; / and they gave a name to the mountain, and to the sky a name. | Dağ onlardan yaşlıydı, gök dağdan yaşlıydı; / ve onlar dağa da ad verdiler, göğe de.
+r And the earth counted them. | Ve toprak onları saydı.
+r The earth is a witness; the earth is silent. | Toprak tanıktır, toprak susar.
+r Fire was lit from fire. | Ateş ateşten yandı.
+r Who came, came; who stayed, stayed. | Gelen geldi, kalan kaldı.
+r They were, and it is written. | Onlar vardı; ve bu yazıldı.
+s A hearth warms one house, a threshold the whole village. | Ocak bir evi ısıtır, eşik bütün köyü.
+s Who moves away cannot take the house along; he takes the threshold. | Göçen, evini götüremez; eşiğini götürür.
+s The old tree bears no more; yet the birds still settle in it. | Yaşlı ağaç meyve vermez; ama kuşlar yine ona konar.
+s If your neighbour's fire does not warm you, his smoke will not either. | Komşunun ateşi seni ısıtmadıysa, dumanı hiç ısıtmaz.
+s A tree does not sell its shade; therefore they sit beneath it. | Ağaç gölgesini satmaz; bu yüzden altında oturulur.
+[crown]
+o By the throne, and by the shadow of the throne, / by the one who sits and by those who stand: / every head that is raised is carried by a neck. | Andolsun tahta, ve tahtın gölgesine, / oturana, ve ayakta kalana: / yükselen her başı bir boyun taşır.
+o What is a crown? Do you know? / It is a ring of gold. / Upon the neck they call it a chain; / upon the head they call it a crown. | Taç nedir, bilir misin? / Altından bir halkadır. / Boyna geçse zincir derler, / başa geçer, taç derler.
+o Where are they now, for whom the earth was too narrow? / Where are they, at whose gate the horses neighed? / The rain has rained upon them also. | Hani nerede yere göğe sığmayanlar? / Hani nerede kapısında atlar kişneyenler? / Yağmur onların da üstüne yağdı.
+o O you who give judgement, hear: / this seat was warm before you came. | Ey hüküm verenler, dinleyin: / siz gelmeden önce de bu iskemle sıcaktı.
+o One sat down, and a thousand stood up; / one stood up, and a thousand looked on; / and the seat did not stir from its place. | Biri oturdu, bin kişi ayağa kalktı; / biri kalktı, bin kişi baktı; / ve taht yerinden kımıldamadı.
+r The throne remained; who sat there passed. | Taht kaldı, oturan geçti.
+r The crown is heavy; the head knows it. | Taç ağırdır; bunu baş bilir.
+r One stood up, one sat down. | Biri kalktı, biri oturdu.
+r Judgement was given; and the giver too is judged. | Hüküm verildi; ve hükmü verene de hüküm vardır.
+s A throne has four legs; the fifth is the back of the people. | Tahtın dört ayağı vardır; beşincisi halkın sırtıdır.
+s The ear of a king is long, and what it hears is short. | Kralın kulağı uzundur, işittiği kısadır.
+s Who looks at the gold does not see the brow beneath it. | Altına bakan, altındaki alnı görmez.
+s Who has many gates has many watchmen, and little sleep. | Kapısı çok olanın bekçisi çok, uykusu az olur.
+s If your shadow has grown long, you have not grown: the sun is low. | Gölgen uzadıysa sen büyümedin; güneş alçaldı.
+[sword]
+o By the iron that leaves the sheath, / and by the flesh it touches, / and by the mother who stands in the door: / this war too had a first stone. | Andolsun kınından çıkan demire, / ve demirin değdiği tene, / ve kapıda bekleyen anaya: / bu savaşın da bir ilk taşı vardı.
+o They asked the earth: Whose blood is this? / And the earth said: It was red. | Toprağa sordular: Kimin kanıdır bu? / Ve toprak dedi ki: Kırmızıydı.
+o The drum spoke, and the children were silent. / The drum was silent, and the women wept. / Every war has two voices. | Davul konuştu, çocuklar sustu. / Davul sustu, kadınlar ağladı. / Her savaşın iki sesi vardır.
+o O you who beat the iron, the plough is iron also. / O you who drive the horses, the field is a road also. / They knew it; and they went. | Ey demir dövenler, saban da demirdendir. / Ey at sürenler, tarla da yoldur. / Bunu bildiler; ve yine de gittiler.
+o Three things do not come back: / the arrow, the word, and the dead. / And a fourth comes back, and no one knows him: / he who was in the war. | Üç şey geri dönmez: / atılan ok, söylenen söz, ölen can. / Dördüncüsü döner, ve onu kimse tanımaz: / savaştan dönen.
+r Iron spoke; and iron has but one word. | Demir konuştu; ve demirin tek sözü vardır.
+r The crows did not ask who had won. | Kargalar kimin yendiğini sormadı.
+r And the mothers stood in the doors. | Ve analar kapıda durdu.
+r Blood went into the earth, and the earth did not ask its name. | Kan toprağa indi; ve toprak adını sormadı.
+s The sword has two edges, and no ear. | Kılıcın iki ağzı vardır, kulağı yoktur.
+s Who has won sings, who has lost is silent; and it is the children of the silent who keep the song. | Yenen türkü söyler, yenilen susar; türküyü susanın çocukları saklar.
+s The road to war is wide; the road back is one man wide. | Savaşa giden yol geniştir; dönüş yolu tek kişiliktir.
+s Who throws a stone at heaven, let him mind his head. | Göğe taş atan, başını sakınsın.
+[scale]
+o By the scale, and by the wing, / and by the breath within the mountain, / and by the eye that will open on its day. | Andolsun pula, ve kanada, / ve dağın içindeki soluğa, / ve günü gelince açılacak göze.
+o They took it for a mountain, and it breathed. / They took it for a cloud, and it had a shadow. / They took it for a tale, and it knocked at the door. | Dağ sandılar, soluk aldı. / Bulut sandılar, gölgesi vardı. / Masal sandılar, kapıyı çaldı.
+o What will you do on the day you see it? / Will you shut the door? / A door is for those who know what a door is. | Onu gördüğün gün ne yaparsın? / Kapıyı mı örtersin? / Kapı, kapı nedir bilenler içindir.
+o What is great bears no grudge against the small, / nor does it look where it sets its foot. / The ant has always known it; man learns it anew. | Büyük olan küçüğe kin tutmaz; / ayağını nereye bastığına da bakmaz. / Karınca bunu bilir; insan yeniden öğrenir.
+r It is as the mountain is; and who is angry with a mountain? | O, dağ gibidir; ve dağa kim darılır?
+r And the ground knew its step. | Ve yer, onun adımını tanıdı.
+r Someone wakes it, always. | Onu uyandıran biri her zaman vardır.
+r The small flee; the great only passes by. | Küçük olan kaçar; büyük olan yalnız geçer.
+s Who called the dragon small has seen it from afar. | Ejderhaya küçük diyen, onu uzaktan görmüştür.
+s While the mountain sleeps, sing softly. | Dağ uyurken türküyü yavaş söyle.
+[holy]
+o Some saw, and did not believe. / Some believed, and did not see. / One saw and believed; / and that one told nobody. | Kimi gördü, inanmadı. / Kimi inandı, görmedi. / Biri hem gördü hem inandı; / ve o, kimseye anlatmadı.
+o By the mist before the dawn, / and by the one who stands in the mist and looks: / who asks it the way has lost the way. | Andolsun şafaktan önceki sise, / ve sisin içinde durup bakana: / ona yol soran, yolunu yitirmiştir.
+o It is not driven out, and it is not called. / It has a track, and it has no road. / The forest makes way for it. Do the same. | Ne kovulur o, ne çağrılır. / İzi vardır, yolu yoktur. / Orman ona yol verir; sen de ver.
+r Who saw it saw it, and never looked again as before. | Gören gördü; ve bir daha eskisi gibi bakmadı.
+r It had a track, and it had no sound. | İzi vardı, sesi yoktu.
+r And the forest was silent, for the forest knows. | Ve orman sustu, zira orman bilir.
+s Who seeks the stag does not find it; who stoops to drink sees it. | Geyiği arayan bulmaz; su içmeye eğilen görür.
+[sorrow]
+o By the empty bowl, / and by the hand that holds it, / and by the neighbour who does not look at the bowl. | Andolsun boş kaba, / ve kabı tutan ele, / ve o kaba bakmayan komşuya.
+o How soon the laughing one falls silent! / How soon the full house stands empty! / Yesterday there were three voices at the door; today there is the door. | Gülen nasıl da çabuk sustu! / Dolu ev nasıl da çabuk boşaldı! / Dün kapıda üç ses vardı; bugün kapı var.
+o Sorrow does not knock: / the door is its own. / It comes, it sits down, it says its name, / and the house learns the name by heart. | Keder kapıyı çalmaz; / kapı onundur. / Gelir, oturur, adını söyler; / ve ev halkı o adı ezberler.
+o O you who are left, tread softly: / the ground you walk upon greeted you yesterday. | Ey sağ kalan, yavaş bas: / bastığın toprak dün sana selam verirdi.
+o What is a lament? Do you know? / It is the voice of one who has no words left. | Ağıt nedir, bilir misin? / Sözü tükenenin sesidir.
+r Who wept, wept; and the day rose all the same. | Ağlayan ağladı; ve gün yine doğdu.
+r The house stood, and there was no voice in it. | Ev duruyordu, ses yoktu.
+r The earth opened, and closed, and opened. | Toprak açıldı, kapandı, açıldı.
+r May it not be told again; and it was told. | Bir daha söylenmesin dediler; ve söylendi.
+s Hunger is no guest; it puts the master of the house out of doors. | Açlık konuk değildir; ev sahibini kapıya koyar.
+s The full barn is everyone's friend, the empty barn everyone's teacher. | Dolu ambar herkesin dostudur, boş ambar herkesin öğretmeni.
+s Who digs a grave makes two empty places: one in the earth, one at the table. | Mezar kazan iki yer açar: biri toprakta, biri sofrada.
+s Much is said well after the dead; to their face it was little. | Ölünün ardından söylenen güzel söz çoktur; yüzüne söyleneni azdı.
+[chain]
+o When the iron came out of the fire it might have been a plough. / A hand said to it: Be a ring. / And it was a ring. | Demir ateşten çıktığında saban olabilirdi. / Bir el ona dedi ki: Halka ol. / Ve halka oldu.
+o By the wrist, and by the mark upon the wrist: / the mark fades; the debt does not. | Andolsun bileğe, ve bilekteki ize: / iz silinir, borç silinmez.
+o What is the price of a soul? / Who asks, let him lay his own upon the scale, and ask again. | Bir can kaç eder? / Soran, kendi canını tartıya koysun da öyle sorsun.
+o They asked their names. / He who sold them said: Goods. / O you who have names, this word was said of you also. | Adlarını sordular. / Satan dedi ki: Mal. / Ey adı olanlar, bu söz size de söylendi.
+r They too had names. | Onların da adı vardı.
+r Iron rusts; shame does not rust. | Zincir paslanır; utanç paslanmaz.
+r And the same sky was above both. | Ve ikisinin de üstünde aynı gök vardı.
+r They sold what they could; the soul they could not sell. | Satabildiklerini sattılar; canı satamadılar.
+s One end of the chain is upon the slave, the other upon the master. | Zincirin bir ucu kölededir, öteki ucu efendide.
+s Who binds another must stand and hold the rope. | Başkasını bağlayan, ipin ucunda beklemeye mahkûmdur.
+s Who was born free does not know it; who has fled knows it. | Hür doğan bunu bilmez; kaçan bilir.
+[sign]
+o The sky is a book, and its letters are the stars: / many look on, and few can spell. | Gök bir kitaptır, harfleri yıldızlardır; / bakan çoktur, heceleyen az.
+o By the wheel that turns, / and by the axle that does not: / the ages go round, and one thing stands still. | Andolsun dönen çarka, / ve dönmeyen mile: / çağlar döner, bir şey durur.
+o On which day did the old time end, and the new begin? / No one marked it. They were kneading bread. | Eski devir hangi gün bitti, yenisi hangi gün başladı? / Kimse bilmedi. Ekmek yoğuruyorlardı.
+o Day came after day; / and none was like the other, / and all were like each other. | Gün günün ardınca geldi; / ve hiçbiri ötekine benzemedi, / ve hepsi birbirine benzedi.
+o O you who count the hours, / the one who counts is counted. | Ey saatleri sayan, / sayan da sayılır.
+r The sun went down; and that too was a day. | Güneş battı; ve bu da bir gündü.
+r The wheel turned, the axle stood. | Çark döndü, mil durdu.
+r So it went by; and who went by did not know it. | Böyle geçti; ve geçen, geçtiğini bilmedi.
+r The heavens saw it, and said nothing. | Gök bunu gördü; ve bir şey demedi.
+s Every age holds itself to be the last. | Her çağ, kendini son çağ sanır.
+s Behold the river that hastened: when it came to the sea it lost its name. | Acele eden ırmağa bak: denize vardı, adını yitirdi.
+s Who rises early waits for the sun; the sun waits for no one. | Erken kalkan güneşi bekler; güneş kimseyi beklemez.
+s There are three things of which no one asks a reckoning: the wind, a child, and sleep. | Üç şeyden hesap sorulmaz: rüzgârdan, çocuktan, uykudan.
+[altar]
+o A stone is a stone: the hands hallowed it. / A hand is a hand: the will hallowed it. / Whence the will? Of that one does not speak. | Taş taştır; onu el kutsadı. / El eldir; onu niyet kutsadı. / Niyet nedendir? Bu sorulmaz.
+o By the prayer, / and by the silence after the prayer: / the answer is in the silence, and few stay to hear it. | Andolsun duaya, / ve duadan sonraki sessizliğe: / cevap o sessizliktedir, ve bekleyen azdır.
+o One knelt from fear, one from hope, / and one because he was tired; / and the knees of all touched the same ground. | Kimi korkudan diz çöktü, kimi umuttan, / kimi de yorgunluktan; / ve hepsinin dizi aynı toprağa değdi.
+o They asked: Where is he? / And an old woman said: He was here before you asked. | Sordular: O nerededir? / Ve yaşlı bir kadın dedi ki: Siz sormadan önce de buradaydı.
+r The smoke went up, and the word with it. | Duman yükseldi; söz de onunla yükseldi.
+r What bends stands up again; what does not bend is broken. | Eğilen doğrulur; eğilmeyen kırılır.
+r And heaven was silent, for heaven was listening. | Ve gök sustu, zira gök dinliyordu.
+r They prayed; and the night was shorter than the one before. | Dua ettiler; ve gece, öncekinden kısaydı.
+s Who prays loudly prays to his neighbour. | Yüksek sesle dua eden, komşusuna dua eder.
+s The door of the temple is low: who goes in bends, and so does who comes out. | Tapınağın kapısı alçaktır: giren de eğilir, çıkan da.
+[water]
+o By the sea, / that shows no one its bed, / that takes, and does not say what it has taken. | Andolsun denize: / dibini kimseye göstermez, / alır, ve ne aldığını söylemez.
+o Water has no road, water has no track, water has no grave; / therefore the names are written here. | Suyun yolu yoktur, suyun izi yoktur, suyun mezarı yoktur; / bu yüzden adlar buraya yazıldı.
+o Who builds upon the shore opens his door to the sea; / and one day the sea comes in by it. | Kıyıya ev yapan, kapısını denize açar; / ve bir gün deniz o kapıdan girer.
+o The sail is our own, the wind is another's. / Many went, fewer came home, / and one or two could tell of it. | Yelken bizimdir, rüzgâr başkasının. / Giden çoktu, dönen azdı, / anlatan bir iki kişiydi.
+r The sea closed; and its face was smooth. | Deniz kapandı; ve yüzü dümdüzdü.
+r A wave came, a wave went. | Bir dalga geldi, bir dalga gitti.
+r Water remembers; water does not tell. | Su hatırlar; su söylemez.
+s The sea is in no one's debt. | Denizin kimseye borcu yoktur.
+s The prayer of the fisherman's wife is short: Come back. | Balıkçının evinde dua kısadır: Dön.
+s Upon the shore every man is a captain. | Kıyıda herkes kaptandır.
+[oath]
+o By the word: / it leaves the mouth, and is heavier than the mountain. | Andolsun söze: / ağızdan çıkar, dağdan ağır gelir.
+o Two hands touched each other, / and there was no weapon in them. / That is peace. The rest is writing. | İki el birbirine değdi; / ve içlerinde silah yoktu. / Barış budur; gerisi yazıdır.
+o Who breaks his bread breaks himself with it; / and half of him stays on the other side of the table. | Ekmeğini bölen, kendini de böler; / ve yarısı sofranın öte yanında kalır.
+o O you who give your word, weigh it: / in the giving it is a feather, in the keeping a stone. | Ey söz verenler, sözünüzü tartın: / verirken tüydür, tutarken taş.
+r The word was given, and bread was the witness. | Söz verildi; ve tanığı ekmekti.
+r Hand held hand. | El eli tuttu.
+r It was no rope that bound them; it was a word. | Onları bağlayan ip değildi; sözdü.
+s A word that breaks makes no sound; therefore it is heard late. | Bozulan söz ses çıkarmaz; bu yüzden geç duyulur.
+s Bread divided grows; land divided shrinks. | Ekmek bölününce artar; toprak bölününce eksilir.
+s Peace is a field: leave it one year, and there are thorns. | Barış tarladır: bir yıl bakma, diken biter.
+s Four things are small and carry much: a seed, a word, a spark, a key. | Dört şey küçüktür, yükü büyüktür: tohum, söz, kıvılcım, anahtar.
+[wisdom]
+o Few knew, and fewer asked. / The question is the key; / there are many doors, and one threshold. | Bilen azdı, soran daha az. / Soru anahtardır; / kapı çoktur, eşik birdir.
+o By the one who asks, / and by the one who does not like the answer, and asks again. | Andolsun sorana, / ve cevabı beğenmeyip bir daha sorana.
+o The stone went from hand to hand, and became a knife. / The word went from mouth to mouth, and became knowledge. / Both of them cut. | Taş elden ele geçti, bıçak oldu. / Söz dilden dile geçti, ilim oldu. / İkisi de keser.
+o A lamp does not drive the dark away; / it bids it sit in the corner. | Kandil karanlığı kovmaz; / ona, köşede otur, der.
+r One asked; and the world was wider by a finger. | Biri sordu; ve dünya bir parmak genişledi.
+r Lamp was lit from lamp, and the first was not less for it. | Kandil kandilden yandı; ve ilki eksilmedi.
+r Who has learnt it, let him teach it. | Öğrenen, öğretsin.
+s The answer is a wall; the question is a door. | Cevap duvardır; soru kapıdır.
+s The master errs, and the pupil sees it; thus the craft goes forward. | Usta yanılır, çırak bunu görür; zanaat böyle ilerler.
+s Three things cannot be hidden: smoke, love, and a fire upon the mountain. | Üç şey saklanmaz: duman, sevda, bir de dağdaki ateş.
+[name]
+o A soul came, and it came weeping. / It saw, it bore, it grew tired. / A soul went, and others wept. | Bir can geldi, ağlayarak geldi. / Gördü, taşıdı, yoruldu. / Bir can gitti, ağlatarak gitti.
+o A mother bore them, the road raised them, / and the earth asked for them back. / What lay between is this: | Onu ana doğurdu, yol büyüttü, / ve toprak geri istedi. / Arası şudur:
+o What is a name? Do you know? / It is a lamp that goes from mouth to mouth; / when the last mouth is silent it goes out. | Ad nedir, bilir misin? / Ağızdan ağıza geçen bir kandildir; / son ağız susunca söner.
+o O you who read, lower your voice: / someone has lived here. | Ey okuyan, sesini alçalt: / burada biri yaşadı.
+o Take water into your hand: that is a life. / No one has held it; some have drunk. | Avucuna su al: ömür budur. / Tutan olmadı; içen oldu.
+r And the name stayed in their mouths. | Ve adı ağızlarda kaldı.
+r It was one soul; and one is little, and one is much. | Bir candı; ve bir can azdır, ve bir can çoktur.
+r The day was not long; but it was a day. | Gün uzun değildi; ama gündü.
+s The shadow of a great name is cold. | Büyük adın gölgesi soğuk olur.
+s Who praises the dead scolds the living. | Ölüyü öven, diriyi azarlar.
+[hand]
+o By that hand: / when it opens it gives, when it closes it takes, / and it is the same hand. | Andolsun o ele: / açılınca verir, kapanınca alır; / ve ikisinde de aynı eldir.
+o The hand reached down, and no one saw the arm. / You saw it, and you called it weather. | El uzandı, ve kimse kolu görmedi. / Gördünüz; ve hava dediniz.
+o Do not ask: Why we? / The corn does not ask it of the sickle, / nor the seed of the rain. | Neden biz, diye sormayın. / Başak bunu orağa sormaz, / tohum bunu yağmura sormaz.
+r It was the hand; and the hand gives no account. | O, eldi; ve el hesap vermez.
+r Heaven opened, and heaven closed. | Gök açıldı, gök kapandı.
+r Who hoped and who feared looked up at the same sky. | Uman da korkan da aynı göğe baktı.
+s Who asks for rain must bear the mud. | Yağmur dileyen, çamura katlanır.
+s What falls from heaven falls also upon him who prayed for it. | Gökten düşen, onu dileyenin de başına düşer.
