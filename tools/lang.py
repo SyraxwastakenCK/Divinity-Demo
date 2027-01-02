@@ -29,6 +29,7 @@ def load(l):
             if len(re.findall(r'§(?!\d)',v))>g:print('too many gaps',f,n,line[:90]);continue
             v=number(v,g)
             a=re.search(r'[.:,;]$',k);b=re.search(r'[.:,;]$',v)
+            if f.endswith(('z_lit.txt','z_canon.txt')) and (a and a[0])!=(b and b[0]) and k not in D:D[k]=pct(v) if l=='tr' else v   # the lines of a verse end as they do in their own tongue
             if len(k)>1 and a and not k.endswith('..'):
                 k=k[:-1].rstrip()
                 if b:v=v[:-1].rstrip()

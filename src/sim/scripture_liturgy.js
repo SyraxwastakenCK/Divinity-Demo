@@ -18,7 +18,7 @@ Object.assign(Scripture,{
     /* each parable is told once in the whole Book, in the longer chapters */
     if(L.k.length&&N>=4){let j=0;for(const q of M){if(q===c||q.k===c.k)break;if(q.b===c.b&&!q.pv&&q.V.length>=4)j++}if(j%2===0&&j/2<L.k.length)Z.k=L.k[j/2]}
     Z.w=this.weave(c,M,n);return Z},
-  weave(c,M,n){const W0=SCR_WEAVE,R=[],V=c.V,H=(k,i)=>W0[k][(n*3+i)%W0[k].length];if(typeof W0==='undefined'||c.b==='begin'||V.length<3)return R;const U=new Set();let i=0,last=-9,g=0;
+  weave(c,M,n){const W0=SCR_WEAVE,R=[],V=c.V,hk=this.hk?this.hk(c.k):n*3,H=(k,i)=>W0[k][(hk+i)%W0[k].length];if(typeof W0==='undefined'||c.b==='begin'||V.length<3)return R;const U=new Set();let i=0,last=-9,g=0;
     const add=(j,k,f,to,y)=>{if(j-last<2||R.length>=1+V.length/4)return 0;let x='';for(let q=0;q<W0[k].length&&!x;q++){const s=H(k,i+q);if(!U.has(s)&&!(y&&(y<17||y>70)&&/had now a child/.test(s)))x=s}if(!x)return 0;U.add(x);i++;last=j;R.push([j,x.replace(/\{(\w)\}/g,(m,h)=>f[h]),to||'']);return 1};
     const t=this.land(c);let told=0,met=0;
     for(let j=1;j<V.length;j++){const a=V[j-1].at,b=V[j].at,y=Math.floor((b-a)/YEAR);
@@ -36,6 +36,7 @@ Object.assign(Scripture,{
   /* the proverbs that stand at the end of each finished Part: of those things that weighed in it, no proverb twice in the Book */
   proverbs(M){if(this.nolit)return M;const Y=Folk.year(),sp=Y<=240?30:Y<=600?50:80;if(Y<=45||M.length<18)return M;const U={},out=[];
     for(let n=0;(n+1)*sp<Y;n++){const a=n*sp*YEAR-YEAR*.125,z=a+sp*YEAR,C={};let any=0;for(const c of M)if(c.at<z&&(c.at>=a||!n)){C[c.b]=(C[c.b]||0)+1;any++}if(any<4)continue;
+      const E=this.ENDS&&out.length%2?this.ENDS[out.length>>1]:null;if(E){out.push({k:'say:'+n,t:E[1],b:'wisdom',w:1,at:z-DAY*.01,end:z,am:'',pv:1,V:SCR_CANON[E[0]].s.map((x,j)=>({i:-(n*20+j+1),at:z,x,e:0,w:1}))});continue}
       const K=Object.keys(C).filter(k=>SCR_LIT[k]&&SCR_LIT[k].s.length).sort((x,y)=>C[y]-C[x]||(x<y?-1:1));for(const k of['sign','people','oath','wisdom'])if(!K.includes(k))K.push(k);const S=[];
       for(let r=0;r<3&&S.length<9;r++)for(const k of K){if(S.length>=9)break;const i=U[k]||0;if(i<SCR_LIT[k].s.length){S.push(SCR_LIT[k].s[i]);U[k]=i+1}}
       if(S.length<4)break;out.push({k:'say:'+n,t:'Proverbs',b:'wisdom',w:1,at:z-DAY*.01,end:z,am:'',pv:1,V:S.map((x,j)=>({i:-(n*20+j+1),at:z,x,e:0,w:1}))})}
