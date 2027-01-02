@@ -6,6 +6,7 @@ import sys,os,io,base64,json,numpy as np,cv2
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 cv2.setNumThreads(1)
+OWN={'kill_east'}   # drawn by the player: the colours stay as they were sent
 def ink(path,w=1024):
     im=Image.open(path).convert('RGB');a=np.asarray(im).astype(np.float32)/255;H,W=a.shape[:2]
     # the paper: its colour along the edge, carried smoothly from side to side
@@ -21,7 +22,7 @@ def ink(path,w=1024):
     f=np.clip(np.minimum(x,W-1-x)/W/.05,0,1)*np.clip(np.minimum(y,H-1-y)/H/.065,0,1);f=(f*f*(3-2*f))[...,None]
     n=1-(1-n)*f
     # one hand, one box of colours: no drawing much paler or louder than the others
-    L=cv2.cvtColor(n.astype(np.float32),cv2.COLOR_RGB2LAB);c=np.hypot(L[...,1],L[...,2]);m=L[...,0]<92;q=float(c[m].mean()) if m.any() else 20;k=np.clip((26/max(q,1))**.7,.88,1.7);L[...,1:]*=k
+    L=cv2.cvtColor(n.astype(np.float32),cv2.COLOR_RGB2LAB);c=np.hypot(L[...,1],L[...,2]);m=L[...,0]<92;q=float(c[m].mean()) if m.any() else 20;k=1 if os.path.basename(path)[:-4] in OWN else np.clip((26/max(q,1))**.7,.88,1.7);L[...,1:]*=k
     n=np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2RGB),0,1);n=1-(1-n)*f
     return Image.fromarray((n*255+.5).astype(np.uint8)).resize((w,round(H*w/W)),Image.LANCZOS)
 def one(p,q=74):

@@ -103,6 +103,9 @@ const Trees={
     ctx.imageSmoothingQuality='high';wt();
   },
 
+  /* how far a thing may reach beyond the point where it stands, in cells; 0: not known, always drawn */
+  reach(t){if(t.boat||t.pier||t.fire&&!t.hum||t.titan)return 0;if(t.hum)return 5;if(t.ani)return t.sp&&t.sp.h?Math.max(5,t.sp.h*5):0;if(t.bld)return t.kind&&SHELTER[t.kind]?Settle.wide(t)*1.3+4:16;return 0},
+  sift(L,pc){const w=cv.width,h=cv.height;let n=0;for(const t of L){const r=this.reach(t)*pc;if(r&&(t.sx<-r||t.sx>w+r||t.sy<-r||t.sy>h+r*1.8))continue;L[n++]=t}L.length=n},
   near(pc){
     const V=W.veg,K=W.K,z=cam.z,cs=V.CS,n=V.cn,IV=Iso.view(),hw=IV.hw,hh=IV.hh,cx=IV.cx,cy=IV.cy,
       pd=Math.max(V.padX,V.padT),x0=cx-hw-pd,x1=cx+hw+pd,y0=cy-hh-pd,y1=cy+hh+pd,vis=this.vis,reach=pd*pc;vis.length=0;   /* a canopy can reach up the screen from a foot below it */
@@ -117,6 +120,8 @@ const Trees={
     if(typeof Cinema!=='undefined'&&Cinema.veiled)BuildArt.drawn.length=0;else{Animals.blood();Animals.drawFx();PeopleArt.ground(pc);BuildArt.drawn.length=0;Trails.drawNet(pc,'posts');BuildArt.fields(pc);BuildArt.grounds(pc);SeaArt.under(pc)}                       // blood, trampled camp ground and bedrolls, under all sprites
     Props.collect(vis,x0,x1,y0,y1);Animals.collect(vis,x0,x1,y0,y1);PeopleArt.collect(vis,x0,x1,y0,y1);BuildArt.collect(vis,x0,x1,y0,y1);SeaArt.collect(vis,x0,x1,y0,y1);                           // animals and carcasses join the same depth sort
     if(typeof Cinema!=='undefined'&&Cinema.veiled)Cinema.sift(vis);   /* during the opening: only what has already been called into being */
+    /* the box on the map holds three times what the screen of a telephone held upright shows: whoever is well outside the picture is not drawn (nor sorted, nor dressed) */
+    this.sift(vis,pc);
     if(typeof Siege!=='undefined'&&Siege.list.length)for(const p of vis)if(p.war&&(p.war.wl||p.war.over||p.war.cl>.5)&&p.war.B&&p.war.B.sg)p.dk+=1.3;   /* men on a wall stand on it, not behind it */
     vis.sort((a,b)=>a.dk-b.dk);                                 // isometric depth: by ground-contact point, x + y (nearer the camera = in front)
     ctx.setTransform(1,0,0,1,0,0);

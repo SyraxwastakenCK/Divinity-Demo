@@ -8,7 +8,7 @@
    - DesertLook gives each person cloths and a skin of their own for life: the colours of the drawing or one of a few others that fit the desert, about as
      light as the drawing. The marks for it are in mask_*. An old man's beard is grey. Painted when first seen, forgotten when nobody wears it (slave_looks.js).
    Until the pictures are there (or without assets_15.js) everybody is drawn as before. */
-const DesertLook=Object.assign(Object.create(SlaveLook),{on:true,CAP:typeof LEAN!=='undefined'&&LEAN?7e6:16e6,L:new WeakMap(),T:{},M:new Map(),V:new Map(),px:0,n:0,at:-1,tT:0,c0:null,g0:null,
+const DesertLook=Object.assign(Object.create(SlaveLook),{on:true,CAP:typeof LEAN!=='undefined'&&LEAN?11e6:22e6,L:new WeakMap(),T:{},M:new Map(),V:new Map(),px:0,n:0,at:-1,tT:0,c0:null,g0:null,
   GREY:[[72,41,24],[104,99,93]],
   /* p: a person or a body; s: whose cloths; the old man's other poses are the peasant's in the old man's brown */
   of(p,s){const old=p.age>=54?1:0,Z=this.L.get(p);if(Z&&Z.s===s&&Z.old===old)return Z;const id=p.id||p.bid||1,r=k=>this.rnd(id,k+20),N=DESERT_CLOTH.T[s].length,c=r(1)<.16?0:1+Math.floor(r(2)*(N-1)),k=s==='dpm'||s==='dpw'?Math.floor(r(3)*8):0;

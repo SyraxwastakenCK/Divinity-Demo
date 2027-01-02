@@ -277,6 +277,17 @@ const SAGA={
   est_glade:{p:2,y:10,n:'In a clearing',v:[['In a clearing where nobody comes, somebody is fighting the air.','The air is losing.']]},
   est_wall:{p:4,y:10,n:'A roof for the wall',v:[['They have given their wall a roof of tiles.','An enemy may come, or he may not. The rain has never missed a year.']]},
   est_mansion:{p:3,y:10,n:'A quiet house',v:[['A gate. Behind the gate, a garden. And in the garden, a single stone.','It took them three days to agree where the stone should lie.']]},
+  /* murder in the dark: the cup, the knife, and what comes of it (ui/saga_hand.js) */
+  hid_plot:{p:4,y:6,n:'A thought by night',v:[['Somebody in this town has stopped sleeping.','By day they smile more than before. Watch the smile.']]},
+  hid_cup:{p:4,y:4,n:'The cup',v:[['The wine was good. Everybody has said so.','Only one of them had drunk it from that cup.']]},
+  hid_knife:{p:4,y:4,n:'One voice fewer',v:[['The door was shut, and the night was quiet.','In the morning there was one voice fewer in the house.']]},
+  hid_seat:{p:5,y:4,n:'The seat was still warm',v:[['In the morning they all wept together for the dead.','By evening, one of those who had wept was sitting in the high seat.']]},
+  hid_hand:{p:4,y:4,n:'The hand has a name',v:[['The whole town has been asking whose hand it was.','It was one of the hands that carried the dead to the grave.']]},
+  hid_foiled:{p:4,y:4,n:'One word too many',v:[['A secret is safe with one. With two, it begins to cough.','Tonight, somebody has heard it.']]},
+  hid_lived:{p:4,y:4,n:'Death has turned around',v:[['Death had come all the way to the bed, and then it turned around.','From tonight, somebody else will taste the soup.']]},
+  hid_realm:{p:5,y:4,n:'A gift from a neighbour',v:[['One ruler has had the lamp of another put out in the night.','There will be no letter about it. There will be an army.']]},
+  hid_gov:{p:4,y:5,n:'At the foot of the stairs',v:[['They had sent a governor, with seals, and keys, and laws.','This morning the keys were lying at the foot of the stairs. Nobody had heard a thing.']]},
+  est_lord:{p:5,y:3,n:'The bed of a ruler',v:[['There were guards at the gate, and guards on the stairs, and guards before the door.','Nobody had thought of the ceiling.']]},
   /* the sirens: the god is told, the peoples are not (src/sim/siren.js) */
   sir_song:{p:4,y:3,n:'A voice over the water',v:[['Listen. Far out, where there is no one, somebody is singing.','It is beautiful. That is how it begins.'],['They rest their oars, all of them at once. Nobody gave the order.','One of them is smiling. He has not smiled since spring.'],['There is a song they have never heard, and every one of them knows it.','Each hears in it the one they miss.'],['The wind has fallen, and the gulls have gone.','Only the voice has stayed.']]},
   sir_far:{p:3,y:9,n:'Somebody lifts his head',v:[['On the deck, somebody lifts his head. Did you hear that?','No, they say. And then they are all very quiet.']]},

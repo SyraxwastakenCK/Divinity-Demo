@@ -9,6 +9,7 @@ The voice of the opening speaks when something great, strange or new happens in 
 | the lines of the newer systems (slavery, kings, the sea, war): where they are called, whom the view follows | `src/ui/saga_more.js` |
 | the lines of pirates and of alliances (22 moments, 24 tellings), of the dark crew and the bases (14 moments, 16 tellings) | `src/ui/saga_pirates.js` |
 | the lines of the east (samurai, the king's sword, those who walk on roofs, walls, mansions: 21 moments, 26 tellings) | `src/ui/saga_east.js`; recorded in `dist/sounds_37.*` |
+| murder in the dark (the cup, the knife, the hand behind it: 10 moments) | `src/ui/saga_hand.js`; recorded in `dist/sounds_37.*` |
 | what the two beasts are, told to the god alone (6 lines) | `src/ui/myth_ui.js`, `src/sim/myth.js` |
 | the lines of the holy beasts (White Stag, Night Wolf, Ember Eagle, Old Bear, a people's sacred beast, your own beast) | `src/ui/saga_holy.js` |
 | the view that goes to what is told | `src/ui/saga_view.js` |

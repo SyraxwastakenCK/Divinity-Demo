@@ -246,7 +246,7 @@ const PeopleArt={
     for(const t of Folk.tribes.values())for(const q of(t.items?Object.values(t.items):[]).concat(t.fortItems||[]))if(Math.abs(q.x-cx)<hw&&Math.abs(q.y-cy)<hh){q.bld=1;Animals.screen(q);L.push(q)}
     for(const b of Settle.list)if(!SHELTER[b.kind].proc&&Math.abs(b.x-cx)<hw+2&&Math.abs(b.y-cy)<hh+2){b.bld=1;if(b.pier)BuildArt.place(b);else Animals.screen(b);L.push(b)}
     for(const t of Folk.tribes.values()){const f=t.fireObj||(t.fireObj={fire:1,t});f.x=t.camp.x;f.y=t.camp.y;if(Math.abs(f.x-cx)<hw&&Math.abs(f.y-cy)<hh){Animals.screen(f);L.push(f)}}
-    SeaArt.far(L,cx,cy,hw,hh);L.sort((a,b)=>a.dk-b.dk);this.drawn.length=0;for(const p of L)Draw1(ctx,p,pc);if(typeof Polity!=='undefined')Polity.draw(pc);Strategic.draw(pc);this.labels(pc)},
+    SeaArt.far(L,cx,cy,hw,hh);Trees.sift(L,pc);L.sort((a,b)=>a.dk-b.dk);this.drawn.length=0;for(const p of L)Draw1(ctx,p,pc);if(typeof Polity!=='undefined')Polity.draw(pc);Strategic.draw(pc);this.labels(pc)},
   glows(pc){if(!Folk.tribes)return;const K=W.K,z=cam.z;for(const t of Folk.tribes.values()){const c=t.camp,fu=typeof CampLife!=='undefined'?CampLife.fire(t):1;if(fu<.04)continue;const x=Iso.sx(c.x,c.y),y=Iso.sy(c.x,c.y)-pc*.3,R=pc*(1.6+1.6*fu+.25*Math.sin(vt*9+t.id));
     if(x<-R||y<-R||x>cv.width+R||y>cv.height+R)continue;ctx.drawImage(Light.glowSprite('#ff9a3c'),x-R,y-R,R*2,R*2)}},
   pick(x,y){let best=null;for(const d of this.drawn){const[a,x0,y0,x1,y1]=d;const pad=Math.max(0,8-(x1-x0))/2;if(x>=x0-pad&&x<=x1+pad&&y>=y0-pad&&y<=y1+pad&&(!best||a.y>best.y))best=a}return best}

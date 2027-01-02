@@ -6,7 +6,7 @@
    a kerchief, a little taller or broader. The rags are the same dirty white for all, as in the pictures in chains. With age the hair turns grey. The light and shade of the drawing stay as they are.
    Frames are painted when they are first seen and forgotten when nobody wears them. Without the masks everybody is drawn as in the sheet. */
 const SlaveLook={
-  on:true,CAP:9e6,   /* pixels of painted frames kept at most */
+  T0:{at:-1,ms:0,MAX:3.5},on:true,CAP:9e6,   /* pixels of painted frames kept at most */
   SK:[20,60,110,160,200],HK:[15,40,70,100,130],
   BASE:{slf:{skin:[[41,19,9],[82,53,39],[142,101,80],[200,149,120],[232,184,152]],hair:[[30,16,9],[56,35,26],[90,62,48],[124,91,72],[153,120,104]]},
         slm:{skin:[[45,17,5],[82,54,39],[142,101,80],[202,149,119],[233,183,150]],hair:[[32,16,6],[58,38,24],[90,64,46],[123,94,70],[155,120,98]]}},
@@ -44,20 +44,31 @@ const SlaveLook={
       const j=Math.min(104,l)*3,q=l<105?.3*Math.max(.4,Math.min(1.6,(th[j]+th[j+1]+th[j+2])/(bh[o]+bh[o+1]+bh[o+2]))):0;D[i]=th[j]+(r-bh[o])*q;D[i+1]=th[j+1]+(a-bh[o+1])*q;D[i+2]=th[j+2]+(b-bh[o+2])*q}
     g.putImageData(I,0,0);return cv0},
   /* like Sheets.put, in somebody's own colours; false: not ready, take the sheet */
-  put(g,s,q,Q,f,k,al,L){if(!this.on||!Q)return false;const sh=Sheets.S['beast_'+s+'_'+q];if(!sh||!sh.L)return false;const m=this.mask(s+'_'+q);if(!m)return false;let lv=Sheets.lvl(sh,k/L.h*1.12);/* tall or small: everybody equally sharp */const nm=s+'_'+q+'/',top=sh.L.length-1;
-    /* a great crowd: the next ones are painted smaller, so that a telephone has room for them */if(!this.V.has(nm+lv+'/'+L.key)){if(this.px>this.CAP&&vt-(this.tC||0)>.3){this.tC=vt;this.trim(.4)}if(lv<top&&this.px>this.CAP*.7&&this.V.has(nm+(lv+1)+'/'+L.key))lv++;else if(this.px>this.CAP)lv=Math.min(top,lv+(this.px>this.CAP*1.5?2:1))}
-    const d=1<<lv,cw=Math.ceil(Q.w/d),ch=Math.ceil(Q.h/d),c=Q.c||1,key=nm+lv+'/'+L.key;
-    let v=this.V.get(key);if(!v){const e=el('canvas');e.width=cw*c;e.height=ch*Math.ceil(Q.n/c);v={e,g:e.getContext('2d'),b:new Uint8Array(Q.n),n:0,u:rt};this.V.set(key,v);this.px+=e.width*e.height}v.u=rt;
-    if(!v.b[f]){if(this.at!==vt){this.at=vt;this.n=0}
-      if(this.n>=7&&v.n){/* enough for one picture: the nearest frame that is there */for(let j=1;j<Q.n;j++){const a=(f+j)%Q.n,b=(f-j+Q.n)%Q.n;if(v.b[b]){f=b;break}if(v.b[a]){f=a;break}}}
+  put(g,s,q,Q,f,k,al,L){if(!this.on||!Q)return false;const sh=Sheets.S['beast_'+s+'_'+q];if(!sh||!sh.L)return false;const m=this.mask(s+'_'+q);if(!m)return false;/* lv: how small, in steps of a half level (1, .71, .5, .35 …), no sharper than can be seen; tall or small: everybody equally sharp */const top=(sh.L.length-1)*2;let lv=Math.max(0,Math.min(top,Math.floor(-2*Math.log2(k/L.h*1.04))));const nm=s+'_'+q+'/';
+    const B=SlaveLook.T0;if(B.at!==vt){B.at=vt;B.ms=0}
+    /* a great crowd: everybody's pictures are a little smaller, so that all of them fit into the store at once (room). Painting the same ones anew again and again is what makes a picture halt */
+    const Y=this.Y0===this?this.Y:(this.Y0=this,this.Y={N:new Map(),c:0,f:1,at:-9}),nk=nm+L.key,y=Y.N.get(nk);if(y){y.u=rt;y.l=lv}else{Y.N.set(nk,{u:rt,l:lv,t:top,s:Q.w*Q.h*Q.n,r:L.rk==null?L.rk=Math.random():L.rk});if(this.px>this.CAP*.8&&rt-Y.at>.3)this.room(Y)}
+    const K=j=>nm+j+'/'+L.key,a=lv;lv=Math.min(top,lv+Y.c+(Y.f<1&&L.rk>Y.f?1:0));
+    if(!this.V.has(K(lv))){/* what is there is worn on, a little sharper or a little softer: to paint it all anew for half a step would halt the picture more than it would please the eye */let to=-1;for(const j of[-1,-2,1,2]){const v=this.V.get(K(lv+j));if(v&&v.n>2&&!(j>0&&(this.px<this.CAP*.7||lv+j>a+1&&this.px<this.CAP*1.5))){to=lv+j;break}}
+      if(to<0&&B.ms>B.MAX)for(const j of[-1,1,-2,2,-3,3,4,-4]){const v=this.V.get(K(lv+j));if(v&&v.n){/* no time left in this picture: their clothes in another size will do until the next */to=lv+j;break}}
+      /* a whole town has come into view at once: they appear one after another within a few pictures */if(to<0&&B.ms>12)return true;
+      if(to>=0)lv=to;
+      /* never much more than the store: whoever comes now is painted smaller */else{const S=Q.w*Q.h*Q.n,C=this.CAP;if(this.px+S/(1<<lv)>C*1.2){if(rt-Y.at>.05)this.room(Y);const m=this.px>C*1.6?top:Math.min(top,a+Math.max(1,Y.c));while(lv<m&&this.px+S/(1<<lv)>C*1.2)lv++}}}
+    const d=Math.pow(2,lv/2),cw=Math.ceil(Q.w/d),ch=Math.ceil(Q.h/d),c=Q.c||1,key=nm+lv+'/'+L.key;
+    let v=this.V.get(key);if(!v){const e=el('canvas');e.width=cw*c;e.height=ch*Math.ceil(Q.n/c);v={e,d,g:e.getContext('2d'),b:new Uint8Array(Q.n),n:0,u:rt};this.V.set(key,v);this.px+=e.width*e.height}v.u=rt;
+    if(!v.b[f]){/* everybody's tailors together have a few milliseconds of each picture */if(B.ms>B.MAX&&v.n){/* enough for one picture: the nearest frame that is there */for(let j=1;j<Q.n;j++){const a=(f+j)%Q.n,b=(f-j+Q.n)%Q.n;if(v.b[b]){f=b;break}if(v.b[a]){f=a;break}}}
       else if(!sh.L[0]){/* the full size is being fetched */Sheets.soon(sh);sh.top=0;if(!v.n)return false;for(let j=1;j<Q.n;j++){const a=(f+j)%Q.n,b=(f-j+Q.n)%Q.n;if(v.b[b]){f=b;break}if(v.b[a]){f=a;break}}}
-      else{sh.top=0;this.n++;let im=this.bake(sh.L[0],m,s,q,Q,f,L),w=Q.w,h=Q.h;const x=f%c*cw,y=(f/c|0)*ch;
-        /* smaller step by step, so that the lines stay */for(let j=1;j<lv;j++){const t=this['c'+j]||(this['c'+j]=el('canvas')),W1=Math.ceil(w/2),H1=Math.ceil(h/2);t.width=W1;t.height=H1;const G=t.getContext('2d');G.imageSmoothingQuality='high';G.drawImage(im,0,0,w,h,0,0,w/2,h/2);im=t;w/=2;h/=2}
-        v.g.imageSmoothingEnabled=lv>0;v.g.imageSmoothingQuality='high';v.g.drawImage(im,0,0,w,h,x,y,Q.w/d,Q.h/d);v.b[f]=1;v.n++}}
+      else{const t0=performance.now();sh.top=0;let im=this.bake(sh.L[0],m,s,q,Q,f,L),w=Q.w,h=Q.h;const x=f%c*cw,y=(f/c|0)*ch;
+        /* smaller step by step, so that the lines stay */for(let j=1;j<=(lv-1>>1);j++){const t=this['c'+j]||(this['c'+j]=el('canvas')),W1=Math.ceil(w/2),H1=Math.ceil(h/2);t.width=W1;t.height=H1;const G=t.getContext('2d');G.imageSmoothingQuality='high';G.drawImage(im,0,0,w,h,0,0,w/2,h/2);im=t;w/=2;h/=2}
+        v.g.imageSmoothingEnabled=lv>0;v.g.imageSmoothingQuality='high';v.g.drawImage(im,0,0,w,h,x,y,Q.w/d,Q.h/d);v.b[f]=1;v.n++;B.ms+=performance.now()-t0}}
     g.globalAlpha=al;g.drawImage(v.e,f%c*cw,(f/c|0)*ch,Q.w/d,Q.h/d,-Q.ax*k,-Q.ay*k,Q.w*k,Q.h*k);return true},
   drop(k){const v=this.V.get(k);this.px-=v.e.width*v.e.height;v.e.width=v.e.height=0;this.V.delete(k)},
   /* too much: what nobody wears just now goes first */
-  trim(s){for(const[k,v]of[...this.V].sort((a,b)=>a[1].u-b[1].u)){if(this.px<=this.CAP*.6||rt-v.u<s)break;this.drop(k)}},
-  tend(){if((this.tT||0)>rt)return;this.tT=rt+2;for(const[k,v]of this.V)if(rt-v.u>14)this.drop(k);if(this.px>this.CAP)this.trim(.5);for(const[k,m]of this.M)if(m.d&&rt-m.u>40)this.M.delete(k)}
+  /* how much smaller: c steps for all, and one more for those whose lot (rk) is above f, as few as the store allows. What was worn in the last seconds counts */
+  room(Y){Y.at=rt;const M=[0,0,0,0,0,0,0];for(const[k,y]of Y.N){if(rt-y.u>3.5){Y.N.delete(k);continue}for(let j=0;j<7;j++)M[j]+=y.s/(1<<Math.min(y.t,y.l+j))}
+    const C=this.CAP*.92,has=c=>M[c]*Y.f+(M[c+1]||0)*(1-Y.f);if(has(Y.c)>C||has(Y.c)<C*.6&&(Y.c||Y.f<1)){/* half a step softer cannot be seen on a phone, a whole one can: further than half a step it goes only where the store would be passed by half */const D=M[1]<=C*1.55?C:C*1.55;let c=0;while(c<5&&M[c+1]>D)c++;if(D===C&&c)c=1;Y.c=c;Y.f=M[c]<=D||D===C&&c?1:Math.max(0,Math.min(1,(D*.98-M[c+1])/Math.max(1,M[c]-M[c+1])))}
+    if(this.px>this.CAP)this.trim(3.5);if(this.px>this.CAP*1.3)this.trim(.9)},
+  trim(s){for(const[k,v]of[...this.V].sort((a,b)=>a[1].u-b[1].u)){if(this.px<=this.CAP*.9||rt-v.u<s)break;this.drop(k)}},
+  tend(){if((this.tT||0)>rt)return;this.tT=rt+1;if(this.Y0===this)this.room(this.Y);for(const[k,v]of this.V)if(rt-v.u>14)this.drop(k);for(const[k,m]of this.M)if(m.d&&rt-m.u>40)this.M.delete(k)}
 };
 ;

@@ -115,3 +115,15 @@ No iPhone was measured. Measured in Chromium with the phone's settings and in We
 | script memory after a full clean-up (WebKit log) | 724 MB | 564 MB |
 
 `src/core/big.js` lends large arrays and work canvases instead of making them anew; the ground pictures keep their size while they are large enough; world-wide pictures exist only in the squares that hold something (`Sparse`). `tests/surfaces.js` holds the game to this.
+
+### A crowded town of the medieval east (2 January)
+Every person has clothes of their own colours, painted once for each posture and kept (`src/render/slave_looks.js` and the looks built on it). With 90 people in view the store was too small for all of them: pictures were painted, thrown away and painted again without end. Measured with `tools/perf/crowd.js` in the phone's mode on this computer, same town, 90 to 180 pictures of each scene (an iPhone was not measured):
+
+| painting of clothes in each picture, ms | before: mean / worst | after: mean / worst |
+|---|---|---|
+| standing still, just arrived | 4.0 / 71 | 2.6 / 11 |
+| standing still | 4.5 / 14 | 3.1 / 11 |
+| nearer and farther | 4.9 / 40 | 2.1 / 4 |
+| walking along | 3.5 / 13 | 3.1 / 7 |
+
+All looks together have 3.5 ms in each picture; who cannot be painted in it wears the nearest picture that is there. Nobody is painted more than half a step softer than can be seen, unless the crowd is half as great again as the store. `Trees.sift` leaves out of the sorting and painting what lies well outside the screen (3750 of 5830 things remain); `tests/crowd.js` a compares the two pictures point for point, b holds the store to its limit.

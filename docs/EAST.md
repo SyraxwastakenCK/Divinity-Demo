@@ -23,6 +23,8 @@ The narrator has lines for what really happens: the first samurai, one who is gi
 
 The Holy Book has three more chapters, each opened by its first event: *Toward the Sunrise* (the peoples of the east, their palaces and walls), *Of the Two Swords* (samurai and the king's sword) and *Of Those Who Walk on Roofs* (rumours only: the book knows no more than the people who write it). Drawings: `east_sun`, `east_two`, `east_roof` (the last is the player's own picture).
 
+Murder in the dark (`src/ui/saga_hand.js`, `src/content/hidden_book.js`, `tests/hidden.js`) is told for the whole world, not only for the east: ten moments for the narrator (the thought by night, which only the god is told; the cup; the knife; the seat that was still warm; the hand that is named; the plot found out; the one who lived; the ruler behind it; the governor at the foot of the stairs; the ruler to whose bed somebody in black found the way) and a chapter of the Book in each land, *Of the Hidden Hand*, *Of the Shadow behind the Screen* and *Of the Night upon the Terraces*. Drawings: `kill_cup`, `kill_stair`, `kill_east` (the player's own picture), `kill_desert`. Nothing is added to what the schemes of `sim/intrigue.js` do.
+
 ## Tests
 
 `node tests/eastwar.js a|b|c|d`, `node tests/eastpalace.js a`, `node tests/eastwalls.js a`, `node tests/eastsaga.js a|b`; `e <save>` opens an old world, `f <picture>` takes a picture.

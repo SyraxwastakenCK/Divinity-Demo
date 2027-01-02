@@ -208,7 +208,7 @@ const Animals={
     for(const a of Eco.list)if(Math.abs(a.x-cx)<hw&&Math.abs(a.y-cy)<hh){this.screen(a);L.push(a)}
     for(const c of Eco.corpses)if(Math.abs(c.x-cx)<hw&&Math.abs(c.y-cy)<hh){this.screen(c);L.push(c)}
     if(typeof Birds!=='undefined')for(const n of Birds.nests)if(Math.abs(n.x-cx)<hw&&Math.abs(n.y-cy)<hh){this.screen(n);n.dk-=.08;L.push(n)}
-    L.sort((a,b)=>a.dk-b.dk);for(const a of L)this.draw(ctx,a,pc);
+    Trees.sift(L,pc);L.sort((a,b)=>a.dk-b.dk);for(const a of L)this.draw(ctx,a,pc);
   },
   pick(x,y){let best=null;for(const d of this.drawn){const[a,x0,y0,x1,y1]=d;const pad=Math.max(0,8-(x1-x0))/2;if(x>=x0-pad&&x<=x1+pad&&y>=y0-pad&&y<=y1+pad&&(!best||a.y>best.y))best=a}return best}
 };

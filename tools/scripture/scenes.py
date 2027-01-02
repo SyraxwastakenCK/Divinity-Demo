@@ -166,6 +166,11 @@ S={
 'many_1':"A long row of stone figures of the remembered dead in an ancient hall, a child with a candle looks up at them.",
 'many_2':"Three old men and women of a council sit apart on carved wooden seats in a hall, a young ruler stands before them.",
 # the peoples of the medieval east (src/content/east_book.js); MA stands in for the western dress of PA and PP
+# --- the hidden hand: a murder by night (content/hidden_book.js); nothing is shown but the moment before or the morning after
+'kill_cup':"The end of a long oak table in a medieval castle hall in the cold blue light before dawn, seen from close by: a slim golden wine goblet, no larger than a hand, lies tipped over on the table top, a thin stream of dark red wine runs from it across the wood and drips over the edge, beside it a half eaten loaf, a pewter plate, a silver ring and a single burnt down candle with a thread of smoke, behind the table a high carved wooden chair stands empty, pushed back in haste, far behind in shadow a narrow pointed window in a stone wall, nobody is there.",
+'kill_stair':"Deep night inside a medieval castle: a lone figure in a long hooded cloak, seen from behind, climbs a narrow winding stone staircase towards a door that stands ajar, warm candle light falls through the gap over the worn steps, the huge shadow of the figure lies on the rough stone wall.",
+'kill_east':"Night in a medieval Japanese palace: in the foreground a long dark wooden corridor, and behind a wall of lit paper screens the clear black shadow of a single crouching figure in a close hood moves along, at the end of the corridor an old guard with a spear sits asleep against a pillar, moonlight on the polished floor.",
+'kill_desert':"Night over an old Arabian desert town of pale clay with domes and a great palace: on the flat roof of the palace a lithe hooded killer crouches low on one knee at the edge like a cat, the whole face wound in a dark headcloth with only the eyes free, black robe and sash, a short curved dagger in the hand, looking down at an arched opening with a carved wooden lattice from which warm lamp light falls, a crescent moon and many stars, the sleeping town far below, nobody else is there.",
 'east_sun':"Morning in an old Japanese mountain village of the Middle Ages: wooden houses with deep curved tiled roofs stand in steps on a green hillside above rice terraces full of water, a huge red sun rises out of the mist behind a far mountain, one farmer with a round straw hat walks along a narrow path, pine trees.",
 'east_two':"A vast windy field of tall golden grass at evening under red maple trees, and on the pale road through it, small and far away in the middle of the picture, a lone samurai in a wide straw hat and a long dark travelling cloak that covers him down to his straw sandals, the tip of one sheathed sword showing under the cloak, walking away from us towards a misty mountain pass.",
 # the drawing in the game is the player's own, sent for this place
@@ -180,7 +185,7 @@ S={
 'bad_4':"A wildfire races through a forest, deer and wolves flee together across a stream, red sky.",
 }
 # the dragon is the dragon of this world, a wyvern: each of these scenes starts from one of its own poses (wyvern.py); dragon_1, begin_2 and first_1 were finished by the player (their .jpg here), dragon_3 mended by hand (dragon_3.jpg)
-SEED={'dragon_3':21,'east_two':21,'east_roof':11}   # another throw of the dice where the first drawing had a fault
+SEED={'dragon_3':21,'east_two':21,'east_roof':11,'kill_cup':8,'kill_desert':33}   # another throw of the dice where the first drawing had a fault
 WA=("Paint this dragon as a real living colossal creature inside a complete scene. Keep exactly its pose, its outline, its head with the pale horns, its spiked tail and its wings: it has two hind legs and two wings and no other limbs, no hands and no front legs. "
     "Fiery orange-red scales, a crimson that glows into orange, golden belly, lifelike skin, fine scales, light and shadow. ")
 WY={
