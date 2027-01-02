@@ -180,6 +180,8 @@ const SAGA={
   palace_begun:{p:3,y:5,n:'A palace is begun',v:[['They have drawn a line in the sand, longer than any house would need.','Every palace begins as someone else\'s tired hands.']]},
   palace:{p:5,y:2,n:'The palace',v:[['The palace stands. The stone is still warm, from the hands that carried it.','The king walks in. And his own footsteps come back to him.']]},
   palace_grand:{p:5,y:2,n:'The great palace',v:[['Blue domes above the sand, like a piece of the evening that decided to stay.','Travellers will see them from the last hill, and forget what they came to sell.']]},
+  palace_begun_e:{p:3,y:5,n:'A palace is begun',v:[['Whole forests are walking down from the hills, on the shoulders of men.','They lay them out upon the ground. It is to be a roof, one day, for a single family.']]},
+  palace_gold:{p:5,y:2,n:'The great palace',v:[['Roofs of gold, one above the other, as if the house were climbing up to look for the sun.','At the gate two dragons of stone keep watch. They have been told to let no sorrow in. It will come over the wall.']]},
   king_dead:{p:5,y:3,n:'The ruler is dead',v:[['So many doors, so many guards. And death walked through them all, without a sound.','Lower the banners. The crown lies on an empty pillow.'],['The one who ruled them has gone, with open hands, like everyone.','Tonight, even the enemies speak softly.']]},
   crown_passes:{p:4,y:6,n:'The crown passes on',v:[['The crown is still warm, when it finds another head.','A throne does not mourn. It only waits.']]},
   royal_wedding:{p:4,y:6,n:'A royal wedding',v:[['Two crowns upon one pillow. And two armies, that will stay at home.','No peace is cheaper. And none is dearer.']]},

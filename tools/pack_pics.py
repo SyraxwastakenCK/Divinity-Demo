@@ -10,7 +10,7 @@ def size(r):
         return struct.unpack('<H',r[26:28])[0]&16383,struct.unpack('<H',r[28:30])[0]&16383
     if r[:4]==b'\x89PNG':return struct.unpack('>II',r[16:24])
     return 0,0
-def nums(head):return re.search(r'window\.dvPics=\[([\d,]*)\]',head).group(1).split(',')
+def nums(head):return re.search(r"window\.dvPics=\[([\d,_']*)\]",head).group(1).replace("'",'').split(',')
 def pack(D,N):
     for n in N:
         f=f'{D}/assets_{n}.js';o=f'{D}/pics_{n}.webp';j=f'{D}/pics_{n}.json'

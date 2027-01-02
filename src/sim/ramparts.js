@@ -50,7 +50,7 @@ Fort.plan=function(t,style){if(this.square)return this.plan0(t,style);if(t.noWal
   const N=this.notch(t,box,GW,big),Z=N.map(n=>n||[0,0]),el0=this.span(WS.end,0,1)*k,er0=this.span(WS.end,1,2)*k,normal=[[0,1],[1,0],[0,-1],[-1,0]],reg=Eco.region(c.x,c.y),h0=this.high(c.x,c.y);
   const sea=(x,y)=>{const i=Eco.idx({x,y});return i<0||W.H[i]<W.sea||W.H[i]>=1.02},dryAt=(x,y)=>{const i=Eco.idx({x,y});return i>=0&&W.H[i]>=W.sea&&!(Eco.Wet&&Eco.Wet[i])&&Eco.region(x,y)===reg};
   /* the front corner is one great piece, if it stands on ground and is not cut out; elsewhere towers */
-  const end=!N[1]&&![[0,0],[-el0,0],[0,-er0],[-el0/2,0],[0,-er0/2]].some(q=>sea(x1+q[0],y1+q[1])),el=end?el0:0,er=end?er0:0,back=!big&&!N[3]&&!sea(x0,y0),cl=back?this.span(WS.corner,0,1)*k:0,cr=back?this.span(WS.corner,1,2)*k:0;
+  const end=!N[1]&&![[0,0],[-el0,0],[0,-er0],[-el0/2,0],[0,-er0/2]].some(q=>sea(x1+q[0],y1+q[1])),el=end?el0:0,er=end?er0:0,back=(!big||WS.nook)&&!N[3]&&!sea(x0,y0),cl=back?this.span(WS.corner,0,1)*k:0,cr=back?this.span(WS.corner,1,2)*k:0;
   const E=[{ax:'x',at:y1,a:x0+Z[0][0],b:x1-Z[1][0]-el,si:0},{ax:'y',at:x1,a:y0+Z[2][1],b:y1-Z[1][1]-er,si:1},{ax:'x',at:y0,a:x0+Z[3][0]+cr,b:x1-Z[2][0],si:2},{ax:'y',at:x0,a:y0+Z[3][1]+cl,b:y1-Z[0][1],si:3}],cut=[];
   N.forEach((n,i)=>{if(!n)return;const[w,h]=n,R=i===1||i===2,D=i<2,xa=R?x1-w:x0,xb=R?x1:x0+w,ya=D?y1-h:y0,yb=D?y1:y0+h;cut.push([xa,ya,xb,yb]);E.push({ax:'x',at:D?ya:yb,a:xa,b:xb,si:D?0:2,nt:1},{ax:'y',at:R?xa:xb,a:ya,b:yb,si:R?1:3,nt:1})});
   const pt=(sd,u)=>sd.ax==='x'?[u,sd.at]:[sd.at,u];

@@ -1,0 +1,91 @@
+# samurai, ninjas, the king of the east (eastwar.js), palaces and mansions (eastpalace.js)
+Had to draw the sword with their own hand ⇒ Kılıcını kendi eliyle çekmek zorunda kaldı
+§, § of the §, drew the sword himself: the enemy had come through to him. ⇒ §3 halkından §2 §1 kılıcını kendisi çekti: düşman ona kadar ulaşmıştı.
+§, § of the §, drew the sword himself: nobody else was left to hold §. ⇒ §3 halkından §2 §1 kılıcını kendisi çekti: §4^i savunacak başka kimse kalmamıştı.
+killed attacking § ⇒ §^e saldırırken öldürüldü
+being named a samurai ⇒ samuray ilan edilmek
+Was named a samurai of the § ⇒ § samurayı ilan edildi
+§ was named a samurai of the §, the first to bear the two swords for §. ⇒ §1, §2 samurayı ilan edildi: §3 için iki kılıç kuşanan ilk kişi.
+Was given land for long service ⇒ Uzun hizmetinin karşılığında toprak aldı
+§ was given two fields at § for long service with the sword, and sits among the landed now. ⇒ §1^e, kılıçla geçen uzun hizmetinin karşılığında §2^de iki tarla verildi; artık toprak sahipleri arasında oturuyor.
+§ was given a field at § for long service with the sword, and sits among the landed now. ⇒ §1^e, kılıçla geçen uzun hizmetinin karşılığında §2^de bir tarla verildi; artık toprak sahipleri arasında oturuyor.
+Set out alone, with two swords and a bag of rice ⇒ İki kılıç ve bir torba pirinçle tek başına yola çıktı
+§, a samurai of the §, set out alone to see the world ⇒ §2 samurayı §1 dünyayı görmek için tek başına yola çıktı
+Learned to walk without a sound. Nobody at home knows ⇒ Ses çıkarmadan yürümeyi öğrendi. Evde kimsenin haberi yok
+At § they tell in whispers of people who go over the roofs at night and can be hired. ⇒ §^de fısıltıyla, geceleri damların üstünden geçen ve parayla tutulabilen kişilerden söz ediliyor.
+Was sent out by night ⇒ Gece vakti yola çıkarıldı
+Took the silver of the § and set out ⇒ § halkının gümüşünü aldı ve yola çıktı
+A cry in the night at §: someone in black had been seen on the roofs! ⇒ §^de gece bir çığlık koptu: damların üstünde karalar içinde biri görülmüştü!
+killed by a throwing knife ⇒ bir fırlatma bıçağıyla öldürüldü
+killed by someone in black ⇒ karalar içindeki biri tarafından öldürüldü
+In the night fire broke out in the § of §. It had been laid, and the trail led to the §. ⇒ Gece §2^de bir yapı tutuştu: §1. Ateş bilerek konmuştu ve izler §3 halkına çıkıyordu.
+In the night fire broke out in the § of §. It had been laid; by whom, nobody knows. ⇒ Gece §2^de bir yapı tutuştu: §1. Ateş bilerek konmuştu; kimin koyduğunu bilen yok.
+Set fire to the § of § ⇒ §2^de ateşe verdi: §1
+Was in the house of § by night ⇒ Geceleyin §^in evindeydi
+Not a door was broken and not a dog had barked. At § they say it was no common murderer. ⇒ Ne bir kapı kırılmış ne bir köpek havlamıştı. §^de bunun sıradan bir katilin işi olmadığı söyleniyor.
+Someone in black was killed at §. On the body was silver of the §. ⇒ §1^de karalar içinde biri öldürüldü. Üstünden §2 halkının gümüşü çıktı.
+Someone in black was killed at §. No one knew the face under the cloth. ⇒ §^de karalar içinde biri öldürüldü. Örtünün altındaki yüzü tanıyan çıkmadı.
+Moving unseen ⇒ Görünmeden ilerliyor
+Waiting in hiding ⇒ Saklanıp bekliyor
+Practising alone ⇒ Tek başına talim yapıyor
+The same movement, a thousand times, until it no longer needs a thought. ⇒ Aynı hareket, bin kez; ta ki düşünmeye gerek kalmayana dek.
+Is on the way home, and was never here. ⇒ Evinin yolunda; buraya hiç gelmemişti.
+Goes alone, for the sake of going alone. ⇒ Tek başına gidiyor, sırf tek başına gitmiş olmak için.
+Waits until the last light is out. ⇒ Son ışık sönene dek bekliyor.
+Was paid for a fire at §. ⇒ §^de bir yangın için para aldı.
+Was paid for a death at §. ⇒ §^de bir ölüm için para aldı.
+Was paid for a fire at a strange town. ⇒ Yabancı bir kentte bir yangın için para aldı.
+Was paid for a death at a strange town. ⇒ Yabancı bir kentte bir ölüm için para aldı.
+Samurai ⇒ Samuray
+samurai ⇒ samuray
+Ninja ⇒ Ninja
+for less than a year ⇒ bir yıldan kısa süredir
+for one year ⇒ bir yıldır
+for § years ⇒ § yıldır
+for less than a year, bears the two swords for the § ⇒ bir yıldan kısa süredir § için iki kılıç kuşanıyor
+for one year, bears the two swords for the § ⇒ bir yıldır § için iki kılıç kuşanıyor
+for § years, bears the two swords for the § ⇒ §1 yıldır §2 için iki kılıç kuşanıyor
+given for long service with the sword ⇒ kılıçla geçen uzun hizmetin karşılığı
+Alone on the road ⇒ Tek başına yollarda
+once ⇒ bir kez
+for less than a year; nobody at home knows ⇒ bir yıldan kısa süredir; evde kimsenin haberi yok
+for one year; nobody at home knows ⇒ bir yıldır; evde kimsenin haberi yok
+for § years; nobody at home knows ⇒ § yıldır; evde kimsenin haberi yok
+waiting for someone with silver ⇒ gümüşü olan birini bekliyor
+out alone, to keep the hand in ⇒ tek başına dışarıda, eli paslanmasın diye
+on the way home ⇒ evinin yolunda
+paid for a fire ⇒ bir yangın için para aldı
+paid for a fire at § ⇒ §^de bir yangın için para aldı
+paid for a death ⇒ bir ölüm için para aldı
+paid for a death at § ⇒ §^de bir ölüm için para aldı
+Jobs done ⇒ Bitirilen işler
+The two swords ⇒ İki kılıç
+none yet ⇒ henüz yok
+Those who go by night ⇒ Gece yürüyenler
+§, and only you know their names ⇒ §; adlarını bir tek sen biliyorsun
+§ of the § ordered a great palace with golden roofs to be built where the old one had stood.§ ⇒ §2 halkından §1 eskisinin yerine altın çatılı büyük bir saray yapılmasını buyurdu.§3
+§ of the § ordered a great palace with golden roofs to be built.§ ⇒ §2 halkından §1 altın çatılı büyük bir saray yapılmasını buyurdu.§3
+The ruler of the § ordered a great palace with golden roofs to be built where the old one had stood.§ ⇒ § hükümdarı eskisinin yerine altın çatılı büyük bir saray yapılmasını buyurdu.§
+The ruler of the § ordered a great palace with golden roofs to be built.§ ⇒ § hükümdarı altın çatılı büyük bir saray yapılmasını buyurdu.§
+Mansion ⇒ Konak
+The walled house of a family with a title: a gate, a court behind it, and the hall where the head of the family receives. ⇒ Unvanlı bir ailenin duvarlarla çevrili evi: bir kapı, ardında bir avlu ve aile reisinin konuk ağırladığı salon.
+the § wants a home that is worthy of its title ⇒ §, unvanına yaraşır bir ev istiyor
+the House of § wants a home that is worthy of its title ⇒ § hanesi unvanına yaraşır bir ev istiyor
+Work began on a mansion near §, because the House of § wants a home that is worthy of its title. ⇒ §1 yakınında bir konağın yapımına başlandı, çünkü §2 hanesi unvanına yaraşır bir ev istiyor.
+Had a mansion built for the family ⇒ Ailesi için bir konak yaptırdı
+The House of §, led by §, moved into its new mansion at §. ⇒ §2 önderliğindeki §1 hanesi §3^deki yeni konağına taşındı.
+The House of §, led by §, took over the empty mansion at §. ⇒ §2 önderliğindeki §1 hanesi §3^deki boş konağa yerleşti.
+The House of § moved into its new mansion at §. ⇒ §1 hanesi §2^deki yeni konağına taşındı.
+The House of § took over the empty mansion at §. ⇒ §1 hanesi §2^deki boş konağa yerleşti.
+Raised to the nobility ⇒ Soyluluğa yükselişi
+Whole forests are walking down from the hills, on the shoulders of men. ⇒ Koca ormanlar tepelerden iniyor, insanların omuzlarında.
+They lay them out upon the ground. It is to be a roof, one day, for a single family. ⇒ Onları yere seriyorlar. Bir gün bir çatı olacak; tek bir ailenin üstüne.
+Roofs of gold, one above the other, as if the house were climbing up to look for the sun. ⇒ Üst üste altın çatılar; sanki ev, güneşi aramak için yukarı tırmanıyor.
+At the gate two dragons of stone keep watch. They have been told to let no sorrow in. It will come over the wall. ⇒ Kapıda taştan iki ejderha nöbet tutuyor. Onlara, içeri hiçbir kederi bırakmamaları söylendi. Keder duvarın üstünden gelecek.
+§ of the § ordered a great palace with golden roofs to be built where the old one had stood. ⇒ §2 halkından §1 eskisinin yerine altın çatılı büyük bir saray yapılmasını buyurdu.
+§ of the § ordered a great palace with golden roofs to be built. ⇒ §2 halkından §1 altın çatılı büyük bir saray yapılmasını buyurdu.
+§ of the § ordered a great palace with domes to be built where the old one had stood. ⇒ §2 halkından §1 eskisinin yerine kubbeli büyük bir saray yapılmasını buyurdu.
+§ of the § ordered a great palace with domes to be built. ⇒ §2 halkından §1 kubbeli büyük bir saray yapılmasını buyurdu.
+§ of the § ordered a palace to be built where the old one had stood. ⇒ §2 halkından §1 eskisinin yerine bir saray yapılmasını buyurdu.
+§ of the § ordered a palace to be built. ⇒ §2 halkından §1 bir saray yapılmasını buyurdu.
+the House of §, under § ⇒ § hanesi, başında §

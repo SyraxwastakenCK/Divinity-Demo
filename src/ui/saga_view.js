@@ -14,7 +14,7 @@
 /* cells across the picture, and how it moves: in, out */
 const WATCH_VIEW={
   person:{w:19,m:'in',k:'slaver_first slaver taken sold_first sold no_sale for_bread bought_back chain_opened chain_revolt runaway hounds slaver_dead came_home caravan royal_guard king_dead crown_passes royal_wedding hero captain_fell murder maneater familiar chosen prophet nobles raid outlaws philosophy dogs vampire werewolf farming wolf_haunts'},
-  building:{w:27,m:'out',k:'palace palace_grand palace_begun shipyard naval_yard lighthouse wonder fort tower tower_falls holy siege_engine breach keel'},
+  building:{w:27,m:'out',k:'palace palace_grand palace_gold palace_begun palace_begun_e shipyard naval_yard lighthouse wonder fort tower tower_falls holy siege_engine breach keel'},
   ship:{w:25,m:'in',k:'boat_first voyage_first voyage_home warship wreck pirates ship land kraken blockade landing colony whale'},
   battle:{w:27,m:'in',k:'battle_great battle_won storm_wall sea_battle sea_won march war_camp town_rises uprising hunt'},
   town:{w:40,m:'out',k:'siege town_falls siege_lifted starved_out town_free rising_crushed great_war annexed city civil_war burning town village fall library_lost plague famine'},

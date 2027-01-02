@@ -22,7 +22,7 @@ const SAGA_FIND={
 const SAGA_AT={
   no_sale:SAGA_FIND.slaver,for_bread:SAGA_FIND.slaver,bought_back:SAGA_FIND.slaver,hounds:SAGA_FIND.slaver,came_home:SAGA_FIND.who,
   nobles:(t,e)=>SAGA_FIND.mid(SAGA_FIND.kind(t,/noble_house/))||SAGA_FIND.who(t,e),caravan:SAGA_FIND.who,royal_guard:t=>Royals.pair(t)[0],
-  palace_begun:t=>SAGA_FIND.mid(t.nob&&Settle.byId.get(t.nob.pj)),palace:t=>SAGA_FIND.mid(Royals.palace(t)),palace_grand:t=>SAGA_FIND.mid(Royals.palace(t)),
+  palace_begun:t=>SAGA_FIND.mid(t.nob&&Settle.byId.get(t.nob.pj)),palace_begun_e:t=>SAGA_FIND.mid(EastCourt.site(t)),palace_gold:t=>SAGA_FIND.mid(Royals.palace(t)),palace:t=>SAGA_FIND.mid(Royals.palace(t)),palace_grand:t=>SAGA_FIND.mid(Royals.palace(t)),
   royal_wedding:(t,e)=>{for(const p of Folk.list)if(p.marriedFrom&&!p.dead&&e.text.includes(p.name))return p;return null},
   keel:t=>t.yard&&t.yard.x!=null?t.yard:null,voyage_first:SAGA_FIND.ship,voyage_home:SAGA_FIND.ship,wreck:SAGA_FIND.ship,pirates:(t,e)=>near2(Sea.ships.filter(s=>s.tribe===t.id&&s.st!=='moored'),t.camp.x,t.camp.y),
   lighthouse:t=>SAGA_FIND.mid(SAGA_FIND.kind(t,/lighthouse|light/)),shipyard:t=>SAGA_FIND.mid(SAGA_FIND.kind(t,/shipyard/)),naval_yard:t=>SAGA_FIND.mid(SAGA_FIND.kind(t,/naval_yard/)),
@@ -40,8 +40,8 @@ for(const k of['burning','worship','tribute','defy','dragon_seen','riddle'])if(k
 /* ---------- through the chronicle ---------- */
 Saga.rules.push(
   [/No one there would buy\.$/,'no_sale'],[/the slave master, for bread\.$/,'for_bread'],[/^The people of .+ bought .+ back from /,'bought_back'],[/run down by his hounds\.$/,'hounds'],[/, the slave master, is dead/,'slaver_dead'],[/, who had been carried off, came home to /,'came_home'],
-  [/began to live apart as a noble house|is counted among the nobles of /,'nobles'],[/ set out with a caravan to /,'caravan'],[/^Two guards walk beside the /,'royal_guard'],[/ ordered a (great palace with domes|palace) to be built/,'palace_begun'],
-  [/^The great palace of .+ was finished\./,'palace_grand'],[/^The palace of .+ was finished\./,'palace'],[/, and the two peoples became allies\.$/,'royal_wedding'],[/^Civil war among the /,'civil_war'],
+  [/began to live apart as a noble house|is counted among the nobles of /,'nobles'],[/ set out with a caravan to /,'caravan'],[/^Two guards walk beside the /,'royal_guard'],[/ ordered a (great palace with (domes|golden roofs)|palace) to be built/,e=>{const t=e.t&&Folk.tribes.get(e.t[0]);return t&&EastCourt.site(t)?'palace_begun_e':'palace_begun'}],
+  [/^The great palace of .+ was finished\./,e=>{const t=e.t&&Folk.tribes.get(e.t[0]),b=t&&Royals.palace(t);return b&&b.skin==='palace_han_great'?'palace_gold':'palace_grand'}],[/^The palace of .+ was finished\./,'palace'],[/, and the two peoples became allies\.$/,'royal_wedding'],[/^Civil war among the /,'civil_war'],
   [/^The keel of .+ was laid on the shore of /,'keel','sea'],[/ to see what lies beyond the known waters\.$/,'voyage_first'],[/ new waters on its chart/,'voyage_home'],[/^The first trade over the sea in the world/,'sea_trade'],[/ burned for the first time, and the ships at sea saw it\.$/,'lighthouse'],
   [/^The .+ was .+\. \d+ drowned/,'wreck'],[/^Ships of the .+ No sail goes out, and none comes in\.$/,'blockade'],[/ waded ashore at /,'landing'],[/^Pirates rowed out from the shore/,'pirates'],
   [/ led \d+ warriors of the .+ against /,e=>+(e.text.match(/ led (\d+) warriors/)||[0,0])[1]>=10?'march':''],[/^The camp before .+ stands: /,'war_camp'],[/^They began to call .+ battles won/,'hero'],[/^Those who came after called it /,'great_war'],

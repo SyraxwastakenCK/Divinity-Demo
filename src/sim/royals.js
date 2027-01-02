@@ -20,6 +20,8 @@ ROLE_NAME.rguard='Royal guard';Urban.TRADE.rguard=.03;
 const Royals={
   SMALL:18,GREAT:40,PAIRS:16,acc:0,
   on(){return!!CIV_SPRITES.palace_sand},
+  /* are there people enough for a guard of the second one too */
+  two(t){return t.members.size>=this.PAIRS},
   /* the king and the queen of a people: the ruler first */
   pair(t){const N=t&&t.nob;if(!N||!Nobles.land(t))return[];const c=Folk.byId.get(t.chief);if(!c||c.dead||!c.nb||c.age<16||c.tribe!==t.id)return[];const m=Folk.byId.get(c.partner);return m&&!m.dead&&m.nb===c.nb&&m.tribe===t.id&&m.age>=16&&m.sex!==c.sex?[c,m]:[c]},
   is(p){if(!p||!p.nb||p.dead||p.age<16)return false;const t=Folk.tribes.get(p.tribe);if(!t||!t.nob||!Nobles.land(t))return false;if(p.id===t.chief)return true;const c=Folk.byId.get(t.chief);return!!c&&!c.dead&&c.partner===p.id&&c.nb===p.nb&&c.sex!==p.sex},
@@ -88,7 +90,7 @@ const Royals={
   best(t){const L=Folk.member(t,p=>this.fit(p,t));const v=p=>(p.sol?(p.sol.full?2:.8)+(p.sol.xp||0)*2:0)+(p.trait.brave||.5)*1.2+(p.trait.loyalty||.5)*1.2+(p.age>=20&&p.age<42?.6:0)+(/^(warrior|hunter|guard)$/.test(p.role)?.5:0)-(p.id===(t.council&&t.council.marshal)?9:0)-(p.war?9:0);return L.sort((a,b)=>v(b)-v(a))[0]||null},
   dismiss(p){p.rg=0;p.rgj=0;if(p.base==='rguard')p.base='gatherer';if(p.role==='rguard')p.role='gatherer';if(p.state==='rguard')Folk.done(p);p.sprRole=''},
   watch(t){const R=this.pair(t),Y=t.roy;if(!R.length){if(Y&&Object.keys(Y.g).length){for(const k in Y.g)for(const i of Y.g[k]){const p=Folk.byId.get(i);if(p&&p.rg)this.dismiss(p)}Y.g={}}return}
-    const y=Y||(t.roy={g:{}}),two=t.members.size>=this.PAIRS,G={};
+    const y=Y||(t.roy={g:{}}),two=this.two(t),G={};
     for(const k in y.g)if(!R.some(r=>r.id==k)){/* a new ruler takes over the guard of the old */const n=R.find(r=>!y.g[r.id]&&!G[r.id]&&(two||r===R[0]));for(const i of y.g[k]){const p=Folk.byId.get(i);if(!p||p.rg!=k)continue;if(n){p.rg=n.id;(G[n.id]||(G[n.id]=[])).push(i)}else this.dismiss(p)}}
     R.forEach((r,a)=>{const L=(G[r.id]||y.g[r.id]||[]).filter(i=>this.keep(Folk.byId.get(i),t,r));for(const i of G[r.id]||y.g[r.id]||[])if(!L.includes(i)){const p=Folk.byId.get(i);if(p&&p.rg===r.id)this.dismiss(p)}
       if(a&&!two){for(const i of L)this.dismiss(Folk.byId.get(i));G[r.id]=[];return}
@@ -101,7 +103,7 @@ const Royals={
   /* where a guard belongs just now: [x, y, which way they look, how] */
   post(p,r,t){const j=p.rgj?1:-1,R=this.pair(t),q=r===R[0]||r.sex==='M'&&R.length<2,b=this.home(r),in_=r.inside&&Settle.byId.get(r.inside)||(this.gone(r)?b:null);
     if(in_){/* at the gate, one on each side; the king's men on the left */const D=Settle.door(in_),big=this.pal(in_)?.62:.5,k=r.sex==='F'?1:-1,one=this.asleep(r),d=(one?k:j)*(big+(one||R.length<2?0:k*j>0?.55:0));return[D[0]+d+.3,D[1]-d+.3,d<0?-1:1,'gate']}
-    if(this.seated(r)&&b){/* by the thrones: one on each side of each, or, when there are only two, one at each end */const o=R.length>1?(r.sex==='F'?1:-1):0,pairs=t.members.size>=this.PAIRS,at=o*1.4+(o&&!pairs?(j>0?-o*2.35:o*.95):j*.95),s=this.court(b,at,.12);return[s[0],s[1],at<0?1:-1,'court']}
+    if(this.seated(r)&&b){/* by the thrones: one on each side of each, or, when there are only two, one at each end */const o=R.length>1?(r.sex==='F'?1:-1):0,pairs=this.two(t),at=o*1.4+(o&&!pairs?(j>0?-o*2.35:o*.95):j*.95),s=this.court(b,at,.12);return[s[0],s[1],at<0?1:-1,'court']}
     const u=.1,d=j*.6;return[r.x+d-u,r.y-d-u,r.face,'side']},
   asleep(r){return r.state==='sleep'||!!r.inside&&Folk.ctx&&Folk.ctx.night},
   /* which of the pair sleeps now: before midnight the second, after it the first */
@@ -140,7 +142,7 @@ const Royals={
   dine(p,t,c){if(!p.nb||p.hunger<.34||!t||!this.is(p)||!Doings.free(p)||c.storm||c.hr<6||c.hr>=21||t.store<Math.max(1,t.members.size*.2)||p.thirst>.6||t.moving)return false;const b=this.home(p);if(!b||p.inside||Math.hypot(b.x-p.x,b.y-p.y)>18||Folk.danger(p))return false;const s=this.throne(p,b);if(!s||Eco.region(s[0],s[1])!==Eco.region(p.x,p.y))return false;if(p.state==='throne')return true;Folk.set(p,'throne',s[0],s[1]);p.satT=0;return true},
   idea(p,t,c){if(!this.is(p))return false;const b=this.home(p),day=c.hr>=6.5&&c.hr<20,go=(st,x,y)=>{if(!Folk.ok(x,y)||Eco.region(x,y)!==Eco.region(p.x,p.y))return false;Folk.set(p,st,x,y);return true},c0=Folk.byId.get(t.chief);
     /* a queen (or king) without guards of her own keeps by the other */
-    if(p!==c0&&t.members.size<this.PAIRS&&c0&&!c0.inside&&!this.gone(c0)&&!c0.war&&!this.seated(c0)&&day){if(go('royalwalk',c0.x+.7,c0.y+.5))return true}
+    if(p!==c0&&!this.two(t)&&c0&&!c0.inside&&!this.gone(c0)&&!c0.war&&!this.seated(c0)&&day){if(go('royalwalk',c0.x+.7,c0.y+.5))return true}
     if(!b||!day||c.storm)return false;const r=Math.random(),o=this.pair(t).find(q=>q!==p),s=this.throne(p,b);
     if(s&&(p.hunger>.24&&t.store>1||r<(o&&this.seated(o)?.72:.46))&&go('throne',s[0],s[1]))return true;
     if(r>.7&&W.time-(p.tourT||-99)>DAY*.2){const L=Settle.of(t).filter(q=>q.done&&!q.abandoned&&q!==b&&!q.natural&&Math.hypot(q.x-b.x,q.y-b.y)<24),q=L[Math.floor(Math.random()*L.length)];if(q){const d=Settle.door(q);if(go('royalwalk',d[0]+.8,d[1]+.8)){p.tourT=W.time;p.tgt=q.id;return true}}}
