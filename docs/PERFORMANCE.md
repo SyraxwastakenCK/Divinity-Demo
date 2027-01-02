@@ -127,3 +127,15 @@ Every person has clothes of their own colours, painted once for each posture and
 | walking along | 3.5 / 13 | 3.1 / 7 |
 
 All looks together have 3.5 ms in each picture; who cannot be painted in it wears the nearest picture that is there. Nobody is painted more than half a step softer than can be seen, unless the crowd is half as great again as the store. `Trees.sift` leaves out of the sorting and painting what lies well outside the screen (3750 of 5830 things remain); `tests/crowd.js` a compares the two pictures point for point, b holds the store to its limit.
+
+### Halts in old worlds with many peoples (2 January)
+`tools/perf/stalls.js` runs the game picture by picture and takes the slow ones apart. What it found in worlds of forty peoples, on this computer (an iPhone was not measured):
+
+| | before | after |
+|---|---|---|
+| the strength of every people, asked a thousand times in one moment (`War.power`) | halts of 255 and 267 ms | 15 to 30 ms (`held.js`: the answer is kept for 1.5 seconds of the world, only while the pictures run) |
+| painting what lies on the ground anew, a medieval town near by | 85 to 151 ms in one picture | 39 to 47 ms in each of four (`Ground.quarter`; the same picture, point for point, but for a dozen points on the seams) |
+| looking for a place for a building | every building of the world for each of hundreds of places | those within reach of it (`Settle.about`) |
+| what the peoples think of each other | the peoples in up to 8 parts | up to 16 parts |
+
+`tests/quarters.js` holds the first three to the same outcome as before.

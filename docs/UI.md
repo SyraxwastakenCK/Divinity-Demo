@@ -61,6 +61,17 @@ the opening: titles, acts, prompts, skip, sound, progress, gate, ending · names
 * **World Laws** are switches. **Play** goes on as fast as before the pause. The Holy Book has its own picture. How to move about is told in the first hours only (and in Help).
 * The narrator's words stand between the open windows, not on them.
 
+## The Holy Book as a book (`src/ui/scripture_look.js`, `src/ui/scripture_type.js`, `src/ui/scripture_ornament.js`)
+
+* **The cover** is red leather with a gilded sun pressed into it; it is opened when the Book is opened, before the chapel it lies in. A tap passes over it; with *Calm* or reduced motion it is not shown.
+* **The leaves**: vellum between ruled lines, a title leaf in a frame of ivy, initials in gold on penwork, a running head with the part and the chapter, the number of the leaf below. More leaves lie on the left the
+  further one has read. A curled corner says that there is more. The rim of a leaf, the arrows, the wheel and a swipe turn it.
+* **The world on the title leaf** is the player's own drawing (`tools/scripture/globe.py` cuts it out of their picture).
+* **The roundels**: fifteen painted signs, one for each thing a chapter can be about (`book/b_signs.webp`, five in a row: begin people crown sword scale, holy sorrow chain sign altar, water oath wisdom name hand).
+* **The tools** are lines of gold in the leather, each with its name.
+* **Letters**: Alegreya for the text and Uncial Antiqua for the titles, both under the SIL Open Font License 1.1, cut down to the letters of the game's languages and kept in the page.
+* **How it is made**: `tools/scripture/ornament.py` reckons ivy, head band and penwork; `tools/scripture/look.py` paints sun, leather, chapel and roundels with an open model and cuts them. Without these files the older look beneath stays.
+
 ## Languages (`src/ui/lang.js`, `src/lang/tr/*.txt`, `tools/lang.py`, test `tests/lang.js`)
 - A line is `English ⇒ Türkçe`. `§` is a gap; `§2` is the second gap of the English line; `§^e` puts the ending -e/-a on what stands there (i, in, e, de, den, le, li, siz, ler, si, ce, sini, sine, sinin, sinde, sinden).
 - `th:People` is the word at the head of a table only. A line that is missing stays English; nothing breaks.

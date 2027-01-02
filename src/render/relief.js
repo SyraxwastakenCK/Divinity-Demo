@@ -201,7 +201,9 @@ uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;unif
             try{base()}finally{ctx.restore();this.pass=false;this.cr=null;ctx=main}
             this.send(x0,y0,x1,y1)}}}   /* finer terrain arrives a few times a second */
       /* what lies on the ground is compared only when it may be painted again, and a few times a second */
-      const due=now-(this.t2||0)>(speed>2?900:450)&&now-(this.tk||0)>140;if(due)this.tk=now;if(this.dirty2||this.more&&now-(this.t2||0)>300||due&&(this.okey||'')!==this.overKey()||now-(this.t2||0)>6000){this.dirty2=false;this.more=0;this.t2=now;this.okey=this.overKey();this.paint(this.O,over);this.up(1,this.O)}
+      const due=now-(this.t2||0)>(speed>2?900:450)&&now-(this.tk||0)>140;if(due)this.tk=now;if(this.dirty2){this.oq=0;this.dirty2=false;this.more=0;this.t2=now;this.okey=this.overKey();this.paint(this.O,over);this.up(1,this.O)}
+      else if(this.oq)this.quarter(over,now);
+      else if(this.more&&now-(this.t2||0)>300||due&&(this.okey||'')!==this.overKey()||now-(this.t2||0)>6000){this.more=0;this.okey=this.overKey();this.oq=1;this.quarter(over,now)}
       /* the water's moving surface */
       this.pass=true;let wch=false;try{wch=Water.refresh&&Water.refresh()}finally{this.pass=false}if(wch&&Water.cv){this.up(2,Water.cv);this.wr=Water.reg}
     }catch(e){if(e&&e.name==='SecurityError'){this.fail(e);return false}throw e}
@@ -237,6 +239,14 @@ uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;unif
     if(sel)gl.uniform4f(this.U.selc,sel[0],sel[1],0,1);else gl.uniform4f(this.U.selc,0,0,0,0);gl.uniform1f(this.U.lw,Math.max(.02,1.6/pc));
     gl.drawElements(gl.TRIANGLES,this.ni,this.u32?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
     return true},
+  /* what lies on the ground did not move, only changed: it is painted anew in four quarters, one in each picture of the screen, and sent when all four are done,
+     so that no single picture has to wait for the whole. Each quarter looks only at what lies in it (this.R) */
+  quarter(over,now){const F=this.F,i=this.oq-1,w=this.O.width,h=this.O.height,gw=Math.min(w,Math.ceil((F.p1-F.p0)*this.tp)),gh=Math.min(h,Math.ceil((F.q1-F.q0)*this.tq)),hx=gw>>1,hy=gh>>1,N=W.N,
+      x0=i&1?hx:0,x1=i&1?w:hx,y0=i&2?hy:0,y1=i&2?h:hy,p0=F.p0+x0/this.tp,p1=i&1?F.p1:F.p0+x1/this.tp,q0=F.q0+y0/this.tq,q1=i&2?F.q1:F.q0+y1/this.tq,R=this.R,main=ctx;
+    ctx=this.O.getContext('2d');this.pass=true;this.R={x0:Math.max(0,Math.floor((p0+q0)/2)-1),x1:Math.min(N,Math.ceil((p1+q1)/2)+1),y0:Math.max(0,Math.floor((q0-p1)/2)-1),y1:Math.min(N,Math.ceil((q1-p0)/2)+1)};
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip();ctx.clearRect(x0,y0,x1-x0,y1-y0);wt();
+    try{over()}finally{ctx.restore();this.pass=false;this.R=R;ctx=main}
+    if(++this.oq>4){this.oq=0;this.t2=now;this.up(1,this.O)}},
   /* repaint several small patches of the base picture: one base() pass clipped to all of them (land() draws only the
      chunks under them, see Ground.cr) and one small upload per patch. False when together they cover too much. */
   patches(DL,base){const F=this.F,tp=this.tp,tq=this.tq,Bw=this.B.width,Bh=this.B.height,P=[];let area=0;

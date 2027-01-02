@@ -32,7 +32,7 @@ const Warp={on:0,stop:0,SD:.9,
     return(W.time-t0)/YEAR}};
 let last=0,acc=0,lastUp=0,hs='';
 function frame(now){requestAnimationFrame(frame);const rd=Math.max(0,now-last),dt=Math.min(.1,rd/1e3||0);last=now;if(!W||Warp.on)return;if(typeof Perf!=='undefined'&&!(typeof Cinema!=='undefined'&&Cinema.on))Perf.tick(rd);
- {const n=performance.now()/1000;rt+=Math.min(.4,Math.max(0,n-(DV.rt0||n)));DV.rt0=n}vt+=dt*(speed?1:.2);const sd=dt*speed;W.time+=sd;DV.emit('simStep',sd);acc+=sd;for(let n=0;acc>.25&&n<4;n++){acc-=.25;tick()}if(acc>.25)acc=0;
+ {const n=performance.now()/1000;rt+=Math.min(.4,Math.max(0,n-(DV.rt0||n)));DV.rt0=n}vt+=dt*(speed?1:.2);const sd=dt*speed;W.time+=sd;DV.moving=1;try{DV.emit('simStep',sd);acc+=sd;for(let n=0;acc>.25&&n<4;n++){acc-=.25;tick()}}finally{DV.moving=0}if(acc>.25)acc=0;
  const e=1-Math.exp(-dt*10);cam.x+=(cam.tx-cam.x)*e;cam.y+=(cam.ty-cam.y)*e;cam.z+=(cam.tz-cam.z)*e;if(typeof Relief!=='undefined'){const lt=Relief.on?Relief.lift(cam.x/W.K,cam.y/W.K):0;cam.l=(cam.l||0)+(lt-(cam.l||0))*e*.6}   /* the camera rides over the relief */
  if(dr&&now-lastUp>(speed>3?400:250)){flushMarks();lastUp=now}else if(later.size&&now-lastUp>100)flushLater()
  Season.update();Light.update();Veg.flush(24);DV.emit('frame',dt);

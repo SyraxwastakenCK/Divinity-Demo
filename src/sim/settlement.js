@@ -237,7 +237,7 @@ const Settle={
       if(!best){(t.noSite||(t.noSite={}))[kind]=W.time;return null}}
     if(best){const b=this.add(Object.assign({kind,x:best[0],y:best[1],tribe:t.id,prog:0,done:0,work:0,got:{},since:W.time,res:[],started:W.time},X));t.project=b.id;this.clearAround(b,d.foot*.62+(t.camp.kind==='village'&&d.cat!=='culture'?.75:0));   /* a village keeps the ground round its houses open (yards, gardens) */
       if(!o.quiet)Folk.event(t,(old?'The old '+this.def(old).name.toLowerCase()+' at '+c.name+' was pulled down to make way for '+Social.an(d.name.toLowerCase())+'.':'Work began on '+Social.an(d.name.toLowerCase())+' near '+c.name+', because '+why+'.'),'building');return b}
-    const reg=Eco.region(c.x,c.y),fits=(x,y)=>{if(!this.siteOk(x,y,d.foot))return false;if(t.holy&&!Sanctum.holds(kind)&&Sanctum.inside(t.holy,x,y,d.foot*.5+.5))return false;if((t.graves||[]).some(g=>Math.hypot(g.x-x,g.y-y)<d.foot*.5+.3))return false;if(typeof Fort!=='undefined'&&Fort.blocks(x,y,d.foot*.45+.8))return false;if(Eco.region(x,y)!==reg&&Eco.region(x,y+.6)!==reg)return false;   /* on the camp's side of the river */for(const b of this.list){if(Math.hypot(b.x-x,(b.y-y)*1.3)<(this.def(b).foot+d.foot)*.55+.25)return false;if(b.kind==='field'&&Math.abs(b.x-x)<1.2+d.foot*.5&&y>b.y-2.1&&y<b.y+1.1)return false}
+    const reg=Eco.region(c.x,c.y),fits=(x,y)=>{if(!this.siteOk(x,y,d.foot))return false;if(t.holy&&!Sanctum.holds(kind)&&Sanctum.inside(t.holy,x,y,d.foot*.5+.5))return false;if((t.graves||[]).some(g=>Math.hypot(g.x-x,g.y-y)<d.foot*.5+.3))return false;if(typeof Fort!=='undefined'&&Fort.blocks(x,y,d.foot*.45+.8))return false;if(Eco.region(x,y)!==reg&&Eco.region(x,y+.6)!==reg)return false;   /* on the camp's side of the river */for(const b of this.about(x,y)){if(Math.hypot(b.x-x,(b.y-y)*1.3)<(this.def(b).foot+d.foot)*.55+.25)return false;if(b.kind==='field'&&Math.abs(b.x-x)<1.2+d.foot*.5&&y>b.y-2.1&&y<b.y+1.1)return false}
       return!(Math.hypot(x-c.x,(y-c.y)*1.3)<1.9||Math.abs(x-c.x)<1&&y<c.y&&c.y-y<3.2)};
     const plan=typeof Layout!=='undefined'?Layout.pick(t,kind,d.foot,fits):null;if(plan){best=plan;bs=0}   /* the planned place first (camplife.js) */
     const R0=d.ring?d.ring[0]:2.1,R1=d.ring?d.ring[1]:2.1+1.6+mine.length*.35;
@@ -245,8 +245,8 @@ const Settle={
     const far=/^(kiln_house|smithy|granary|wicker_granary|raised_granary|mill_house|inn|alehouse)$/.test(kind);
     for(let k=0;k<(plan?0:far?230:70)&&!(k>=70&&best&&bs>-1e8);k++){const a=Math.random()*6.283,r=R0+Math.random()*(R1-R0+(k<70?0:k<150?4:8)),x=c.x+Math.cos(a)*r,y=c.y+Math.sin(a)*r*.72;
       if(!this.siteOk(x,y,d.foot)||t.holy&&!Sanctum.holds(kind)&&Sanctum.inside(t.holy,x,y,d.foot*.5+.5)||Eco.region(x,y)!==reg&&Eco.region(x,y+.6)!==reg)continue;let s=-r*.4-Math.abs(Math.sin(a))*.2;
-      for(const b of this.list){const dd=Math.hypot(b.x-x,(b.y-y)*1.3),need=(this.def(b).foot+d.foot)*.55+.25;if(dd<need){s=-1e9;break}if(b.tribe===t.id)s+=Math.max(0,1-(dd-need)/3)*.3}   /* near the others: a camp, not a scatter */
-      if(Math.hypot(x-c.x,(y-c.y)*1.3)<1.9||Math.abs(x-c.x)<1&&y<c.y&&c.y-y<3.2)s=-1e9;   /* nothing tall right behind the fire */for(const f of this.list)if(f.kind==='field'&&Math.abs(f.x-x)<1.2+d.foot*.5&&y>f.y-2.1&&y<f.y+1.1)s=-1e9;if(s>bs){bs=s;best=[x,y]}}
+      for(const b of this.about(x,y)){const dd=Math.hypot(b.x-x,(b.y-y)*1.3),need=(this.def(b).foot+d.foot)*.55+.25;if(dd<need){s=-1e9;break}if(b.tribe===t.id)s+=Math.max(0,1-(dd-need)/3)*.3}   /* near the others: a camp, not a scatter */
+      if(Math.hypot(x-c.x,(y-c.y)*1.3)<1.9||Math.abs(x-c.x)<1&&y<c.y&&c.y-y<3.2)s=-1e9;   /* nothing tall right behind the fire */for(const f of this.about(x,y))if(f.kind==='field'&&Math.abs(f.x-x)<1.2+d.foot*.5&&y>f.y-2.1&&y<f.y+1.1)s=-1e9;if(s>bs){bs=s;best=[x,y]}}
     if(!best||bs<-1e8)return null;
     const b=this.add(Object.assign({kind,x:best[0],y:best[1],tribe:t.id,prog:0,done:0,work:0,got:{},since:W.time,res:[],started:W.time},X));t.project=b.id;this.clearAround(b,d.foot*.62+(t.camp.kind==='village'&&d.cat!=='culture'?.75:0));   /* a village keeps the ground round its houses open (yards, gardens) */
     const ch=Folk.byId.get(t.chief);
@@ -257,6 +257,9 @@ const Settle={
   /* the houses are larger than the ground they ask for: the squares they really cover may touch, not overlap (w: the width of the picture) */
   /* the buildings round a square of twelve cells, kept while the same moment is being thought about (a town asks for hundreds of places at once) */
   round(x,y){const n=this.list.length,l=n?this.list[n-1]:null;let M=this.rdM;if(!M||this.rdT!==W.time||this.rdN!==n||this.rdL!==l){M=this.rdM=new Map();this.rdT=W.time;this.rdN=n;this.rdL=l}const i=Math.floor(x/12),j=Math.floor(y/12),k=j*4096+i;let q=M.get(k);if(!q){q=[];const x0=i*12-8,x1=i*12+20,y0=j*12-8,y1=j*12+20;for(const b of this.list)if(b.x>x0&&b.x<x1&&b.y>y0&&b.y<y1&&!b.item&&!b.pier&&b.kind!=='field'&&b.kind!=='bridge')q.push(b);M.set(k,q)}return q},
+  /* and everything that stands or is sown near enough to be in the way of a new building, in the order of the list */
+  about(x,y){this.round(x,y);const k=Math.floor(y/12)*4096+Math.floor(x/12),A=this.rdA&&this.rdA.M===this.rdM?this.rdA:(this.rdA={M:this.rdM,m:new Map(),f:this.list.reduce((v,b)=>Math.max(v,this.def(b).foot||0),15)});let q=A.m.get(k);
+    if(!q){const r=A.f*1.1+4,x0=Math.floor(x/12)*12-r,y0=Math.floor(y/12)*12-r,x1=x0+12+2*r,y1=y0+12+2*r;q=this.list.filter(b=>b.x>x0&&b.x<x1&&b.y>y0&&b.y<y1);A.m.set(k,q)}return q},
   room(x,y,w,skip){const h=w*.354-.08;for(const b of this.round(x,y)){if(b===skip||b.gone)continue;const dx=Math.abs(b.x-x),dy=Math.abs(b.y-y);if(dx<8&&dy<8&&Math.max(dx,dy)<this.wide(b)*.354+h)return false}return true},
   /* ---------- bridges ----------
      People cannot wade a deep river (Eco.Deep). Every time someone has to stop on the bank, the tribe remembers the
