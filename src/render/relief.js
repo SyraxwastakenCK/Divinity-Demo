@@ -100,12 +100,17 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D td;uniform float dk;uniform sampler2D ts;uniform float sz;uniform sampler2D tb;uniform sampler2D to;uniform sampler2D tw;uniform vec4 wrg;uniform vec3 sun;uniform float flat0;uniform vec4 hov;uniform vec4 selc;uniform float lw;
+uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;uniform float sz;uniform sampler2D tb;uniform sampler2D to;uniform sampler2D tw;uniform vec4 wrg;uniform vec3 sun;uniform float flat0;uniform vec4 hov;uniform vec4 selc;uniform float lw;
       varying vec2 uv;varying vec3 nn;varying vec2 mp;varying float lh;
       void main(){vec4 c=texture2D(tb,uv);
         /* fine detail drawn by the GPU at any zoom: grass and soil grain on flat ground, rock grain on slopes, sampled
            upright on steep ground so it is never stretched down a hillside */
-        if(dk>0.0){float sl=clamp(length(nn.xy)*1.2-0.45,0.0,1.0);vec2 q1=mp*0.62;vec2 q2=vec2((mp.x-mp.y)*0.62,lh*0.88+(mp.x+mp.y)*0.12);
+        if(dk>0.0&&hd>0.5){vec2 q=vec2((mp.x-mp.y)*0.70711,(mp.x+mp.y)*0.35355-lh);
+          float mx3=max(c.r,max(c.g,c.b));float mn3=min(c.r,min(c.g,c.b));float gy=1.0-clamp((mx3-mn3)/(mx3+0.01)*3.2-0.35,0.0,1.0);gy*=1.0-smoothstep(0.62,0.78,mn3);   /* grey and not snow: bare rock */
+          float gr=clamp((c.g-max(c.r*0.97,c.b))*9.0,0.0,1.0);float wet=clamp((c.b-max(c.r,c.g))*8.0,0.0,1.0);float sl=clamp(length(nn.xy)*1.4-0.35,0.0,1.0);
+          float a=texture2D(td,q/3.36).r-0.5;float b2=texture2D(td,q/4.25).g*2.0-1.0;float e2=texture2D(td,q/3.3+0.37).b-0.5;float sn=smoothstep(0.55,0.7,mn3);
+          c.rgb*=1.0+(1.0-wet)*(min(1.0,dk*4.0)*b2*(sl*gy*(1.0-sn)+clamp(length(nn.xy)*1.4-1.1,0.0,1.0)*sn*(1.0-gr)*0.5)+dk*(a*gr*0.5+e2*(1.0-gr)*(1.0-gy)*(1.0-sn)*0.3));}
+        else if(dk>0.0){float sl=clamp(length(nn.xy)*1.2-0.45,0.0,1.0);vec2 q1=mp*0.62;vec2 q2=vec2((mp.x-mp.y)*0.62,lh*0.88+(mp.x+mp.y)*0.12);
           float a=texture2D(td,q1).r;float b2=texture2D(td,q2).g;float g=mix(a,b2,sl);
           float wet=clamp((c.b-max(c.r,c.g))*8.0,0.0,1.0);c.rgb*=1.0+(g-0.5)*dk*(1.0-wet)*(0.75+0.5*sl);}
         /* the season on the land (sim/snow.js): parched or lush grass, then the snow, thin and patchy at its edge */
@@ -128,7 +133,7 @@ uniform sampler2D td;uniform float dk;uniform sampler2D ts;uniform float sz;unif
     this.vb=gl.createBuffer();this.ib=gl.createBuffer();this.T=[0,1,2].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t});
-    const loc=n=>gl.getUniformLocation(this.pr,n);this.U={};for(const n of['cam','vp','rg','dr','sun','flat0','tb','to','tw','wrg','hov','selc','lw','td','dk','ts','sz'])this.U[n]=loc(n);
+    const loc=n=>gl.getUniformLocation(this.pr,n);this.U={};for(const n of['cam','vp','rg','dr','sun','flat0','tb','to','tw','wrg','hov','selc','lw','td','dk','hd','ts','sz'])this.U[n]=loc(n);
     this.aniso=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
     this.A={p:gl.getAttribLocation(this.pr,'p'),l:gl.getAttribLocation(this.pr,'l'),n:gl.getAttribLocation(this.pr,'n')};
     this.B=el('canvas');this.O=el('canvas');
@@ -146,12 +151,15 @@ uniform sampler2D td;uniform float dk;uniform sampler2D ts;uniform float sz;unif
   region(){const IV=Iso.view(),N=W.N,x0=Math.max(0,Math.floor(IV.x0)-1),y0=Math.max(0,Math.floor(IV.y0)-1),x1=Math.min(N,Math.ceil(IV.x1)+1),y1=Math.min(N,Math.ceil(IV.y1)+1);return{x0,y0,x1:Math.max(x0+1,x1),y1:Math.max(y0+1,y1)}},
   /* the detail texture (once the ground textures are in): red = the grain of grass and soil, green = the grain of stony ground (slopes),
      each the fine part of a real texture (the texture minus its blur), around mid grey; 256 px, tiling, mipmapped */
-  detail(){if(this.DT!==undefined)return this.DT;if(!GroundTex.ready)return null;const gl=this.gl,S=256;
-    const hp=n=>{const M=GroundTex.T[n];if(!M)return null;const d=M[0].d,L=new Float32Array(S*S);for(let i=0;i<S*S;i++)L[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
-      const B=new Float32Array(S*S),r=6;for(let y=0;y<S;y++)for(let x=0;x<S;x++){let s=0,c=0;for(let k=-r;k<=r;k+=2)for(let j=-r;j<=r;j+=2){s+=L[((y+k+S)%S)*S+(x+j+S)%S];c++}B[y*S+x]=s/c}
+  detail(){if(this.DT!==undefined)return this.DT;if(!GroundTex.ready)return null;const gl=this.gl,T0=GroundTex.T,hd=!!(T0.rock&&T0.rock.hd&&T0.grass_lush.hd&&T0.sand_rocky.hd),S=hd?512:256;this.hd=hd?1:0;
+    const hp=n=>{const M=GroundTex.T[n];if(!M)return null;const d=M[0].d,L=new Float32Array(S*S);for(let i=0;i<S*S;i++)L[i]=(d[i*3]*.3+d[i*3+1]*.59+d[i*3+2]*.11)/255;
+      const B=new Float32Array(S*S),H=new Float32Array(S*S),r=hd?7:6,S1=S-1,m=1/(2*r+1);   /* the blur: along the rows, then down the columns */
+      for(let y=0;y<S;y++){let s=0;for(let k=-r;k<=r;k++)s+=L[y*S+(k&S1)];for(let x=0;x<S;x++){H[y*S+x]=s*m;s+=L[y*S+((x+r+1)&S1)]-L[y*S+((x-r)&S1)]}}
+      for(let x=0;x<S;x++){let s=0;for(let k=-r;k<=r;k++)s+=H[(k&S1)*S+x];for(let y=0;y<S;y++){B[y*S+x]=s*m;s+=H[((y+r+1)&S1)*S+x]-H[((y-r)&S1)*S+x]}}
       let v=0;for(let i=0;i<S*S;i++){L[i]-=B[i];v+=L[i]*L[i]}const sd=Math.sqrt(v/(S*S))||1;for(let i=0;i<S*S;i++)L[i]=Math.max(-1,Math.min(1,L[i]/sd/3));return L};
-    const g=hp('grass_lush'),rk=hp('grass_rocky')||hp('basalt');if(!g||!rk)return this.DT=null;
-    const px=new Uint8Array(S*S*4);for(let i=0;i<S*S;i++){px[i*4]=128+g[i]*110;px[i*4+1]=128+rk[i]*110;px[i*4+2]=128;px[i*4+3]=255}
+    const whole=n=>{const M=T0[n],d=M[0].d,L=new Float32Array(S*S);for(let i=0;i<S*S;i++)L[i]=Math.max(-1,Math.min(1,((d[i*3]*.3+d[i*3+1]*.59+d[i*3+2]*.11)/M.l-1)*1.155));return L};   /* (x 110 / 127: twice the value is the painting's own light over its mean) */
+    const g=hp('grass_lush'),rk=hd?whole('rock'):hp('grass_rocky')||hp('basalt'),sd=hd?hp('sand_rocky'):null;if(!g||!rk)return this.DT=null;
+    const px=new Uint8Array(S*S*4);for(let i=0;i<S*S;i++){px[i*4]=128+g[i]*110;px[i*4+1]=128+rk[i]*110;px[i*4+2]=sd?128+sd[i]*110:128;px[i*4+3]=255}
     const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,S,S,0,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
     if(this.aniso)gl.texParameterf(gl.TEXTURE_2D,this.aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(this.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
@@ -212,7 +220,7 @@ uniform sampler2D td;uniform float dk;uniform sampler2D ts;uniform float sz;unif
     gl.enableVertexAttribArray(this.A.p);gl.vertexAttribPointer(this.A.p,2,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(this.A.l);gl.vertexAttribPointer(this.A.l,1,gl.FLOAT,false,24,8);
     gl.enableVertexAttribArray(this.A.n);gl.vertexAttribPointer(this.A.n,3,gl.FLOAT,false,24,12);
     for(let k=0;k<3;k++){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,this.T[k])}gl.uniform1i(this.U.tb,0);gl.uniform1i(this.U.to,1);gl.uniform1i(this.U.tw,2);
-    const dt=this.detail();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,dt||this.T[0]);gl.uniform1i(this.U.td,3);gl.uniform1f(this.U.dk,dt?.62*Math.min(1,Math.max(0,(pc-9)/22)):0);   /* fades out when zoomed far out */
+    const dt=this.detail();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,dt||this.T[0]);gl.uniform1i(this.U.td,3);gl.uniform1f(this.U.hd,this.hd||0);gl.uniform1f(this.U.dk,dt?.62*Math.min(1,Math.max(0,(pc-9)/22)):0);   /* fades out when zoomed far out */
     gl.activeTexture(gl.TEXTURE4);const sn=typeof Snow!=='undefined'&&(typeof Lens==='undefined'||!Lens.on)?Snow.tex(gl):null;if(!sn)gl.bindTexture(gl.TEXTURE_2D,this.T[0]);gl.uniform1i(this.U.ts,4);gl.uniform1f(this.U.sz,sn?W.N:0);
     const wr=this.wr||[0,0,1,1];gl.uniform4f(this.U.wrg,wr[0],wr[1],wr[2],wr[3]);
     const C=ISO_C,uc=(cam.x-cam.y)/K*C,vc=(cam.x+cam.y)/K*C/2-(cam.l||0);

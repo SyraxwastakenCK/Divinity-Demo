@@ -276,6 +276,10 @@ Kendi başına 781 yıl yürümüş bir dünyada arandı; hiçbir şey kurulmad�
 - **Eski kayıtlar** (71 yıllık, 180 yıllık ve bir başka eski dünya) açıldı, bir yıl yaşadı, hiçbir olay iki kez yazılmadı.
 - **Kaydet, aç, karşılaştır:** 961 yıllık dünyada tarih, kişiler, hanedanlar ve bağlar aynı kaldı.
 
+### Zemin boyamaları
+
+Kum, çimen, kar, buz ve volkan zeminlerinin boyamaları dört kat netleştirildi, çıplak kayaya kendi boyaması verildi (`tools/ground`, `dist/assets_30.js`). Çizim süresi değişmedi; zemin boyamaları bellekte 8 yerine 24 MB tutuyor. Sınama: `tests/groundtex.js` (6 soru).
+
 ## 9. Bilinen sınırlar
 
 - **Gerçek iPhone'da denenmedi.** En önemli belirsizlik budur.

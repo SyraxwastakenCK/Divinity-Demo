@@ -393,7 +393,7 @@ if(me){var f=me.previousElementSibling;if(f&&/^assets_/.test(f.getAttribute('src
 /* The files of pictures and sounds are read as bytes, never as scripts: a script's text stays with the browser for as long as the page lives (190 MB of it, too much for a phone).
    dvRead(n) gives {narr:…, a:{name: Blob}} or the pictures {name: Blob}. Where a page may not fetch its own files (opened from a folder) they are read as scripts, as before.
    The game itself waits as plain text below until the pictures are there. */
-window.dvFiles=[1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,19,28,29];
+window.dvFiles=[1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,19,28,29,30];
 /* the recordings are mp3 files, one after another in one file; where each begins stands in the small file beside it (tools/pack_sounds.py) */
 window.dvPack=[10,11,18,23,26];
 /* a file that did not come is asked for again (a weak line): one failure used to turn the whole visit to the old way, which holds much more */

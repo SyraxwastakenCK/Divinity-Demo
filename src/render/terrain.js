@@ -15,28 +15,55 @@ let TEXM=.5,TEXS=0,TEXDU=0,TEXHA=0,TR=0,TG=0,TB=0;
 const GroundTex={ready:false,T:{},
   NAMES:['sand_smooth','sand_ripples','sand_pebbles','sand_rocky','sand_cracked','grass_lush','grass_flowers','grass_patchy','grass_forest','grass_dry','grass_rocky',
     'snow_powder','snow_drifts','ice','snow_mud','snow_tundra','snow_tracks','basalt','ash','scoria','sulphur','obsidian','lava_lake','lava_bubbles','lava_river','lava_crust','lava_cooling','lava_shore','lava_plates','lava_glow'],
-  async load(){try{const img=async src=>Lean.real(await Lean.img(src));
-      await Promise.all(this.NAMES.map(async n=>{const im=await img(asset('tx_g_'+n,'assets/terrain/g_'+n+'.png')),c=el('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(im,0,0,256,256);if(LEAN)im.close?im.close():im.src!==undefined&&(im.onload=null,im.src='');
-        const M=[{s:256,d:g.getImageData(0,0,256,256).data}];while(M[M.length-1].s>8){const a=M[M.length-1],s2=a.s>>1,d=new Uint8ClampedArray(s2*s2*4);
-          for(let y=0;y<s2;y++)for(let x=0;x<s2;x++)for(let k=0;k<3;k++){const i=((y*2)*a.s+x*2)*4+k;d[(y*s2+x)*4+k]=(a.d[i]+a.d[i+4]+a.d[i+a.s*4]+a.d[i+a.s*4+4])>>2}M.push({s:s2,d})}c.width=c.height=0;
-        this.T[n]=M}));
+  /* the same paintings four times as sharp (tools/ground, dist/assets_30.js): these lie larger on the land and upright on the screen, as they
+     were painted, where the small ones lay turned and squashed with the map. A small one is opened only where its sharp one is missing. */
+  HD:['sand_smooth','sand_ripples','sand_pebbles','sand_rocky','sand_cracked','grass_lush','grass_flowers','grass_patchy','grass_forest','grass_dry','grass_rocky','snow_powder','snow_drifts','ice','snow_mud','snow_tundra','basalt','ash','scoria','rock'],
+  BIG:n=>n==='rock'?1.7:/^(sand|snow)/.test(n)?1.5:n==='ice'?1.7:2.1,
+  async load(){try{const img=async src=>Lean.real(await Lean.img(src)),has=k=>!!(window.TREE_ASSETS&&TREE_ASSETS[k])&&!this.old;
+      const one=async(n,key,S)=>{const im=await img(asset(key,'assets/terrain/g_'+n+'.png')),c=el('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,S,S);if(LEAN)im.close?im.close():im.src!==undefined&&(im.onload=null,im.src='');
+        const P=g.getImageData(0,0,S,S).data,D=new Uint8Array(S*S*3);for(let i=0,j=0;i<P.length;i+=4){D[j++]=P[i];D[j++]=P[i+1];D[j++]=P[i+2]}c.width=c.height=0;
+        const M=[{s:S,d:D}];while(M[M.length-1].s>8){const a=M[M.length-1],s2=a.s>>1,d=new Uint8Array(s2*s2*3),w=a.s*3;
+          for(let y=0,o=0;y<s2;y++)for(let x=0;x<s2;x++)for(let k=0;k<3;k++){const i=y*2*w+x*6+k;d[o++]=(a.d[i]+a.d[i+3]+a.d[i+w]+a.d[i+w+3]+2)>>2}M.push({s:s2,d})}
+        const t=M[M.length-1].d;let l=0;for(let i=0;i<t.length;i+=3)l+=t[i]*.3+t[i+1]*.59+t[i+2]*.11;M.hd=S>256?this.BIG(n):0;M.soft=/^(snow_[pd]|ice|sand_s)/.test(n);M.l=l/(t.length/3);this.T[n]=M};
+      const L=this.NAMES.filter(n=>!this.HD.includes(n)||!has('tx_h_'+n)).map(n=>[n,'tx_g_'+n,256]).concat(this.HD.filter(n=>has('tx_h_'+n)).map(n=>[n,'tx_h_'+n,512]));
+      await Promise.all([0,1,2,3].map(async()=>{while(L.length)await one(...L.shift())}));this.LV.clear();this.LH.clear();
       this.ready=true;if(W&&W.L){refresh();cache.clear();cpx=0;if(typeof Ground!=='undefined')Ground.dirty1=Ground.force1=true}}
     catch(e){console.warn('ground textures not loaded: procedural ground',e);this.ready=false}},
   /* colour of texture n at map point (gx,gy), one repeat every rep cells (into TR,TG,TB) */
   /* (hot: several calls per terrain pixel) the mip level per repeat is cached for the current texel density, the
      cross-fade weight is shared by every texture sampled at the same point, and the textures (powers of two) wrap by mask */
-  LV:new Map(),LVD:0,wx:NaN,wy:NaN,ww:0,
+  LV:new Map(),LH:new Map(),LVD:0,wx:NaN,wy:NaN,ww:0,wh:0,uu:0,vv:0,ex:0,sl:0,
   s(n,gx,gy,rep){const M=this.T[n];if(!M){TR=TG=TB=128;return}
-    if(this.LVD!==TEXD){this.LVD=TEXD;this.LV.clear()}let lv=this.LV.get(rep);if(lv===undefined){lv=Math.max(0,Math.min(M.length-1,Math.round(Math.log2(256/(rep*TEXD)+1e-6))));this.LV.set(rep,lv)}
-    const m=M[Math.min(lv,M.length-1)],S=m.s,S1=S-1,d=m.d;
-    if(gx!==this.wx||gy!==this.wy){this.wx=gx;this.wy=gy;this.ww=sm(cl((vn(gx*.42+5,gy*.42+9)-.3)/.4))}const w=this.ww;
+    if(this.LVD!==TEXD){this.LVD=TEXD;this.LV.clear();this.LH.clear()}
+    if(gx!==this.wx||gy!==this.wy){this.wx=gx;this.wy=gy;const q=vn(gx*.42+5,gy*.42+9);this.ww=sm(cl((q-.3)/.4));this.wh=sm(cl((vn(gx*.21+5,gy*.21+9)*.8+q*.2-.47)/.06));this.uu=(gx-gy)*.70711;this.vv=(gx+gy)*.35355;this.ex=this.sl=0;if(Relief.CL&&Relief.N===W.N&&TEXD>7)this.hill(gx,gy)}
+    if(M.hd){this.at(M,this.uu,this.vv,rep);return}
+    let lv=this.LV.get(rep);if(lv===undefined){lv=Math.max(0,Math.min(M.length-1,Math.round(Math.log2(256/(rep*TEXD)+1e-6))));this.LV.set(rep,lv)}
+    const m=M[Math.min(lv,M.length-1)],S=m.s,S1=S-1,d=m.d,w=this.ww;
     const u1=gx/rep,v1=gy/rep,u2=(gx*.8-gy*.6)/rep*1.13+.37,v2=(gx*.6+gy*.8)/rep*1.13+.71,
-      i1=((((v1*S)|0)&S1)*S+(((u1*S)|0)&S1))*4,i2=((((v2*S)|0)&S1)*S+(((u2*S)|0)&S1))*4;
+      i1=((((v1*S)|0)&S1)*S+(((u1*S)|0)&S1))*3,i2=((((v2*S)|0)&S1)*S+(((u2*S)|0)&S1))*3;
     TR=d[i1]+(d[i2]-d[i1])*w;TG=d[i1+1]+(d[i2+1]-d[i1+1])*w;TB=d[i1+2]+(d[i2+2]-d[i1+2])*w},
+  /* on a hillside the painting follows the screen, not the map: it is not drawn out down the slope. ex: how much coarser it must be read there */
+  hill(x,y){const N=W.N,M=N+1,CL=Relief.CL,xi=x<0?0:x>=N?N-1:x|0,yi=y<0?0:y>=N?N-1:y|0,u=x-xi,v=y-yi,i=yi*M+xi,a=CL[i],b=CL[i+1],c=CL[i+M],d=CL[i+M+1],p=(b-a)*(1-v)+(d-c)*v,q=(c-a)*(1-u)+(d-b)*u;
+    this.sl=cl(Math.hypot(p,q)*1.617-.35);this.vv-=a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;const e=Math.max(Math.abs(.354-p),Math.abs(.354-q));this.ex=e>1?Math.min(4,Math.round(Math.log2(e/.707))):0},
+  /* a sharp painting at a point of the screen plane (u across, v down, in cells): whole regions take one of two pieces of it, so no repeat is seen and
+     nothing is washed out by lying over itself; between two points of the painting the colour is run smoothly when it is seen from very near */
+  at(M,u,v,rep,one){rep*=M.hd;let lv=this.LH.get(rep);if(lv===undefined){lv=Math.max(0,Math.min(M.length-1,Math.round(Math.log2(362/(rep*TEXD)+1e-6))));this.LH.set(rep,lv)}
+    lv=Math.min(M.length-1,lv+this.ex);const m=M[lv],S=m.s,S1=S-1,d=m.d,w=one?0:this.wh,k=S/rep;
+    if(w<1){this.px(d,S,S1,u*k,v*k,lv);if(w<=0)return}
+    const r=TR,g=TG,b=TB;this.px(d,S,S1,u*k*.91+S*.43,v*k*.91+S*.29,lv);if(w<1){TR=r+(TR-r)*w;TG=g+(TG-g)*w;TB=b+(TB-b)*w}},
+  px(d,S,S1,x,y,lv){if(lv){const i=((Math.floor(y)&S1)*S+(Math.floor(x)&S1))*3;TR=d[i];TG=d[i+1];TB=d[i+2];return}
+    const xa=Math.floor(x),ya=Math.floor(y),fx=x-xa,fy=y-ya,a=(ya&S1)*S,b=((ya+1)&S1)*S,p=xa&S1,q=(xa+1)&S1,i=(a+p)*3,j=(a+q)*3,k=(b+p)*3,l=(b+q)*3,A=(1-fx)*(1-fy),B=fx*(1-fy),C=(1-fx)*fy,D=fx*fy;
+    TR=d[i]*A+d[j]*B+d[k]*C+d[l]*D;TG=d[i+1]*A+d[j+1]*B+d[k+1]*C+d[l+1]*D;TB=d[i+2]*A+d[j+2]*B+d[k+2]*C+d[l+2]*D},
   /* rock: the brightness of the basalt painting (its cracks and facets) as a factor around 1, for any rock colour */
+  /* bare rock in its own paint, turned to the colour (r,g,b) of the place; on a steep face the shader lays the painting itself (relief.js, same point, same size), as sharp as the screen: here only its colour */
+  crag(gx,gy,rep,r,g,b){const M=this.T.rock;if(!M)return false;if(this.LVD!==TEXD){this.LVD=TEXD;this.LV.clear();this.LH.clear()}if(gx!==this.wx||gy!==this.wy)this.s('rock',gx,gy,rep);
+    this.at(M,this.uu,this.vv,rep,1);const w=1-this.sl,l=1+((TR*.3+TG*.59+TB*.11)/M.l-1)*w;CR=mx(r*l,TR*r/144,.5*w);CG=mx(g*l,TG*g/135,.5*w);CB=mx(b*l,TB*b/121,.5*w);
+    if(!this.sl&&TEXD>7){const t=sm(cl((vn(gx*.33+61,gy*.33+23)-.42)/.16));if(t>0){const q=r,u=g,v=b,a=CR,c=CG,e=CB;this.s('sand_rocky',gx,gy,2.2);const k=(TR*.3+TG*.59+TB*.11)/this.T.sand_rocky.l;CR=mx(a,q*k,t);CG=mx(c,u*k,t);CB=mx(e,v*k,t)}}   /* between the slabs of level rock lies scree */
+    return true},
   rock(u,v,rep,base){this.s('basalt',u,v,rep);const L=(TR*.3+TG*.59+TB*.11)/255;return base*(.62+L*1.25)},
   /* cross-fade: the current colour (CR..) towards texture n by t */
-  mix(n,gx,gy,rep,t){if(t<=0)return;this.s(n,gx,gy,rep);if(t>=1){CR=TR;CG=TG;CB=TB}else{CR+=(TR-CR)*t;CG+=(TG-CG)*t;CB+=(TB-CB)*t}},
+  mix(n,gx,gy,rep,t){if(t<=0)return;this.s(n,gx,gy,rep);if(t<1&&TEXD>7){const M=this.T[n];   /* the light parts of the new painting (blades, stones, crusts) come through first: an edge that is drawn, not a haze of two pictures */
+      if(M&&M.hd){const l=(TR*.3+TG*.59+TB*.11-M.l)/70,f=cl((TEXD-7)/9);t=mx(t,sm(cl((t-.5+l*.5)*2.4+.5)),f*(M.soft?.3:.85))}}if(t>=1){CR=TR;CG=TG;CB=TB}else{CR+=(TR-CR)*t;CG+=(TG-CG)*t;CB+=(TB-CB)*t}},
   /* the ground of biome b (false: not painted from textures) */
   paint(b,gx,gy,n1,n2,q){const big=vn(gx*.11+71,gy*.11+13),mid=vn(gx*.5+3,gy*.5+17);
     if(b===9){/* steppe: feather grass, silvery green to straw, bare earth between the tufts */this.mix('grass_patchy',gx,gy,1.8,1);this.mix('grass_dry',gx,gy,1.7,.35+.6*sm(cl((.42-TEXM+(big-.5)*.24)/.12)));this.mix('grass_lush',gx,gy,1.7,sm(cl((mid-.62)/.2))*.4);this.mix('grass_rocky',gx,gy,1.7,sm(cl((TEXS-.03)/.03))*.8);CR=CR*1.03+6;CG=CG*1.02+4;CB=CB*.98+6}
@@ -49,7 +76,7 @@ const GroundTex={ready:false,T:{},
     else if(b===3){this.mix('grass_forest',gx,gy,1.6,1);this.mix('grass_lush',gx,gy,1.6,sm(cl((mid-.6)/.2))*.5)}
     else if(b===1){this.mix('sand_smooth',gx,gy,2.4,1);this.mix('sand_pebbles',gx,gy,2,sm(cl((mid-.45)/.2)))}
     else if(b===4){/* three deserts: wind-rippled dunes (erg), gravel and rock pavement (hamada), and the sandy scrub between them */
-      this.mix('sand_smooth',gx,gy,2.6,1);this.mix('sand_ripples',gx,gy,2.6,sm(cl((big-.35)/.3))*.6+sm(cl(TEXDU/.3))*.4);
+      this.mix('sand_smooth',gx,gy,2.6,1);this.mix('sand_ripples',gx,gy,2.6,Math.min(1,sm(cl((big-.32)/.25))*.8+sm(cl(TEXDU/.3))*.6));
       this.mix('sand_pebbles',gx,gy,2.2,sm(cl((mid-.5)/.2))*.5*(1-sm(cl(TEXDU/.25))));
       this.mix('sand_cracked',gx,gy,2.2,sm(cl((.2-TEXM)/.08))*sm(cl((mid-.4)/.2))*(1-sm(cl(TEXDU/.2))));
       this.mix('sand_rocky',gx,gy,2,Math.max(sm(cl((TEXHA-.3)/.5))*(.65+.35*sm(cl((n2-.4)/.3))),sm(cl((n2-.8)/.1))*.6));
@@ -137,7 +164,7 @@ function tex(b,gx,gy,n1,n2,n3,h){let r,g,u,v=n1*.6+n2*.4,q=n3-.5;
  else if(b===4){const rp=Math.sin((gx*3+gy*1.6)*5+n1*12)*.5+.5,rk=n2>.72&&n1>.5,t=rp*.7+v*.3;r=rk?136+q*40:mx(224,244,t);g=rk?110+q*34:mx(176,210,t);u=rk?86+q*30:mx(100,144,t)}
  else if(b===5){/* tundra: snow lying in patches over moss and frozen grass */const t=sm(cl((n1-.38+(n2-.5)*.25)/.24));snowTex(gx,gy,n1,n2,n3,.1);const sr=CR,sg=CG,sb=CB,c=vn(gx*.7+11,gy*.7);
   const mr=mx(mx(104,150,n2),mx(128,104,n2),c)+q*16,mg=mx(mx(118,146,n2),mx(116,92,n2),c)+q*14,mb=mx(mx(84,104,n2),mx(96,78,n2),c)+q*10;   /* moss green to heather brown */r=mx(mr,sr,t);g=mx(mg,sg,t);u=mx(mb,sb,t)}
- else if(b===6){if(GroundTex.ready){const k=GroundTex.rock(gx,gy,1.9,.95+(n1-.5)*.2);r=128*k;g=118*k;u=106*k}else{const t=(Math.sin(h*260+n1*8)*.5+.5)*.6+n2*.4;r=mx(88,166,t)+q*20;g=mx(82,152,t)+q*18;u=mx(80,138,t)+q*16;if(Math.abs(n2-.5)<.03){r*=.5;g*=.5;u*=.55}}}   /* bare mountain rock */
+ else if(b===6){if(GroundTex.ready&&GroundTex.crag(gx,gy,2.5,128+n2*14,119+n2*13,107+n2*12)){r=CR;g=CG;u=CB}else if(GroundTex.ready){const k=GroundTex.rock(gx,gy,1.9,.95+(n1-.5)*.2);r=128*k;g=118*k;u=106*k}else{const t=(Math.sin(h*260+n1*8)*.5+.5)*.6+n2*.4;r=mx(88,166,t)+q*20;g=mx(82,152,t)+q*18;u=mx(80,138,t)+q*16;if(Math.abs(n2-.5)<.03){r*=.5;g*=.5;u*=.55}}}   /* bare mountain rock */
  else if(b===7){r=mx(34,76,v)+q*18;g=mx(28,64,v)+q*16;u=mx(32,66,v)+q*16}
  else if(b===8){snowTex(gx,gy,n1,n2,n3,0);r=CR;g=CG;u=CB}
  else{const rp=Math.sin((gx*5+gy*2.5)*6+n1*9)*5;r=mx(214,238,v)+q*14-rp;g=mx(186,214,v)+q*14-rp;u=mx(126,160,v)+q*12-rp}
@@ -177,7 +204,8 @@ function paintLand(img,stride,ox,oy,x0,y0,wc,hc,D,wat){TEXD=D;
     const SL=slopes(),sl=SL[II[0]]*WW[0]+SL[II[1]]*WW[1]+SL[II[2]]*WW[2]+SL[II[3]]*WW[3],t=sm(cl((sl-.075+(n1-.5)*.02+(n2-.5)*.01)/.035));   /* only truly steep ground is bare rock */
     if(t>0){const st=Math.sin(h*620+n1*5+(n3-.5)*1.5)*.5+.5,sn=b1===8||b1===5&&n1>.5,k=(.8+.22*st)*(.9+.2*n2)*(1+sh*.9);
       let cr=sn?226*k:(132+(n3-.5)*22)*k,cg=sn?232*k:(120+(n3-.5)*18)*k,cb=sn?240*k:(106+(n3-.5)*14)*k;
-      if(GroundTex.ready){const rk=GroundTex.rock((gx-gy)*.71,h*58+(gx+gy)*.18,1.7,1)*(1+sh*.6);   /* real rock grain, laid upright on the cliff so it is not stretched */
+      if(GroundTex.ready&&GroundTex.crag(gx,gy,2.5,sn?222:132,sn?230:121,sn?240:108)){const q=(.94+.1*st)*(1+sh*.6);if(sn){cr=mx(226,CR,.5)*q;cg=mx(232,CG,.5)*q;cb=mx(240,CB,.5)*q}else{cr=CR*q;cg=CG*q;cb=CB*q}CR=r;CG=g;CB=b}
+      else if(GroundTex.ready){const rk=GroundTex.rock((gx-gy)*.71,h*58+(gx+gy)*.18,1.7,1)*(1+sh*.6);   /* real rock grain, laid upright on the cliff so it is not stretched */
         if(sn){const w=.75+.25*rk;cr=226*w;cg=232*w;cb=240*w}else{cr=(128+(n3-.5)*16)*rk*(.9+.2*st);cg=(118+(n3-.5)*12)*rk*(.9+.2*st);cb=(106+(n3-.5)*10)*rk*(.9+.2*st)}}
       if(st<.05){cr*=.8;cg*=.8;cb*=.83}                                                   // faint ledge lines between the rock layers
       r=mx(r,cr,t*.88);g=mx(g,cg,t*.88);b=mx(b,cb,t*.88)}}}
