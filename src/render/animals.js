@@ -4,7 +4,9 @@
    Poses: stand (idle, gentle breathing), walk (15-frame cycle from the walk GIF, faster when running), eat (grazing,
    eating, drinking, fishing), sleep (sleeping, resting, hibernating) and death (the sleeping pose, desaturated, fading).
    Sprites face left; they are mirrored when walking right. Every pose comes from a mip chain, so nothing is stretched. */
-const ANIMAL_SCALE=1.0,NEST_SCALE=1.05;   // NEST_SCALE: the plain nest's width in cell heights           // drawn size relative to the species height in src/content/animals.js
+/* How tall the animals are drawn beside people (HUMAN.h, .78 cells for about 1.7 m) and doors: sp.h in the content is the measure the simulation reckons with and stays as it is */
+const BEAST_K={horse_saddled:.94,horse_spotted:.94,bison:.84,cow:.76,camel:.77,deer:.78,sheep:.72,goat:.68,pig:.76,wolf:.74,arctic_wolf:.74,brown_bear:.82,black_bear:.76,lion:.7,boar:.78,dog:.74,rabbit:.72,hare:.72,squirrel:.74,eagle:.8,vulture:.8},beastH=sp=>sp.h*(BEAST_K[sp.id]||.76);
+const ANIMAL_SCALE=1.0,NEST_SCALE=.84;   // NEST_SCALE: the plain nest's width in cell heights           // drawn size relative to the species height in src/content/animals.js
 const HOP={rabbit:1,hare:1,squirrel:1},WADDLE={hedgehog:1};   // movement styles drawn on top of the sprite poses
 const asset=(key,src)=>(window.TREE_ASSETS&&TREE_ASSETS[key])||src;
 const Animals={
@@ -68,7 +70,7 @@ const Animals={
     else if(c!==want)S.seq=want;
     return S},
   drawAnim(g,a,pc,A,S,sc){if(A.frames)return this.drawBeast(g,a,pc,A,S,sc);
-    const sp=a.sp,corpse=a.ani===2,H=sp.h*(A.hm||1)*sc*pc*ANIMAL_SCALE;if(H<2.5)return;const flip=a.face>0?1:-1;   /* these sprites face right */
+    const sp=a.sp,corpse=a.ani===2,H=beastH(sp)*(A.hm||1)*sc*pc*ANIMAL_SCALE;if(H<2.5)return;const flip=a.face>0?1:-1;   /* these sprites face right */
     let L,fx=0,fw,ax,ay,al=1;
     if(corpse&&A.carcass.length){const f=a.m0?a.meat/a.m0:0,st=f>.7&&a.t<DAY*.8?0:f>.15?1:f>0?2:3,C=A.carcass[Math.min(st,A.carcass.length-1)];   /* by the meat left on it */
       L=S['c_'+C.id];ax=C.ax;ay=C.ay;al=a.bt!=null&&a.t-a.bt>DAY*2?Math.max(0,1-(a.t-a.bt-DAY*2)/DAY):1}   /* fresh, torn open, a skeleton, bleached bones */
@@ -109,7 +111,7 @@ const Animals={
     if(a.ani===3){this.drawNest(g,a,pc);return}
     if(a.sp&&a.sp.fly&&a.ani!==2&&(a.state==='nest'||a.nestId)&&typeof Birds!=='undefined'){const n=Birds.myNest(a)||Birds.nest(a),B=n&&this.nestBox(n,pc);   /* sitting in the nest: up in its cup */
       if(B&&Math.hypot(n.x-a.x,n.y-a.y)<.9){const s0=a.sy,x0=a.sx;this.screen(n);a.sx=n.sx+B.cx;a.sy=n.sy+B.cy+B.h*.08;a.dk=n.dk+.1;a._air=1;this.drawOne(g,a,pc);a._air=0;a.sx=x0;a.sy=s0;return}}
-    if(a.alt>.02&&a.ani!==2){const s0=a.sy,w=a.sp.h*pc*ANIMAL_SCALE*1.5,f=1/(1+a.alt*.35);   /* a bird in the air: its shadow on the ground below, the bird lifted */
+    if(a.alt>.02&&a.ani!==2){const s0=a.sy,w=beastH(a.sp)*pc*ANIMAL_SCALE*1.5,f=1/(1+a.alt*.35);   /* a bird in the air: its shadow on the ground below, the bird lifted */
       g.setTransform(1,0,0,1,0,0);const[sw,sh2,ox]=Light.shadowBox(w*f,0);g.globalAlpha=Light.alpha*.75*f;g.drawImage(TreeSprites.shadow,a.sx-sw/2+ox,s0-sh2*.3,sw,sh2*.5);g.globalAlpha=1;
       a.sy=s0-a.alt*pc*ANIMAL_SCALE;a._air=1;this.drawOne(g,a,pc);a.sy=s0;a._air=0;return}
     this.drawOne(g,a,pc)},
@@ -130,7 +132,7 @@ const Animals={
     const sc=sid!==sp.id?.75+.35*Math.min(1,a.age/sp.mature):(juv?Eco.growth(a):1)*Math.sqrt(a.g.size);
     if(!corpse&&Smooth.sprite(g,a,pc,sid,sc))return;   /* drawn frame by frame (smooth.js) */
     const pose=this.pose(a),R=pose==='walk'?D.walkR:pose==='dead'?D.sleepR:D[pose+'R'];
-    const H=sp.h*(sid!==sp.id?D.ph/ANIMAL_SPRITES[sp.id].ph:1)*sc*pc*ANIMAL_SCALE*R;if(H<2.5)return;
+    const H=beastH(sp)*(sid!==sp.id?D.ph/ANIMAL_SPRITES[sp.id].ph:1)*sc*pc*ANIMAL_SCALE*R;if(H<2.5)return;
     let sx=a.sx,sy=a.sy,lift=0,rot=0;const flip=a.face>0?-1:1;let im,fx=0,fw,ax,ay;
     if(pose==='walk'){const L=S.walkM,n=D.walk[4];let l=L.length-1;while(l>0&&L[l].height<H)l--;im=L[l];fw=im.width/n;fx=(Math.floor(a.anim)%n)*fw;ax=D.walk[0];ay=D.walk[1]}
     else{const L=pose==='eat'&&a.state==='drink'&&S.drinkM?S.drinkM:S[(pose==='dead'?'dead':pose)+'M'];let l=L.length-1;while(l>0&&L[l].height<H)l--;im=L[l];fw=im.width;const an=D[pose==='dead'?'sleep':pose];ax=an[0];ay=an[1]}

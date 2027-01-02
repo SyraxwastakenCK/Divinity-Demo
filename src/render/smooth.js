@@ -41,10 +41,10 @@ const Smooth={
     S.f=i;S.u=k;S.vt=vt;g.globalAlpha=al;return true},
   /* ---------- the sixteen animals that had one drawing ---------- */
   want(a){const p=Animals.pose(a),st=a.state;if(p==='walk'||a.vm&&WADDLE[a.spId])return a.run2?'run':'walk';if(p==='eat')return st==='drink'?'drink':'eat';if(p==='sleep')return'sleep';return'idle'},
-  sprite(g,a,pc,sid,sc){const sp=a.sp;if(a.ani===2||!this.A[sid+'_walk'])return false;    let q=this.want(a);if(!this.A[sid+'_'+q])q=q==='run'?'walk':q==='drink'?'eat':'idle';const key=sid+'_'+q,A=this.A[key],D=ANIMAL_SPRITES[sid],h=sp.h*(sid!==sp.id&&ANIMAL_SPRITES[sp.id]?D.ph/ANIMAL_SPRITES[sp.id].ph:1)*sc,H=h*pc*ANIMAL_SCALE;if(H<2.5)return true;
+  sprite(g,a,pc,sid,sc){const sp=a.sp;if(a.ani===2||!this.A[sid+'_walk'])return false;    let q=this.want(a);if(!this.A[sid+'_'+q])q=q==='run'?'walk':q==='drink'?'eat':'idle';const key=sid+'_'+q,A=this.A[key],D=ANIMAL_SPRITES[sid],h=beastH(sp)*(sid!==sp.id&&ANIMAL_SPRITES[sp.id]?D.ph/ANIMAL_SPRITES[sp.id].ph:1)*sc,H=h*pc*ANIMAL_SCALE;if(H<2.5)return true;
     const S=this.state(a);if(!this.need(key)){if(!(S.k&&vt-S.vt<.6&&this.A[S.k]&&this.need(S.k)))return false;   /* the first moment of a movement not seen yet: it holds the last one */
       return this.lay(g,a,S.k,S.f,H/this.A[S.k].px,H,pc)}
-    const juv=Eco.juv(a);let f;if(A.st){const slow=a.wade?.8:1;f=this.step(a,A.st*h*slow,a.run2?3.1:2.2)*A.n}else{this.step(a,0);f=(vt*A.fps*(juv?1.2:1)+(a.ph||0)*7)%A.n}
+    const juv=Eco.juv(a);let f;if(A.st){const slow=a.wade?.8:1;f=this.step(a,A.st*h*slow,a.run2?3.3:2.5)*A.n}else{this.step(a,0);f=(vt*A.fps*(juv?1.2:1)+(a.ph||0)*7)%A.n}
     if(q==='walk'&&this.A[sid+'_run'])this.need(sid+'_run');if(q==='idle')this.need(sid+'_walk');
     return this.lay(g,a,key,f,H/A.px,H,pc,!a.run2)},
   lay(g,a,key,f,k,H,pc,blend){const A=this.A[key],w=A.w*k,flip=a.face>0?-1:1,juv=Eco.juv(a);let sx=a.sx,sy=a.sy,lift=0,rot=0;
@@ -110,7 +110,7 @@ const SoftPeople={
     this.A[key]={n,c,w,h,ax:pad+D.ax*D.w*s,ay:y0+D.ay*H,px:H,st:q==='walk'?.115*2/.6*1.02:.17*2/.42*1.02};return Sheets.S[key]={u:rt,L:[cv2,a2,small(4)]}},
   /* one person: true when drawn here. sx,sy the ground point; H the height on the screen */
   draw(g,p,H,flip,sx,sy,wade){const mv=p.moving&&!(p.lunge>0),q=mv?(p.run?'run':'walk'):'idle',key=this.key(p.spr,q);if(!this.sheet(key))return false;const A=this.A[key],S=Smooth.state(p);let f;
-    if(mv){f=Smooth.step(p,A.st*HUMAN.h*PeopleArt.scale(p),p.run?2.9:2)*A.n}else{Smooth.step(p,0);f=(vt*3.2+(p.ph||0)*5)%A.n}
+    if(mv){f=Smooth.step(p,A.st*HUMAN.h*1.1*PeopleArt.scale(p),p.run?3.3:2.4)*A.n}else{Smooth.step(p,0);f=(vt*3.2+(p.ph||0)*5)%A.n}
     g.setTransform(flip,0,0,1,sx,sy);const ok=Smooth.put(g,p,key,f,H/A.px,{blend:!p.run,loop:1,cut:wade*H,d:.2});g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;return ok}
 };
 

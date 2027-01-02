@@ -55,7 +55,7 @@ const DesertFolk={
     else{if(Z.s!==s){Z.s=s;Z.q='idle'===w||!A.idle?w:Z.q==='walk'?'walk':'idle';if(!A[Z.q])Z.q=w;Z.t=vt;Z.pt=-9}this.step(Z,w,A);if(!Sheets.has(this.key(s,Z.q))){Sheets.need(this.key(s,Z.q));Z.q=w;Z.r=0;Z.t=vt;Z.pt=-9}}
     const S=Z.s,B=this.A[S],q=Z.q,Q=B[q],L=DesertLook.of(p,s0),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(p)*L.h,H=(L.H||200)*k,X=p.sx,Y=p.sy,dt=Math.min(.1,Math.max(0,vt-Z.lt));Z.lt=vt;if(H<4)return false;Sheets.need(this.key(S,q));
     if(p.trade&&p.trade.beast)PeopleArt.packBeast(g,p,pc,H);
-    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(q==='run'?2.9:2.1),m/(Q.go*this.U*PeopleArt.scale(p)*L.h)))%1;Z.x=p.x;Z.y=p.y}
+    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(q==='run'?3.3:2.45),m/(Q.go*1.1*this.U*PeopleArt.scale(p)*L.h)))%1;Z.x=p.x;Z.y=p.y}
     const face=p.face>0?-1:1;Z.fl+=Math.max(-dt*9,Math.min(dt*9,face-Z.fl));const fx=(Z.fl<0?-1:1)*(.34+.66*Math.abs(Z.fl)),f=Z.f=this.frame(Z,Q,p),low=/^(sleep|sit|eat|fed|drink)/.test(q),hit=p.hit>0?Math.sin(vt*70)*H*.012*p.hit/.35:0;
     g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;
     if(!p.wade){const[sw,sh,ox]=Light.shadowBox((low?S[1]==='n'?.72:.6:S==='dnw'||S==='dpe'?.46:.4)*H,0);g.globalAlpha=Light.alpha*.9;g.drawImage(TreeSprites.shadow,X-sw/2+ox,Y-sh*.3,sw,sh*.5);g.globalAlpha=1}

@@ -15,7 +15,7 @@ const aAn=s=>(/^[aeiou]/i.test(s)?'an ':'a ')+s;
    and old age kill people. Couples form, children are born and grow up; tribes split when they grow too big, and the
    daughter tribe speaks a dialect of its mother tongue. Every event in a tribe's history comes from these outcomes.
    Scale: logic runs in fixed 0.25 s steps (like the ecosystem); people far from the camera think less often. */
-const HUMAN={id:'human',name:'Human',h:1.12,mass:3.2,mature:1,reach:2,ford:1,climber:0,vision:8};   // also the 'species' used for terrain checks (Eco.walkable)
+const HUMAN={id:'human',name:'Human',h:.78,mass:3.2,mature:1,reach:2,ford:1,climber:0,vision:8};   // also the 'species' used for terrain checks (Eco.walkable)
 const HUMAN_SRC={sp:{name:'Human hunter'}};
 const PREY={deer:1,boar:.75,rabbit:.45,hare:.45,bison:.9,goat:.6,sheep:.6,squirrel:.1,camel:.8};   // what tribes hunt, and how much they want it
 const FOLK_STATE={warm:'Warming up',idle:'Resting at camp',sleep:'Sleeping',eat:'Eating',drink:'Drinking',seekWater:'Going to drink',gather:'Gathering plants',return:'Carrying food home',

@@ -10,7 +10,7 @@
    Until the pictures are there the old ones are drawn (animals.js, providence.js). */
 const HolyArt={
   A:HOLY_ANIMS,M:new WeakMap(),eyes:[],lit:[],
-  N:{white_stag:'stag',night_wolf:'wolf'},U:{stag:1.95/HOLY_ANIMS.stag.tall,wolf:1.42/HOLY_ANIMS.wolf.tall},
+  N:{white_stag:'stag',night_wolf:'wolf'},U:{stag:1.5/HOLY_ANIMS.stag.tall,wolf:1.08/HOLY_ANIMS.wolf.tall},
   FIRST:{stag:['idle','walk','run'],wolf:['idle','walk','run','lie','sleep']},NIGHT:['crouch','leap','bite','feed','gulp','lick','snarl'],
   of(a){const n=this.N[a.myth]||a.holy&&'stag';return n&&this.FIRST[n].some(q=>Sheets.has(this.key(n,q)))?n:''},
   key(n,q){return'beast_h'+n+'_'+q},

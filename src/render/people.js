@@ -70,7 +70,7 @@ const PeopleArt={
     if(p.fire){this.drawFire(g,p,pc);return}
     if(p.body){this.drawBody(g,p,pc);return}
     const M=this.spr[p.spr],D=CIV_SPRITES[p.spr];if(!M||!D)return;
-    const H=HUMAN.h*this.scale(p)*pc*ANIMAL_SCALE;if(H<2.5)return;
+    const H=HUMAN.h*this.scale(p)*pc*ANIMAL_SCALE;if(H<1.8)return;
     if(p.trade&&p.trade.beast)this.packBeast(g,p,pc,H);   /* the trader's pack animal walks behind (trade.js) */
     let l=M.length-1;while(l>0&&M[l].height<H)l--;const im=M[l],k=H/im.height,w=im.width*k,flip=p.face>0?1:-1;   /* the drawn people face the viewer's left: mirrored when they go or look right (p.face<0) */
     let sx=p.sx,sy=p.sy,lift=0,rot=0,sqY=1;const st=p.state;

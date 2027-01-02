@@ -168,3 +168,135 @@ Somebody in black, paid by the §, for § ⇒ Karalar giymiş biri; parasını �
 Somebody in black, paid by the §, on the way to the § ⇒ Karalar giymiş biri; parasını §1 verdi, §2^e doğru yolda
 §, practising where nobody looks ⇒ §1, kimsenin bakmadığı yerde çalışıyor
 §, by night at § ⇒ §1, geceleyin §2^de
+# the finer craft of the ninja (shadow.js): palaces, ships, caravans
+The § began to burn at its moorings at § in the middle of the night. No lamp had been left aboard. ⇒ § gece yarısı §^de, bağlı olduğu yerde yanmaya başladı. İçinde yanar kandil bırakılmamıştı.
+Water stood in the hold of the § at § in the morning. Somebody had bored through the planks from below. ⇒ Sabah §2^de, § gemisinin ambarında su vardı. Biri kalasları alttan delmişti.
+At § they say it was the § who wanted the § gone. ⇒ §1^de, §3 gemisinin yok olmasını §2 istedi diyorlar.
+When the § was unloaded at §, there was straw in sacks that had been full. ⇒ § gemisi §^de boşaltılırken, dolu bilinen çuvallardan saman çıktı.
+Among the cargo of the § the crew found somebody in black. They went over the side before a hand could be laid on them. ⇒ § gemisinin yükü arasında tayfa karalar giymiş birini buldu. Kimse yakalayamadan kendini suya attı.
+Among the cargo of the § the crew found somebody in black. They did not see land again. ⇒ § gemisinin yükü arasında tayfa karalar giymiş birini buldu. Bir daha kara göremedi.
+One of the carriers of the caravan of the § was caught at night with a hand in the packs. ⇒ § kervanının hamallarından biri gece eli denklerin içindeyken yakalandı.
+The caravan of the § opened its packs in the morning and found straw in them. One of the carriers was gone. ⇒ § kervanı sabah denklerini açtı, içlerinden saman çıktı. Hamallardan biri ortada yoktu.
+In the palace of § the floor sang in the night, and the guards were awake at once. ⇒ §1 sarayında gece döşeme öttü, muhafızlar anında ayaktaydı.
+The seals on the treasure chamber of § were unbroken in the morning, and a great part of the silver was gone. ⇒ Sabah §1 hazine odasının mühürleri sapasağlamdı; gümüşün büyük kısmı ise yoktu.
+§ was found one morning at the foot of the stairs. At § they say it was a fall. ⇒ § bir sabah merdivenin dibinde bulundu. §^de herkes düştüğünü söylüyor.
+A dart no longer than a finger was found at §. Nobody had heard more than a breath. ⇒ §1^de parmak boyunda bir ok bulundu. Bir nefesten başka bir şey duyan olmamıştı.
+In the night something was laid down before the house of the ruler at §. In the morning nobody asked where it came from. ⇒ Gece §1^de hükümdarın evinin önüne bir şey bırakıldı. Sabah nereden geldiğini kimse sormadı.
+Somebody had lain a night under the roof of the ruler of the §. At § they know now how many swords stand there. ⇒ Biri, § hükümdarının çatısı altında bir gece yatmış. §^de artık orada kaç kılıç durduğunu biliyorlar.
+Somebody had lain a night under the roof of the ruler of the §. At § they know now how many swords stand there, and whose name had been spoken. ⇒ Biri, § hükümdarının çatısı altında bir gece yatmış. §^de artık orada kaç kılıç durduğunu, kimin adının konuşulduğunu da biliyorlar.
+In the palace of § they laid a floor that sings under every foot. Nobody will come to § unheard again. ⇒ §1 sarayına her adımda öten bir döşeme döşendi. §2^in yanına artık kimse duyulmadan varamaz.
+struck by a small dart out of the dark ⇒ karanlıktan gelen küçük bir okla vuruldu
+Survived a dart out of the dark ⇒ Karanlıktan gelen bir okla vuruldu, sağ kaldı
+fell down the stairs in the night ⇒ gece merdivenden düştü
+killed aboard the § ⇒ §1 gemisinde öldürüldü
+lost at its moorings ⇒ bağlı olduğu yerde battı
+§ was lost at its moorings ⇒ §1 bağlı olduğu yerde battı
+Hid among the cargo of the § ⇒ § gemisinin yükü arasına saklandı
+Set fire to the § ⇒ § gemisini ateşe verdi
+Bored through the planks of the § ⇒ § gemisinin kalaslarını deldi
+Walked with the caravan of the § as § ⇒ § kervanıyla § kılığında yürüdü
+Filled the packs of a caravan with straw ⇒ Bir kervanın denklerini samanla doldurdu
+Found straw where the goods had been ⇒ Malların yerinde saman buldu
+Carried silver out of the house of a ruler ⇒ Bir hükümdarın evinden gümüş çıkardı
+Lay a night under the roof of the ruler of the § ⇒ § hükümdarının çatısı altında bir gece yattı
+a pedlar ⇒ seyyar satıcı
+a begging monk ⇒ dilenci keşiş
+a seller of tea ⇒ çaycı
+a gardener ⇒ bahçıvan
+a sailor ⇒ gemici
+a fisher ⇒ balıkçı
+a carrier ⇒ hamal
+a pilgrim ⇒ hacı
+still learning ⇒ daha öğreniyor
+a sure foot ⇒ ayağı sağlam
+never seen by anyone who told of it ⇒ gören olmadı, olduysa da anlatamadı
+a name that is only whispered ⇒ yalnız fısıltıyla anılan bir ad
+a blade in the night ⇒ gece bir hançer
+something in the cup ⇒ kadehte bir şey
+a dart out of the dark ⇒ karanlıktan bir ok
+a fall on the stairs ⇒ merdivende bir düşüş
+The craft ⇒ Hüner
+Dressed as ⇒ Kılığı
+The way ⇒ Yolu
+Doubt ⇒ Şüphe
+Carries ⇒ Taşıdığı
+nobody has looked up ⇒ başını kaldıran yok
+somebody has raised their head ⇒ biri başını kaldırdı
+somebody is almost sure ⇒ biri neredeyse emin
+seen ⇒ görüldü
+§ that is not theirs ⇒ kendine ait olmayan §
+on the roofs at § ⇒ §^de damların üstünde
+on the roofs ⇒ damların üstünde
+On the roofs at §. ⇒ §^de damların üstünde.
+On the roofs. ⇒ Damların üstünde.
+flat behind the ridge of a roof at § ⇒ §^de bir damın mahyası ardına sinmiş
+flat behind the ridge of a roof ⇒ bir damın mahyası ardına sinmiş
+Flat behind the ridge of a roof at §. ⇒ §^de bir damın mahyası ardına sinmiş.
+Flat behind the ridge of a roof. ⇒ Bir damın mahyası ardına sinmiş.
+between two roofs at § ⇒ §^de iki dam arasında, boşlukta
+between two roofs ⇒ iki dam arasında, boşlukta
+Between two roofs at §. ⇒ §^de iki dam arasında, boşlukta.
+Between two roofs. ⇒ İki dam arasında, boşlukta.
+Goes over the roofs of the town, for the sake of going. ⇒ Kasabanın damlarında geziyor; gezmiş olmak için.
+in the water, without a ripple ⇒ suda, tek bir kırışık yapmadan
+hidden among the cargo of the § ⇒ § gemisinin yükü arasında saklı
+walks with a caravan as § ⇒ bir kervanla yürüyor, § kılığında
+looks at the house by day, as § ⇒ gündüz gözüyle eve bakıyor, § kılığında
+inside, and not a board has creaked ⇒ içeride; tek bir tahta gıcırdamadı
+paid to open a treasure chamber at § ⇒ §^de bir hazine odası için tutuldu
+paid to listen under a roof at § ⇒ §^de bir çatı altında dinlemek için tutuldu
+paid for a ship at § ⇒ §^de bir gemi için tutuldu
+paid for the cargo of a ship at § ⇒ §^de bir geminin yükü için tutuldu
+paid for the packs of a caravan ⇒ bir kervanın denkleri için tutuldu
+On the roof of a house at §. ⇒ §^de bir evin damında.
+In the water, without a ripple. ⇒ Suda, tek bir kırışık yapmadan.
+Hidden among the cargo of the §. ⇒ § gemisinin yükü arasında saklı.
+Walks with a caravan as §. ⇒ Bir kervanla yürüyor, § kılığında.
+Looks at the house by day, as §. ⇒ Gündüz gözüyle eve bakıyor, § kılığında.
+Inside, and not a board has creaked. ⇒ İçeride; tek bir tahta gıcırdamadı.
+Paid to open a treasure chamber at §. ⇒ §^de bir hazine odası için tutuldu.
+Paid to listen under a roof at §. ⇒ §^de bir çatı altında dinlemek için tutuldu.
+Paid for a ship at §. ⇒ §^de bir gemi için tutuldu.
+Paid for the cargo of a ship at §. ⇒ §^de bir geminin yükü için tutuldu.
+Paid for the packs of a caravan. ⇒ Bir kervanın denkleri için tutuldu.
+Somebody has looked up. Not a breath now. ⇒ Biri başını kaldırdı. Şimdi nefes bile yok.
+§ at §, as § ⇒ §1, §2^de, §3 kılığında
+§, in the water at § ⇒ §1, §2^de suyun içinde
+§, among the cargo of the § ⇒ §1, §2 gemisinin yükü arasında
+§, with a caravan of the §, as § ⇒ §1, bir §2 kervanıyla, §3 kılığında
+A stranger ⇒ Bir yabancı
+There is a stranger in the town today, with a friendly face, and nothing to sell. ⇒ Bugün kasabada bir yabancı var; yüzü güleç, satacak bir şeyi yok.
+The guards have been counted. Twice. ⇒ Muhafızlar sayıldı. İki kere.
+The seal is whole ⇒ Mühür sağlam
+The seal upon the treasure chamber has not been broken. ⇒ Hazine odasının mührü kırılmamış.
+It has been guarding an excellent silence. ⇒ Bütün gece kusursuz bir sessizliği korumuş.
+A floor that sings ⇒ Öten döşeme
+They have laid a floor in the palace that sings under every foot. ⇒ Saraya, her adımda öten bir döşeme döşediler.
+Tonight the ruler will learn how often the servants go down to the kitchen. ⇒ Hükümdar bu gece, hizmetkârların mutfağa ne kadar sık indiğini öğrenecek.
+Not a ripple ⇒ Tek bir kırışık yok
+The harbour is asleep. The ships are rocking one another. ⇒ Liman uykuda. Gemiler birbirini sallıyor.
+One of the waves has hands. ⇒ Dalgalardan birinin elleri var.
+In the harbour ⇒ Limanda
+She had come through every storm the sea could think of. ⇒ Denizin aklına gelen her fırtınadan sağ çıkmıştı.
+What hurt her came on a quiet night, while she was tied to the land. ⇒ Onu yaralayan, sakin bir gecede, karaya bağlıyken geldi.
+One too many ⇒ Bir kişi fazla
+They have counted the cargo, and they have counted the crew. ⇒ Yükü saydılar, tayfayı da saydılar.
+Nobody has counted the breathing. ⇒ Soluk alanları sayan olmadı.
+Among the sacks ⇒ Çuvalların arasında
+A sailor went below to fetch an onion. ⇒ Bir gemici soğan almaya ambara indi.
+He has found somebody in black. ⇒ Karalar giymiş birini buldu.
+Straw ⇒ Saman
+All night long they kept watch for robbers on the road. ⇒ Bütün gece yolda soyguncu gözlediler.
+The robber was helping them to carry. ⇒ Soyguncu, yük taşımalarına yardım ediyordu.
+One more carrier ⇒ Bir hamal daha
+One more pair of hands has joined the caravan. They work hard, and they are very polite. ⇒ Kervana bir çift el daha katıldı. Çalışkan, üstelik pek nazik.
+Only the animals have moved away. ⇒ Yalnız hayvanlar ondan uzak duruyor.
+The stairs ⇒ Merdiven
+Those stairs have been climbed in the dark for years, and they have never hurt anyone. ⇒ O merdiven yıllardır karanlıkta inilip çıkılır, kimseyi incittiği görülmedi.
+Last night, they had help. ⇒ Dün gece yardım eden vardı.
+No louder than a breath ⇒ Bir nefes kadar
+Nobody heard more than a breath. ⇒ Bir nefesten başka bir şey duyan olmadı.
+There was nothing more to hear. It was a breath. ⇒ Duyulacak başka bir şey de yoktu. Bir nefesti zaten.
+What the roof has heard ⇒ Çatının duydukları
+The doors were shut, and the servants were sent away, before a word was spoken. ⇒ Tek söz edilmeden önce kapılar kapatıldı, hizmetkârlar gönderildi.
+The roof has remembered all of it. ⇒ Çatı hepsini aklında tuttu.

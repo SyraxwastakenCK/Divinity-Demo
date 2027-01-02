@@ -52,7 +52,7 @@ const PirateArt={
     if(!Sheets.has(this.key(s,w))){Sheets.need(this.key(s,w));if(!Sheets.has(this.key(s,Z.q)))return false}
     else if(w!==Z.q){const legs=/^(walk|run|drag)$/;Z.pq=Z.q;Z.pf=Z.f||0;Z.pt=vt;Z.pd=legs.test(w)&&legs.test(Z.q)?.1:/sit|sleep/.test(w+Z.q)?.38:.17;Z.q=w;Z.t=vt;Z.at=null}
     const q=Z.q,Q=A[q],L=PirateLook.of(p,s),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(p)*L.h,H=200*k,X=p.sx,Y=p.sy,dt=Math.min(.1,Math.max(0,vt-Z.lt));Z.lt=vt;if(H<4)return false;Sheets.need(this.key(s,q));
-    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(q==='run'?2.9:2.1),m/(Q.go*k/(pc*ANIMAL_SCALE))))%1;Z.x=p.x;Z.y=p.y}
+    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(q==='run'?3.3:2.45),m/(Q.go*1.1*k/(pc*ANIMAL_SCALE))))%1;Z.x=p.x;Z.y=p.y}
     const face=p.face>0?-1:1;Z.fl+=Math.max(-dt*9,Math.min(dt*9,face-Z.fl));const fx=(Z.fl<0?-1:1)*(.66+.34*Math.abs(Z.fl)),f=Z.f=this.frame(Z,Q,p),low=/^(sleep|sit)$/.test(q)||q==='eat'&&s!=='pwf';
     g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;
     if(!p.wade){const[sw,sh,ox]=Light.shadowBox((low?.64:.44)*H,0);g.globalAlpha=Light.alpha*.9;g.drawImage(TreeSprites.shadow,X-sw/2+ox,Y-sh*.3,sw,sh*.5);g.globalAlpha=1}

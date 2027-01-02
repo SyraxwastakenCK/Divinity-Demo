@@ -29,7 +29,7 @@ const SlaveArt={
   paint(g,p,pc,s){const q0=this.want(p,s),A=this.A[s];let Z=this.Z.get(p);if(!Z||Z.s!==s){Z={s,q:q0,t:vt,ph:p.ph?p.ph%1:0,x:p.x,y:p.y,lt:vt,fl:p.face>0?-1:1};this.Z.set(p,Z)}
     if(!Sheets.has(this.key(s,q0))){Sheets.need(this.key(s,q0));if(!Sheets.has(this.key(s,Z.q)))return false}else if(q0!==Z.q){Z.p=/^(mount|dismount)$/.test(q0)||/walk|run/.test(q0)&&/walk|run/.test(Z.q)?null:{q:Z.q,f:Z.f||0,t:vt};Z.q=q0;Z.t=vt}
     const q=Z.q,Q=A[q],Lk=s[1]==='l'&&SlaveLook.on?SlaveLook.of(p):null,k=pc*this.U*ANIMAL_SCALE*(s[2]==='h'||s[1]==='m'?1:PeopleArt.scale(p)*(Lk?Lk.h:1)),H=200*k,X=p.sx,Y=p.sy,dt=Math.min(.1,Math.max(0,vt-Z.lt));Z.lt=vt;if(H<4)return false;Sheets.need(this.key(s,q));
-    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(p.run||p.state==='bolt'?2.9:2.6),m/(Q.go*k/(pc*ANIMAL_SCALE))))%1;Z.x=p.x;Z.y=p.y}
+    {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(p.run||p.state==='bolt'?3.6:3.1),m/(Q.go*1.1*k/(pc*ANIMAL_SCALE))))%1;Z.x=p.x;Z.y=p.y}
     const face=p.face>0?-1:1;Z.fl+=Math.max(-dt*9,Math.min(dt*9,face-Z.fl));const fx=(Z.fl<0?-1:1)*(.34+.66*Math.abs(Z.fl)),f=Z.f=this.frame(Z,Q,p),low=/^(sleep|sit|eat)/.test(q),hit=p.hit>0?Math.sin(vt*70)*H*.012*p.hit/.35:0;
     g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;
     if(!p.wade){const[sw,sh,ox]=Light.shadowBox((s==='smh'?1.05:low?.62:.42)*H,0);g.globalAlpha=Light.alpha*.9;g.drawImage(TreeSprites.shadow,X-sw/2+ox,Y-sh*.3,sw,sh*.5);g.globalAlpha=1}

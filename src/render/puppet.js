@@ -105,7 +105,7 @@ const Puppet={
       else if(rng&&(R.k==='bow'||R.k==='draw')){s.shot(P,R,since<0?.0:since,since<.35?9:cd,E);E.tau=cd<.6?-cd:since}
       else{const th=E.atk==='throw'||E.atk==='bow',nm=th?'throw':R.k==='slash'?((E.n+(since>.5&&cd<.42?1:0))%3===2?'stab':'slash'):R.k==='hammer'?(R.X==='b'?'hammerb':'hammer'):R.k==='thrust'?'thrust':R.k==='pole'||R.k==='over'||R.k==='two'?'pole':R.k==='staff'?(R.X==='b'?'poleb':Math.abs(R.t0)<90?'pole':'jab'):'punch',tw=.42;let q=since;if(since<0)q=-.0001-tw*(1-(1+since/.12));else if(since>.5&&cd<tw)q=-cd;E.tau=q;
         if(since<0)q=-tw*Math.min(1,-since/.12);if(E.nm!==nm&&E.c==='atk'&&since>.12){E.O.set(E.P);E.b=vt;E.D=.16}E.nm=nm;s.blow(P,R,R.has?nm:'punch',q,tw,.34,p,E)}}
-    else if(mv){c=p.run?'run':'walk';const S=Smooth.state(p),run=p.run?1:0,u=Smooth.step(p,this.stride(R,run)*HUMAN.h*PeopleArt.scale(p),run?2.9:2.1);if(R.k==='draw')s.lower(P,R);s.steps(P,R,u,run,p,E)}
+    else if(mv){c=p.run?'run':'walk';const S=Smooth.state(p),run=p.run?1:0,u=Smooth.step(p,this.stride(R,run)*HUMAN.h*1.1*PeopleArt.scale(p),run?3.3:2.45);if(R.k==='draw')s.lower(P,R);s.steps(P,R,u,run,p,E)}
     else{Smooth.step(p,0);s.still(P,R,p,E);c=st;
       if(!E.atk&&since<E.iv*1.45+.1&&E.n){c='work';let q=since;if(since>E.iv*.42)q=-(E.iv*sp-since);if(q>0&&since>E.iv*sp)q=since;const dig=st==='chop'||st==='sticks'?'chop':'dig',tool=R.k==='over'||R.k==='two'||R.k==='pole'||R.k==='thrust'&&/farmer/.test(p.spr);
           const nm=!R.has?'hands':R.k==='hammer'?'tap':R.k==='slash'?(st==='chop'||/woodcut|carpen/.test(p.spr)?'chop':'tap'):tool?dig:'hands',tw=Math.min(.6,E.iv*.5);E.tau=q;const it=P[s.I];s.blow(P,R,nm,q<0?Math.max(-tw,q):q,tw,Math.max(.2,E.iv*.25),p,E);if(nm==='hands'&&R.i){P[s.I]=it;P[s.U]=B[s.U]*.6+P[s.U]*.4;P[s.F]=B[s.F]*.6+P[s.F]*.4}}
@@ -147,7 +147,7 @@ const Puppet={
       T={cv,cw,ch,n,h,b:cw*n*ch*4};this.strips.set(k,T);this.bytes+=T.b;
       while(this.bytes>(LEAN?6e6:16e6)){const o=this.strips.entries().next().value;if(o[1]===T)break;this.strips.delete(o[0]);this.bytes-=o[1].b;o[1].cv.width=o[1].cv.height=0}}
     else{this.strips.delete(k);this.strips.set(k,T)}
-    let i=0;if(p.moving){Smooth.state(p);i=Math.floor(Smooth.step(p,this.stride(R,run)*HUMAN.h*PeopleArt.scale(p),run?2.9:2.1)*12+.5)%12}const f=H/T.h;g.setTransform(f*flip,0,0,f,sx,sy);g.drawImage(T.cv,i*T.cw,0,T.cw,T.ch,-T.cw/2,-T.h*1.22,T.cw,T.ch);g.setTransform(1,0,0,1,0,0);return true},
+    let i=0;if(p.moving){Smooth.state(p);i=Math.floor(Smooth.step(p,this.stride(R,run)*HUMAN.h*1.1*PeopleArt.scale(p),run?3.3:2.45)*12+.5)%12}const f=H/T.h;g.setTransform(f*flip,0,0,f,sx,sy);g.drawImage(T.cv,i*T.cw,0,T.cw,T.ch,-T.cw/2,-T.h*1.22,T.cw,T.ch);g.setTransform(1,0,0,1,0,0);return true},
   /* ---- one person. sx,sy the ground point; H the height on the screen ---- */
   draw(g,p,H,flip,sx,sy,wade){const R=this.R[p.spr],D=CIV_SPRITES[p.spr],S=Sheets.need('pu_'+p.spr);if(!R||!S||!S.L||p.age<3&&!R.l)return false;if(H<=this.FAR&&!wade&&!p._P&&!p._pq&&this.far(g,p,R,H,flip,sx,sy))return true;if(this.nt!==vt){this.nt=vt;this.n=0}if(++this.n>this.TOP&&H<60)return false;
     const k=H/(R.o?R.o[2]:R.h);let l=Sheets.lvl(S,k);if(LEAN){if(!(S.top<=l))S.top=l;if(!S.L[l]){Sheets.soon(S);l=1}}const im=S.L[l],z=1/(1<<l),P=p._P||this.pose(p,R),s=this,rad=.0174533,tiny=H<26;

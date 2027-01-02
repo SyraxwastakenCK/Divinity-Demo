@@ -54,7 +54,7 @@ Object.assign(Animals,{
     return S},
   frameAt(a,S,A,seq,t,rev,rate){const q=A.seq[seq];if(q.stride)return Math.floor(S.ph*q.n)%q.n;let f=(vt-t)*q.fps*(rate||1);if(q.loop){f+=(a.ph||0)*3;return((Math.floor(f)%q.n)+q.n)%q.n}f=Math.min(q.n-1,Math.floor(f));return rev?q.n-1-f:f},
   drawBeast(g,a,pc,A,S,sc){
-    const sp=a.sp,H1=sp.h*(A.hm||1)*sc,H=H1*pc*ANIMAL_SCALE,corpse=a.ani===2;if(H<2.5)return;if(!S.w){S.w=1;for(const q in A.seq)TreeSprites.warmQ.push(()=>S[q]);TreeSprites.warmGo()}
+    const sp=a.sp,H1=beastH(sp)*(A.hm||1)*sc,H=H1*pc*ANIMAL_SCALE,corpse=a.ani===2;if(H<2.5)return;if(!S.w){S.w=1;for(const q in A.seq)TreeSprites.warmQ.push(()=>S[q]);TreeSprites.warmGo()}
     const flip=a.face>0?1:-1,k0=H/A.px,put=(L,q,f,al)=>{if(!L||al<=0)return;let l=L.length-1;const full=L.w0?{width:L.w0,height:L.h0}:L[0];while(l>0&&L[l].height<full.height*k0*.98)l--;const im=L[l],r=im.width/full.width,fw=im.width/(q.n||1),w=fw/r*k0,h=im.height/r*k0;g.globalAlpha=al;
       if(a.wade&&!corpse){const cut=.2*H,sh=(ay=>Math.max(0,ay*h-cut))(q.ay);g.drawImage(im,f*fw,0,fw,sh/h*im.height,-q.ax*w,-q.ay*h+cut*.92,w,sh)}else g.drawImage(im,f*fw,0,fw,im.height,-q.ax*w,-q.ay*h,w,h)};
     const heavy=!!A.seq.graze,low=corpse||a._an&&(LIE[a._an.seq]||a._an.seq==='sit');

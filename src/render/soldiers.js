@@ -10,7 +10,7 @@ const SoldierArt={
   ghost(p){let h=this.G.get(p.id);if(!h){if(this.G.size>400)this.G.clear();h={sp:SPECIES.horse_saddled,spId:'horse_saddled',id:-9e6-p.id,g:{size:1.2},age:9,ph:p.ph||0,state:'idle',stT:9,hp:1,lunge:0,hit:0,anim:0,sex:'M'};this.G.set(p.id,h)}
     h.x=p.x;h.y=p.y;h.sx=p.sx;h.sy=p.sy;h.dk=p.dk;h.face=-p.face;h.vm=h.moving=p.moving;h.run2=p.run;h.wade=p.wade;h.anim=p.anim*1.15;return h},
   rider(g,p,pc){const own=typeof DesertSoldiers!=='undefined'&&DesertSoldiers.on?DesertSoldiers.seat(p):null,M=own?own.M:PeopleArt.spr[p.spr],D=own?own.D:CIV_SPRITES[p.spr];if(!M||!D)return false;const h=this.ghost(p);Animals.drawOne(g,h,pc);if(Animals.drawn.length&&Animals.drawn[Animals.drawn.length-1][0]===h)Animals.drawn.pop();
-    const HH=h.sp.h*1.095*pc*ANIMAL_SCALE,H=HUMAN.h*pc*ANIMAL_SCALE*.94,flip=p.face>0?1:-1,bob=p.moving?Math.abs(Math.sin(p.anim*.62))*HH*.035:Math.sin(vt*2+p.ph)*HH*.004;let l=M.length-1;while(l>0&&M[l].height<H)l--;const im=M[l],k=H/im.height/(D.k||1);
+    const HH=beastH(h.sp)*1.095*pc*ANIMAL_SCALE,H=HUMAN.h*pc*ANIMAL_SCALE*.94,flip=p.face>0?1:-1,bob=p.moving?Math.abs(Math.sin(p.anim*.62))*HH*.035:Math.sin(vt*2+p.ph)*HH*.004;let l=M.length-1;while(l>0&&M[l].height<H)l--;const im=M[l],k=H/im.height/(D.k||1);
     /* the seat of the saddle on the horse, the hip of the man on it; his near leg hangs in the stirrup */
     const sx=p.sx+flip*HH*.085,sy=p.sy-HH*.645-bob,ax=D.ax*im.width,hip=im.height*.63,lean=(p.run?-.12:-.03)*flip+(p.lunge>0?-flip*.2*Math.sin(p.lunge/.35*Math.PI):0);
     g.setTransform(k*flip*.62,0,0,k*.62,sx-flip*HH*.03,sy);g.rotate(-.16);{const lx=D.leg?D.leg[0]*im.width:ax*.42,lw=D.leg?D.leg[1]*im.width:ax*.72;g.drawImage(im,lx,hip,lw,im.height-hip,-lw/2,-im.height*.02,lw,im.height-hip)}
