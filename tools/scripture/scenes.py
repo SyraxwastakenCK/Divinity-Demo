@@ -165,6 +165,11 @@ S={
 'grave_1':"A lonely stone tomb of a remembered person under an old tree, fresh flowers and a burning candle on it, evening light.",
 'many_1':"A long row of stone figures of the remembered dead in an ancient hall, a child with a candle looks up at them.",
 'many_2':"Three old men and women of a council sit apart on carved wooden seats in a hall, a young ruler stands before them.",
+# the peoples of the medieval east (src/content/east_book.js); MA stands in for the western dress of PA and PP
+'east_sun':"Morning in an old Japanese mountain village of the Middle Ages: wooden houses with deep curved tiled roofs stand in steps on a green hillside above rice terraces full of water, a huge red sun rises out of the mist behind a far mountain, one farmer with a round straw hat walks along a narrow path, pine trees.",
+'east_two':"A vast windy field of tall golden grass at evening under red maple trees, and on the pale road through it, small and far away in the middle of the picture, a lone samurai in a wide straw hat and a long dark travelling cloak that covers him down to his straw sandals, the tip of one sheathed sword showing under the cloak, walking away from us towards a misty mountain pass.",
+# the drawing in the game is the player's own, sent for this place
+'east_roof':"Night over a medieval Japanese castle town: on the ridge of a great curved tiled roof a small shinobi crouches low as a dark silhouette, the whole head and face wrapped in black cloth with only the eyes free, dark wrapped sleeves, sash and bound leggings, a short straight sword across the back, a huge pale moon behind, paper lanterns glow in the empty lane far below, pine branches, thin clouds.",
 # the hand of the god
 'good_1':"A gentle rain falls from one bright cloud on a dry field, a farmer lifts his face and both hands, a rainbow, new green shoots.",
 'good_2':"A sick child sits up healed in a beam of light from above in a simple hut, the mother kneels beside the bed in wonder.",
@@ -175,7 +180,7 @@ S={
 'bad_4':"A wildfire races through a forest, deer and wolves flee together across a stream, red sky.",
 }
 # the dragon is the dragon of this world, a wyvern: each of these scenes starts from one of its own poses (wyvern.py); dragon_1, begin_2 and first_1 were finished by the player (their .jpg here), dragon_3 mended by hand (dragon_3.jpg)
-SEED={'dragon_3':21}   # another throw of the dice where the first drawing had a fault
+SEED={'dragon_3':21,'east_two':21,'east_roof':11}   # another throw of the dice where the first drawing had a fault
 WA=("Paint this dragon as a real living colossal creature inside a complete scene. Keep exactly its pose, its outline, its head with the pale horns, its spiked tail and its wings: it has two hind legs and two wings and no other limbs, no hands and no front legs. "
     "Fiery orange-red scales, a crimson that glows into orange, golden belly, lifelike skin, fine scales, light and shadow. ")
 WY={
@@ -186,6 +191,7 @@ WY={
 'dragon_dead':('dead',"It lies dead and still with closed eyes in a snowy valley, snow falls and lies on its back, tiny people with torches stand silent around it, no blood."),
 }
 S.update({k:v[1] for k,v in WY.items()})
-def words(v):return PA if re.search(r'army|armies|battle|siege|besieg|soldier|knight|swords|warrior|commander',v) else '' if re.search(r'nobody|\bnobody is there',v) else PP if re.search(r"\b(wom[ae]n|m[ae]n|people|peoples|child|children|mother|girl|king|queen|priest|prophet|pilgrim|shaman|soldiers?|warriors?|knight|commanders?|captain|hunters?|shepherd|herder|villagers?|travellers|fishermen|farmer|guards?|merchant|scholar|scribe|astronomer|blacksmith|teacher|storyteller|mourners|watchman|chiefs?|chief|rulers|explorer|preacher|craftsman|weaver|grandmother|labourers|pirates?|sailor|drummer|dancer|spearman|horseman|rider|sentry|engineer|porter|builder|old men|tribe|army|fisher|figure|person|healer|baker|seller|monk)\b",v,re.I) else NO
+MA="Dress and houses of medieval Japan, nobody else is there. "
+def words(v):return MA if 'Japanese' in v or 'samurai' in v else PA if re.search(r'army|armies|battle|siege|besieg|soldier|knight|swords|warrior|commander',v) else '' if re.search(r'nobody|\bnobody is there',v) else PP if re.search(r"\b(wom[ae]n|m[ae]n|people|peoples|child|children|mother|girl|king|queen|priest|prophet|pilgrim|shaman|soldiers?|warriors?|knight|commanders?|captain|hunters?|shepherd|herder|villagers?|travellers|fishermen|farmer|guards?|merchant|scholar|scribe|astronomer|blacksmith|teacher|storyteller|mourners|watchman|chiefs?|chief|rulers|explorer|preacher|craftsman|weaver|grandmother|labourers|pirates?|sailor|drummer|dancer|spearman|horseman|rider|sentry|engineer|porter|builder|old men|tribe|army|fisher|figure|person|healer|baker|seller|monk)\b",v,re.I) else NO
 if __name__=='__main__':
     json.dump({k:{'p':WA+v+' '+words(v)+ST,'r':WY[k][0],'s':SEED.get(k,7)} if k in WY else {'p':v+' '+words(v)+ST,'s':SEED.get(k,7)} for k,v in S.items()},open(sys.argv[1],'w'),indent=0);print(len(S))

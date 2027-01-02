@@ -155,6 +155,8 @@ EastWar.why=function(p){const J=p.nin&&p.nin.job;if(!J)return'';const o=Folk.tri
  const K=Folk.die;Folk.die=function(p){const J=p&&!p.dead&&p.nin&&p.nin.job,cr=p&&!p.dead&&p.tribe&&!p.nb?Folk.tribes.get(p.tribe):null,roy=cr&&cr.roy&&!cr.nob&&(p.rg||cr.roy.g[p.id]),r=K.apply(this,arguments);if(p&&p.dead){if(J)E.fell(p,J);if(roy&&!cr.gone)cr.roy.soon=1}return r};
 }
 SAVE_MODS.EastWar=[()=>EastWar,'off SMALL TWO tick top direct'];
+/* a samurai who falls in battle is written of */
+DV.on('personDied',(p,cause)=>{if(!p.sam||EastWar.off||!/^killed (attack|defend)/.test(cause||''))return;const t=Folk.tribes.get(p.tribe);if(t)Doings.say(t,'samfell',YEAR*1.5,p.name+', a samurai of the '+t.name+', fell with the sword in hand.','war')});
 DV.on('worldReset',()=>EastWar.reset());
 DV.on('simStep',sd=>{if(!W||!Folk.tribes||!Env.G||EastWar.off)return;EastWar.step(sd)});
 ;

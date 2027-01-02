@@ -395,7 +395,7 @@ if(me){var f=me.previousElementSibling;if(f&&/^assets_/.test(f.getAttribute('src
    The game itself waits as plain text below until the pictures are there. */
 window.dvFiles=[1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,19,28,29,30,31,33,34,35,36];
 /* the recordings are mp3 files, one after another in one file; where each begins stands in the small file beside it (tools/pack_sounds.py) */
-window.dvPack=[10,11,18,23,26,32];
+window.dvPack=[10,11,18,23,26,32,37];
 /* a file that did not come is asked for again (a weak line): one failure used to turn the whole visit to the old way, which holds much more */
 window.dvGet=async function(f){for(let k=0;;k++){try{const r=await fetch(f);if(r.ok)return r;if(k>1||r.status===404)throw new Error(f+': '+r.status)}catch(e){if(k>1||/: 404$/.test(e.message))throw e}await new Promise(r=>setTimeout(r,500+k*1500))}};
 window.dvSounds=async function(n){const[J,b]=await Promise.all(['json','mp3'].map(async t=>{const r=await dvGet('sounds_'+n+'.'+t);return t==='json'?r.json():r.blob()}));const a={};for(const k in J.a)a[k]=b.slice(J.a[k][0],J.a[k][0]+J.a[k][1],'audio/mpeg');return{a,narr:J.narr,loop:J.loop||null}};

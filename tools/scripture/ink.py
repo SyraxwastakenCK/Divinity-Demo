@@ -1,7 +1,7 @@
 """The drawings (PNG, on their own paper) -> the picture files of the Book.
    The paper is taken away, so that only ink and washes are left on pure white; the game turns white into nothing (Drawing.ink in
    src/ui/scripture_draw.js) and the leaf of the Book itself shows through.
-   python3 ink.py <folder of png> <dist folder> <scripture_pics.js>   makes book/<name>.webp and the list of them."""
+   python3 ink.py <folder of png> <dist folder> <scripture_pics.js>   makes book/<name>.webp and the list of all that lie there."""
 import sys,os,io,base64,json,numpy as np,cv2
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -31,7 +31,5 @@ if __name__=='__main__':
     with ThreadPoolExecutor(2) as X:B=dict(zip(N,X.map(lambda k:one(D+'/'+k+'.png'),N)))
     os.makedirs(O+'/book',exist_ok=True)
     for k in N:open('%s/book/%s.webp'%(O,k),'wb').write(B[k])
-    for f in os.listdir(O+'/book'):
-        if f[:-5] not in B:print('no longer listed:',f)
     print(len(N),'drawings',sum(map(len,B.values()))//1024,'KB')
-    open(L,'w').write('/* made by tools/scripture/ink.py: the drawings of the Holy Book, each a file in book/ */\nconst SCR_PICS='+json.dumps(N,separators=(',',':'))+';\n')
+    open(L,'w').write('/* made by tools/scripture/ink.py: the drawings of the Holy Book, each a file in book/ */\nconst SCR_PICS='+json.dumps(sorted(f[:-5] for f in os.listdir(O+'/book') if f.endswith('.webp')),separators=(',',':'))+';\n')

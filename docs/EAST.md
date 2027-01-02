@@ -17,6 +17,12 @@ The ruler of `Royals.SMALL` people has a palace built, from era 4 on and with `R
 
 A stone wall of an eastern town uses the set `beast` instead of `bstone`: thick runs, roofed walks, watch houses with a gong, a tower on every corner, a gatehouse whose two leaves swing open. The two back sides are seen from within the town and have the pictures drawn from there. Cost, gates, breaches and sieges are those of `fort.js`, `ramparts.js` and `siege.js`. A western stone wall round an eastern town of an older world is laid anew once, with its breaches. By night the lanterns burn.
 
+## Told and written of them (`src/ui/saga_east.js`, `src/content/east_book.js`)
+
+The narrator has lines for what really happens: the first samurai, one who is given land, one who takes the road and comes home, a samurai in the middle of a battle, a king who draws his own sword, silver for a ninja, somebody on the roof, a murder done or discovered, a fire that was paid for, a wall with a roof of tiles, a mansion. The view goes along with whoever it is about; a ninja is shown only to the player, never to the peoples.
+
+The Holy Book has three more chapters, each opened by its first event: *Toward the Sunrise* (the peoples of the east, their palaces and walls), *Of the Two Swords* (samurai and the king's sword) and *Of Those Who Walk on Roofs* (rumours only: the book knows no more than the people who write it). Drawings: `east_sun`, `east_two`, `east_roof` (the last is the player's own picture).
+
 ## Tests
 
-`node tests/eastwar.js a|b|c|d`, `node tests/eastpalace.js a`, `node tests/eastwalls.js a`; `e <save>` opens an old world, `f <picture>` takes a picture.
+`node tests/eastwar.js a|b|c|d`, `node tests/eastpalace.js a`, `node tests/eastwalls.js a`, `node tests/eastsaga.js a|b`; `e <save>` opens an old world, `f <picture>` takes a picture.

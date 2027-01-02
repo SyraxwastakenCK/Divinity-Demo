@@ -389,6 +389,7 @@
   "sim/scripture_gloss.js",
   "sim/scripture_liturgy.js",
   "content/siren_book.js",
+  "content/east_book.js",
   "sim/times.js",
   "ui/scripture_art.js",
   "ui/scripture_draw.js",
@@ -400,6 +401,7 @@
   "render/reefs_art.js",
   "render/siren_art.js",
   "ui/siren_ui.js",
+  "ui/saga_east.js",
   "ui/siren_song.js",
   "ui/lang.js",
   "main.js"
