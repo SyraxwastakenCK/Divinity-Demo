@@ -139,3 +139,8 @@ All looks together have 3.5 ms in each picture; who cannot be painted in it wear
 | what the peoples think of each other | the peoples in up to 8 parts | up to 16 parts |
 
 `tests/quarters.js` holds the first three to the same outcome as before.
+
+**Computers: the sheets of movements.** Each large sheet of pictures held the whole game up when it was first wanted: 205 to 516 ms for the eight largest here, because an `Image` that is
+drawn smaller for the first time is opened on the spot. They are opened beside the game now and made smaller in steps (`Sheets.aside`): 15 to 60 ms (`tests/sheets.js`). Going from
+village to village in an old world, the longest halts went from 1130, 1017, 811 ms to 689, 547, 472 ms. Phones had their own way already (`Sheets.lean`).
+

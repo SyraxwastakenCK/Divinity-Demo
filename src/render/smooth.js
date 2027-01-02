@@ -18,8 +18,8 @@ const Smooth={
   /* an old strip used as a sheet: L its sizes, q its numbers (ax, ay as shares) */
   strip(k,L,n,w,h,q){k='='+k;if(!this.V[k])this.V[k]={L,A:{n,c:n,w,h,ax:q.ax*w,ay:q.ay*h,m:1,z:1,loop:1}};else if(LEAN)this.V[k].L=L;return k},
   /* seen from afar, the full-size pictures only fill the memory: they are let go, and fetched again when somebody comes near */
-  slim(){for(const q in Sheets.S){if(!LEAN&&q[0]!=='~'&&!q.startsWith('sm_'))continue;const s=Sheets.S[q];if(!s.L||s.L.length<2)continue;
-    if(s.re&&!s.L[0]){s.re=0;if(q[0]==='~')delete Sheets.S[q];else if(LEAN)Sheets.again(q,s);else{const im=new Image();im.onload=()=>{const go=()=>{if(Sheets.S[q]===s&&!s.L[0]){s.L[0]=im;s.n=0}};im.decode?im.decode().then(go,go):go()};im.src=asset(q,'')}}
+  slim(){let O;for(const q in Sheets.S){if(!LEAN&&q[0]!=='~'&&!q.startsWith('sm_'))continue;const s=Sheets.S[q];if(!s.L||s.L.length<2)continue;
+    if(s.re&&!s.L[0]){s.re=0;if(q[0]==='~')delete Sheets.S[q];else if(LEAN)Sheets.again(q,s);else if((O=Sheets.side(asset(q,''))))O.then(im=>{if(Sheets.S[q]===s&&s.L&&!s.L[0]){s.L[0]=im;s.n=0}else im.close()},()=>{});else{const im=new Image();im.onload=()=>{const go=()=>{if(Sheets.S[q]===s&&!s.L[0]){s.L[0]=im;s.n=0}};im.decode?im.decode().then(go,go):go()};im.src=asset(q,'')}}
     else if(s.L[0]&&s.top>=1&&s.old){const c=s.L[0];s.L[0]=null;s.n=0;if(c.close)c.close();else if(c.getContext)c.width=c.height=0;else{c.onload=null;c.src=''}}s.old=1;s.top=9}},
   state(o){return o._sm&&o._sm.k!==undefined?o._sm:(o._sm={k:'',f:0,u:0,t:-9,vt:-9,p:null,ph:((o.ph||0)*.159)%1,x:o.x,y:o.y})},
   /* how far through its round of steps: ground covered since the last picture over the length of a stride (both in heights of the animal), never faster than legs can go */
