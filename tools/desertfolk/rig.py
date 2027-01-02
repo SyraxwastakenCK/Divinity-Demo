@@ -35,7 +35,7 @@ class Strider(Walker):
         for q,ph,hip,near in(('f',.5,s.hips[1],0),('n',0,s.hips[0],1)):
             x,h,sw=step(u+ph,g);SX[q]=x;an=np.array([hip[0]+g.get('off',0)+x,s.J[2][1]+(s.drop if near else 0)-h]);hp=mv(hip);t=g['toe'](x/g['s'],sw,h)
             kn,a2=ik(hp,an,s.l[0]*(1.06 if near else 1),s.l[1]*(1.03 if near else 1));b=s.toe+R(t);toe=a2+s.l[2]*np.array([np.cos(b),np.sin(b)]);A[q]=(hp,kn,a2,toe)
-        top=np.clip(np.arange(H)[:,None,None]-(s.top+bo[0]-org[1])*k,0,1).astype(np.float32)   # no thigh is seen above the hem
+        top=np.clip(np.arange(H)[:,None,None]-(s.top-getattr(s,'rise',0)+bo[0]-org[1])*k,0,1).astype(np.float32)   # no thigh is seen above the hem (rise: but so much of a knee that is lifted)
         L=lambda q,sk:sk.put([(A[q][i],A[q][i+1]) for i in range(3)],W,H,k,org)*top
         q=R(bo[1]);lean=bo[3] if len(bo)>3 else 0
         def warp(im,xx,yy,ex=0,ey=0):

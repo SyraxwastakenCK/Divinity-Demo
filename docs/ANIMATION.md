@@ -28,6 +28,12 @@ Standing, walking, running, attack, second attack, shooting, defending, being hi
 - People drawn as a single picture: walk, run and breath are worked out once from the picture itself (hips, knees, feet, or the sway of a robe). `dist/assets_21.js` holds those of the first ages.
 - Both files are fetched when the first picture out of them is wanted. While one is not there the old drawing is used.
 
+## The people of the east (`src/render/eastfolk_art.js`, `tools/eastfolk/`, `tests/eastfolk.js` b)
+- **Poses far apart.** `between.py` holds the joints of every pose (crown, chin, neck, waist, arms, legs). They travel from the one pose to the next, each drawing is bent along with its bones, and at one moment the one drawing gives way to the other: never two half transparent bodies.
+- **Films.** `sitdown` goes standing - kneeling - sitting, `liedown` standing - kneeling - lying (nobles and children: by way of sitting). `EastFolk.step` runs them forwards and backwards from place to place, also from the middle of the way. In `between.js` a set with `film` shows one picture at a time, moved.
+- **Standing to walking and back.** `hx`, `hy` say where the head is in every picture; while one movement goes over into the other both are sheared so that the heads lie on each other. `st` is the step of a walk nearest to standing: that is where it begins.
+- **Hair.** `hd` (x, y, angle, size in per cent) says where the head of a woman or girl of the villages is in every picture, made by `hair.py`. `EastLook.bake` takes the knot off beyond `EAST_HEAD.off` and `hair` paints long hair, braid and low bun from there. Men and boys: colour only.
+
 ## Limits
 - Species coloured by the player keep the old drawing. The walk of knights and guards in long armour is a sway.
 - The camel bending down to eat is the largest single change from one picture to the next.

@@ -393,14 +393,14 @@ if(me){var f=me.previousElementSibling;if(f&&/^assets_/.test(f.getAttribute('src
 /* The files of pictures and sounds are read as bytes, never as scripts: a script's text stays with the browser for as long as the page lives (190 MB of it, too much for a phone).
    dvRead(n) gives {narr:…, a:{name: Blob}} or the pictures {name: Blob}. Where a page may not fetch its own files (opened from a folder) they are read as scripts, as before.
    The game itself waits as plain text below until the pictures are there. */
-window.dvFiles=[1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,19,28,29,30,31];
+window.dvFiles=[1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,19,28,29,30,31,33];
 /* the recordings are mp3 files, one after another in one file; where each begins stands in the small file beside it (tools/pack_sounds.py) */
 window.dvPack=[10,11,18,23,26,32];
 /* a file that did not come is asked for again (a weak line): one failure used to turn the whole visit to the old way, which holds much more */
 window.dvGet=async function(f){for(let k=0;;k++){try{const r=await fetch(f);if(r.ok)return r;if(k>1||r.status===404)throw new Error(f+': '+r.status)}catch(e){if(k>1||/: 404$/.test(e.message))throw e}await new Promise(r=>setTimeout(r,500+k*1500))}};
 window.dvSounds=async function(n){const[J,b]=await Promise.all(['json','mp3'].map(async t=>{const r=await dvGet('sounds_'+n+'.'+t);return t==='json'?r.json():r.blob()}));const a={};for(const k in J.a)a[k]=b.slice(J.a[k][0],J.a[k][0]+J.a[k][1],'audio/mpeg');return{a,narr:J.narr,loop:J.loop||null}};
 /* the largest files of pictures are laid down as bytes in the same way: pics_N.webp, one after another, and pics_N.json (tools/pack_pics.py). dvPicPack(n,1) gives them as text, for a browser that cannot show pictures from bytes */
-window.dvPics=[7,8,12,14,22,24];
+window.dvPics=[7,8,12,14,15,17,19,21,22,24,31,33];
 window.dvPicPack=async function(n,text){const[J,b]=await Promise.all([dvGet('pics_'+n+'.json').then(r=>r.json()),dvGet('pics_'+n+'.webp').then(r=>r.blob())]),a={};for(const k in J){const q=J[k],c=a[k]=b.slice(q[0],q[0]+q[1],q[4]||'image/webp');if(c.size!==q[1])throw new Error('pics_'+n+' is cut short');c.W=q[2];c.H=q[3];if(text)a[k]=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(c)})}return{a,narr:null,loop:null}};
 /* a file with very many pictures lies in parts: assets_1.js, assets_1_2.js ... (tools/split_assets.py) */
 window.dvParts={1:4,2:6,3:5,4:2,5:3,20:2,27:2};

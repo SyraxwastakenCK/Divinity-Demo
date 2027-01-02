@@ -31,7 +31,7 @@ const L=require('./lib.js'),X=require('./desert_stage.js'),fs=require('fs');cons
  }
  if(part==='c'){await X.NOBLES(p,2);
   const r=await p.evaluate(async()=>{const t=DT,o={};const M=Folk.member(t,q=>q.age>=14&&!q.sol&&q.id!==t.shaman&&!q.war);const c={};for(const q of M){const s=DesertFolk.set(q);c[s]=(c[s]||0)+1}o.c=c;o.ok=M.every(q=>q.nb?(Royals.is(q)?/^dr[kq]/:/^dn/).test(DesertFolk.set(q)):q.rg?DesertFolk.set(q)==='drg':/^dp/.test(DesertFolk.set(q)));o.sex=M.every(q=>/[wq]$/.test(DesertFolk.set(q))===(q.sex==='F'));
-    const e=t.era;t.era=2;o.old=M.every(q=>DesertFolk.set(q)==='');t.era=e;const S=Skins.desert;Skins.desert=()=>false;o.other=M.every(q=>DesertFolk.set(q)==='');Skins.desert=S;o.kids=Folk.member(t,q=>q.age<14).every(q=>DesertFolk.set(q)==='');
+    const e=t.era;t.era=2;o.old=M.every(q=>DesertFolk.set(q)==='');t.era=e;const S=Skins.desert;Skins.desert=()=>false;o.other=M.every(q=>!/^d/.test(DesertFolk.set(q)));/* in the east they would have the clothes of the east */Skins.desert=S;o.kids=Folk.member(t,q=>q.age<14).every(q=>DesertFolk.set(q)==='');
     /* how many differ, among a hundred */const K=new Set();for(let i=0;i<100;i++)K.add(DesertLook.of({id:i*13+5,age:30},'dpm').key);o.kinds=K.size;const N=new Set();for(let i=0;i<100;i++)N.add(DesertLook.of({id:i*13+5,age:30},'dnw').key);o.nk=N.size;
     window.LK=M.map(q=>[q.id,DesertLook.of(q,DesertFolk.set(q)).key,q.nb]);cam.tx=cam.x=t.camp.x*W.K;cam.ty=cam.y=t.camp.y*W.K;cam.tz=cam.z=60/W.K;speed=1;return o});
   T('nobles, common people and the old have their own pictures',r.ok&&r.sex,r.c);T('not before the Middle Ages, not outside the desert, not the children',r.old&&r.other&&r.kids,r);T('many looks',r.kinds>=30&&r.nk>=7,[r.kinds,r.nk]);

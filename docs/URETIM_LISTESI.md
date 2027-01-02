@@ -12,7 +12,9 @@ Her sayfa için: **ortak metin + o sayfanın satırı**. İkisini birleştirip y
 | Asya | tamam (A1, A2) | tamam (A3–A5) | tamam (A6, A7) | A8, A9 tamam; **A10 eksik** |
 
 İlk Çağ artık oyunda bir çağ. Doğudaki halklar kendi evlerini kuruyor; Avrupa ve çöl, sayfaları gelene kadar Geç Taş Çağı evlerinde
-yaşıyor. **Bekleyenler:** A10, Avrupa ve çöl İlk Çağ sayfaları, S1–S4 surları (Asya surları ve insanları yolda).
+yaşıyor. **Bekleyenler:** A10, Avrupa ve çöl İlk Çağ sayfaları, S1–S4 surları (Asya surları yolda).
+
+**Doğulu insanlar:** halk, çocuklar, soylular ve kraliçe oyunda. **Bekleyenler:** kral, askerler, din adamları (aşağıda, "Doğulu insanlar").
 
 ## Kurallar
 
@@ -80,6 +82,17 @@ closed gate, the same gatehouse with open gate. Style:
 - **S2 İlk Çağ Avrupa:** `Roman stone wall with red tile band and round-arched gate`
 - **S3 İlk Çağ çöl:** `Babylonian mud brick wall with stepped battlements and blue glazed gate`
 - **S4 İlkel ve Erken Ortaçağ:** `earth rampart with wooden palisade on top and wooden gate tower`
+
+## Doğulu insanlar: kral, askerler, din adamları
+
+Yolladığın 14 sayfanın düzeni doğru; aynısını kullan: her satırda 5 duruş, hepsi sağa bakar, düz arka plan, kişiler birbirine değmez.
+
+- **Kral** (2 sayfa): duruş, yürüyüş / yemek, ölüm. İstersen üçüncü sayfa: tahtta oturma ve uyku.
+- **Asker** (her tür için 3 sayfa; mızraklı, kılıçlı, okçu): duruş, yürüyüş / koşu, saldırı / savunma, vurulma ve ölüm.
+- **Din adamı** (2 sayfa; erkek ve kadın ayrı): duruş, yürüyüş / dua etme, ölüm. Uyku olursa daha iyi.
+
+Hareketi akıcı yapan şeyler: bir satırdaki 5 duruşta **aynı kişi, aynı boy, aynı giysi rengi**; eller ve silah bütünüyle görünür; yürüyüşte
+iki ayak da belli olur; oturmaya ve yatmaya giden satırda arada bir **çömelme** duruşu bulunur. Giysileri tek renk üret, renkleri oyunda ben çoğaltırım.
 
 ## Sıra
 

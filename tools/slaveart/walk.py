@@ -44,6 +44,7 @@ def chain(W,H,P,s):
 def sag(a,b,d,n=24):
     t=np.linspace(0,1,n);return [(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+d*4*u*(1-u)) for u in t]
 class Walker:
+    SOFT=0                            # over so many pixels the thigh goes into the shade of the cloth
     """hem: line under which the body ends; leg: outline of the drawn leg; J: hip, knee, ankle, toe; drop: the near foot stands lower"""
     def __init__(s,f,hem,leg,J,keep=None,hips=None,drop=16,up=60,cut=None):
         s.f=f;sh=f.shape;yy,xx=np.mgrid[0:sh[0],0:sh[1]];hx,hy=zip(*hem);h=np.interp(xx,hx,hy);bm=np.clip((h-yy)+1,0,1)[...,None].astype(np.float32)
@@ -52,7 +53,7 @@ class Walker:
         s.body=f*bm;g=f*poly(sh,leg);J=[np.array(p,float) for p in J];s.J=J
         # the thigh goes on upwards under the cloth
         top=int(max(np.interp(x,hx,hy) for x in range(int(min(p[0] for p in leg)),int(max(p[0] for p in leg)))))+3;row=g[top:top+5].mean(0);solid=row[:,3]>.5;g[top-up:top+1]=0;d=(J[1][0]-J[0][0])/(J[1][1]-J[0][1])
-        for y in range(top-up,top+1):q=cv2.warpAffine(row[None],np.float32([[1,0,(y-top)*d],[0,1,0]]),(sh[1],1))[0];g[y]=q*np.float32([.8,.8,.8,1])
+        for y in range(top-up,top+1):q=cv2.warpAffine(row[None],np.float32([[1,0,(y-top)*d],[0,1,0]]),(sh[1],1))[0];c=1-.2*min(1,(top-y)/s.SOFT) if s.SOFT else .8;g[y]=q*np.float32([c,c,c,1])
         s.leg=Skin(g,[(J[i],J[i+1]) for i in range(3)]);dk=g.copy();dk[...,:3]*=.8;s.far=Skin(dk,s.leg.B);s.l=[np.hypot(*(J[i+1]-J[i])) for i in range(3)];s.drop=drop;s.hips=hips or (J[0]+(-60,0),J[0]);s.toe=np.arctan2(*(J[3]-J[2])[::-1])
         ys,xs=np.where(s.body[...,3]>0);s.b=(ys.min(),ys.max()+1,xs.min(),xs.max()+1)
     def frame(s,u,g,W,H,k,org,ch=None):

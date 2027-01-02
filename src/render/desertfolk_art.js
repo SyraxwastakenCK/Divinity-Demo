@@ -44,6 +44,8 @@ const DesertFolk={
     if(has('sitdown')&&this.low.test(Z.q)&&(Z.q!=='eat'||!A.fed)&&(w==='idle'||w==='gather'||w==='work')){go('sitdown',1);return}
     if(has('liedown')&&w==='sleep'){go('liedown');return}go(w)},
   frame(Z,Q,p){if(!Q.fps||Q.go)return Math.floor(Z.ph*Q.n)%Q.n;const L=Q.o,n=L?L.length:Q.n,sp=speed>1?Math.min(2.2,.7+speed*.3):1;let f=Math.floor((vt-Z.t)*Q.fps*(Q.once?1:sp)+(Q.once?0:(p.id%7)*3));if(Q.once){f=Math.max(0,Math.min(n-1,f));if(Z.r)f=n-1-f}else f=(f%n+n)%n;return L?L[f]:f},
+  load(g,p,X,Y,H,fx){PeopleArt.bundle(g,p,X+fx*H*.12,Y-H*.55,H)},
+  over(Z,B,q,f,u,put){put(Z.pq,Math.min(Z.pf,B[Z.pq].n-1),1);put(q,f,Math.max(.05,u))},
   key(s,q){return'beast_'+s+'_'+q},
   /* the old man has a walk and a stand of his own; in the rest he is the peasant, in his own brown cloth */
   sheet(s,q){return this.A[s][q]?s:'dpm'},
@@ -51,7 +53,7 @@ const DesertFolk={
   paint(g,p,pc,s0){const w=this.want(p,s0),s=this.sheet(s0,w),A=this.A[s];let Z=this.Z.get(p);const fresh=!Z||Z.s0!==s0||vt-Z.lt>1.5;if(fresh){Z={s0,s,q:w,t:vt,r:0,ph:p.ph?p.ph%1:0,x:p.x,y:p.y,lt:vt,fl:p.face>0?-1:1,pt:-9};this.Z.set(p,Z)}
     if(!Sheets.has(this.key(s,w))){Sheets.need(this.key(s,w));if(fresh||!Sheets.has(this.key(Z.s,Z.q)))return false}
     else{if(Z.s!==s){Z.s=s;Z.q='idle'===w||!A.idle?w:Z.q==='walk'?'walk':'idle';if(!A[Z.q])Z.q=w;Z.t=vt;Z.pt=-9}this.step(Z,w,A);if(!Sheets.has(this.key(s,Z.q))){Sheets.need(this.key(s,Z.q));Z.q=w;Z.r=0;Z.t=vt;Z.pt=-9}}
-    const S=Z.s,B=this.A[S],q=Z.q,Q=B[q],L=DesertLook.of(p,s0),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(p)*L.h,H=200*k,X=p.sx,Y=p.sy,dt=Math.min(.1,Math.max(0,vt-Z.lt));Z.lt=vt;if(H<4)return false;Sheets.need(this.key(S,q));
+    const S=Z.s,B=this.A[S],q=Z.q,Q=B[q],L=DesertLook.of(p,s0),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(p)*L.h,H=(L.H||200)*k,X=p.sx,Y=p.sy,dt=Math.min(.1,Math.max(0,vt-Z.lt));Z.lt=vt;if(H<4)return false;Sheets.need(this.key(S,q));
     if(p.trade&&p.trade.beast)PeopleArt.packBeast(g,p,pc,H);
     {const mx=(p.x-Z.x-(p.y-Z.y))*ISO_C,my=(p.x-Z.x+p.y-Z.y)*ISO_C/2,m=Math.hypot(mx,my*1.5);if(Q.go&&m<4)Z.ph=(Z.ph+Math.min(dt*(q==='run'?2.9:2.1),m/(Q.go*this.U*PeopleArt.scale(p)*L.h)))%1;Z.x=p.x;Z.y=p.y}
     const face=p.face>0?-1:1;Z.fl+=Math.max(-dt*9,Math.min(dt*9,face-Z.fl));const fx=(Z.fl<0?-1:1)*(.34+.66*Math.abs(Z.fl)),f=Z.f=this.frame(Z,Q,p),low=/^(sleep|sit|eat|fed|drink)/.test(q),hit=p.hit>0?Math.sin(vt*70)*H*.012*p.hit/.35:0;
@@ -59,16 +61,16 @@ const DesertFolk={
     if(!p.wade){const[sw,sh,ox]=Light.shadowBox((low?S[1]==='n'?.72:.6:S==='dnw'||S==='dpe'?.46:.4)*H,0);g.globalAlpha=Light.alpha*.9;g.drawImage(TreeSprites.shadow,X-sw/2+ox,Y-sh*.3,sw,sh*.5);g.globalAlpha=1}
     if(Folk.sel===p.id){const t=Folk.tribes.get(p.tribe);g.strokeStyle=t?t.color:'#e6bb62';g.lineWidth=Math.max(1.5,H*.025);g.beginPath();g.ellipse(X,Y,H*(low?.36:.24),H*.08,0,0,6.283);g.stroke()}
     if(p.wade){g.save();g.beginPath();g.rect(X-H*2,Y-H*2,H*4,H*1.8);g.clip()}
-    const oy=p.wade?H*.14:0,put=(q,f,al,T)=>{g.setTransform(fx*L.w,0,0,1,X+hit,Y+oy);if(T)g.transform(T[0],0,0,T[1],T[2]*k,0);const r=this.put(g,S,q,B[q],f,k,al,L);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;return r};
-    const u=(vt-Z.pt)/.16;if(u<1&&B[Z.pq]&&Sheets.has(this.key(S,Z.pq))){put(Z.pq,Math.min(Z.pf,B[Z.pq].n-1),1);put(q,f,Math.max(.05,u))}else Between.draw(p,S,q,f,Q,H,put);if(p.wade)g.restore();
+    const oy=p.wade?H*.14:0,put=(q,f,al,T)=>{g.setTransform(fx*L.w,0,0,1,X+hit,Y+oy);if(T)g.transform(T[0],0,T[3]||0,T[1],T[2]*k,0);const r=this.put(g,S,q,B[q],f,k,al,L);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;return r};
+    const u=(vt-Z.pt)/.16;if(u<1&&B[Z.pq]&&Sheets.has(this.key(S,Z.pq)))this.over(Z,B,q,f,u,put);else Between.draw(p,S,q,f,Q,H,put);if(p.wade)g.restore();
     if(p.wade){g.strokeStyle='rgba(225,240,250,.55)';g.lineWidth=Math.max(1,H*.02);g.beginPath();g.ellipse(X,Y,H*.2,H*.05,0,0,6.283);g.stroke()}
-    if(p.carry>0&&!low)PeopleArt.bundle(g,p,X+fx*H*.12,Y-H*.55,H);
+    if(p.carry>0&&!low)this.load(g,p,X,Y,H,fx,q);
     if(p.kids.length&&p.sex==='F'&&!low)for(const id of p.kids){const b=Folk.byId.get(id);if(!b||b.state!=='carried')continue;const M2=PeopleArt.spr[b.spr],D2=CIV_SPRITES[b.spr];if(!M2||!D2)break;const h2=H*.34;let l2=M2.length-1;while(l2>0&&M2[l2].height<h2)l2--;const i2=M2[l2],k2=h2/i2.height,z=fx>0?-1:1;g.setTransform(k2*z,0,0,k2,X-z*H*.1,Y-H*.34);g.drawImage(i2,-D2.ax*i2.width,-D2.ay*i2.height);g.setTransform(1,0,0,1,0,0);break}
     /* where the pick strikes, dust and chips fly */
     if(Q.hit!=null&&f===Q.hit&&Z.hf!==f&&pc>16&&speed<=3&&laws.fx!==0&&typeof FX!=='undefined'){const o=.5,z=fx>0?1:-1;for(let i=0;i<3;i++)FX.hot(p.x+z*o*.7+(Math.random()-.5)*.1,p.y-z*o*.7+(Math.random()-.5)*.1,.06,{vh:.5+Math.random()*.7,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,g:-2.6,life:.35+Math.random()*.3,r:.018,col:'#c0a273',streak:0})}Z.hf=f;
     const wd=H*(low?.36:.22),h=q==='sleep'?H*.6:low?H*.85:H;PeopleArt.drawn.push([p,(X-wd)/dpr,(Y-h)/dpr,(X+wd)/dpr,Y/dpr]);return true},
   /* the fallen lie in their own clothes; dsf: which set */
-  body(g,b,pc){const s=this.sheet(b.dsf,'die'),Q=this.A[s].die,key=this.key(s,'die');if(!Sheets.need(key))return false;const L=DesertLook.of(b,b.dsf),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(b)*L.h,H=200*k;if(H<4)return true;const n=Q.o.length,f=Q.o[Math.max(0,Math.min(n-1,Math.floor((vt-b.t0)*Q.fps)))],age=(W.time-b.at)/DAY,al=age>1.2?Math.max(0,1-(age-1.2)/.3):1;
+  body(g,b,pc){const s=this.sheet(b.dsf,'die'),Q=this.A[s].die,key=this.key(s,'die');if(!Sheets.need(key))return false;const L=DesertLook.of(b,b.dsf),k=pc*this.U*ANIMAL_SCALE*PeopleArt.scale(b)*L.h,H=(L.H||200)*k;if(H<4)return true;const n=Q.o.length,f=Q.o[Math.max(0,Math.min(n-1,Math.floor((vt-b.t0)*Q.fps)))],age=(W.time-b.at)/DAY,al=age>1.2?Math.max(0,1-(age-1.2)/.3):1;
     g.setTransform(1,0,0,1,0,0);const[sw,sh,ox]=Light.shadowBox(H*.75,0);g.globalAlpha=Light.alpha*.6*al;g.drawImage(TreeSprites.shadow,b.sx-sw/2+ox,b.sy-sh*.3,sw,sh*.5);Between.draw(b,s,'die',f,Q,H,(q,f,a,T)=>{g.setTransform((b.face>0?-1:1)*L.w,0,0,1,b.sx,b.sy);if(T)g.transform(T[0],0,0,T[1],T[2]*k,0);this.put(g,s,q,Q,f,k,al*a,L)});g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;return true},
   /* what will be needed soon is fetched before it is needed; a few at a time */
   tend(){if((this.tT||0)>vt)return;this.tT=vt+.4;let n=0;const seen=this.seen;this.seen=new Set();if(!seen)return;for(const s of seen)for(const q of s[1]==='n'?['walk','idle','sitdown','sit','eat']:s==='dpe'?['walk','idle']:['walk','idle','run','sitdown','sit','gather','work','eat']){const k=this.key(s,q),z=Sheets.S[k];if(z){z.u=rt;if(!z.L&&!z.bad)n++}else if(n<3){Sheets.need(k,1);n++}}},

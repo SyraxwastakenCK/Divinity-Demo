@@ -179,6 +179,8 @@ Asıl sorun bağlantıydı:
 ### Doğu ve batı, İlk Çağ
 Çöl dışında bir yerleşimin görünüşünü yeri belirler: dünyanın doğusundakiler ve onlara yakın olanlar Asya yapıları, batıdakiler batı yapıları kurar. Yazıyı ve maden eritmeyi bilen köy İlk Çağ'a girer; bu, Geç Taş Çağı ile Erken Ortaçağ arasındaki basamaktır. Doğulu halkların bu çağa ait üç ev türü vardır.
 
+Ortaçağdan başlayarak doğulu halkların insanları da kendi görünüşlerini taşır: halktan kadın ve erkek, çocuklar, soylular ve kraliçe. Giysilerin her parçası ayrı boyanır, bu yüzden yan yana duranlar birbirine benzemez. Köylülerin saçları altı ayrı renktedir. Kadınların ve kızların saç biçimi de değişir: topuzlu, uzun, örgülü ya da alçak topuzlu. Erkeklerin ve oğlanların saçı çizildiği biçimde kalır. Bir kişinin giysisi ve saçı ömrü boyunca aynı kalır, yaşlanınca saçı ağarır. Asker, din adamı ve kralın kendi çizimleri gelene kadar askerler ve din adamları eski giysilerindedir, kral soylu erkeğin kırmızı kaftanını giyer.
+
 ## 3. Bağlantı yerleri
 
 Tarih yalnız okunmaz, dünyayı da etkiler:

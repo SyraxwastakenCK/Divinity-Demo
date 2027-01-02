@@ -17,7 +17,7 @@ def one(t):
     m=[max(1,(f.sum(2)>.3).sum()) for f in F];o=Q.get('o') or list(range(Q['n']));r={}
     for i in range(len(o)-(1 if Q.get('once') else 0)):
         a,b=o[i],o[(i+1)%len(o)]
-        if a!=b and float(np.abs(F[a]-F[b]).mean(2).sum()/min(m[a],m[b])*100)>LIM:r['%d>%d'%(a,b)]=T[a]+T[b]
+        if a!=b and float(np.abs(F[a]-F[b]).mean(2).sum()/min(m[a],m[b])*100)>(3 if Q.get('film') else LIM):r['%d>%d'%(a,b)]=T[a]+T[b]
     return s,q,r
 if __name__=='__main__':
     T=[]
