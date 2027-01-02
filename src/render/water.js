@@ -21,7 +21,7 @@ const Water={
       for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=(i/N|0)+dy;if(xx<0||yy<0||xx>=N||yy>=N)continue;const j=yy*N+xx,nd=d+(dx&&dy?1.41:1);if(nd<D[j]){D[j]=nd;q[qt++]=j}}}
     /* soften the octagonal BFS steps so wave fronts curve smoothly around the coast */
     for(let pass=0;pass<3;pass++){const T=D.slice();for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(H[i]>=sea)continue;D[i]=(T[i]*4+T[i-1]+T[i+1]+T[i-N]+T[i+N])/8}}
-    this.D=D;
+    if(typeof Reefs!=='undefined')Reefs.coast(D);this.D=D;
     /* rivers: coverage per sub-pixel and the downstream direction per cell */
     const RR=this.RR,M=N*RR,pn=this.pn=Math.ceil(M/64),cov=new Array(pn*pn).fill(null),fdx=new Float32Array(n),fdy=new Float32Array(n),fsp=new Float32Array(n);
     if(Hydro.grid){const S=Hydro.S;
@@ -33,26 +33,30 @@ const Water={
   },
   /* the river coverage at a point of the finer map (kept in squares of 64 x 64, only where a river runs: whole it was 19 MB) */
   cv1(x,y){const p=this.cov[(y>>6)*this.pn+(x>>6)];return p?p[(y&63)<<6|x&63]:0},
+  /* is there a river in this part of the map? */
+  flows(x0,y0,x1,y1){const a=this.RR,p=this.pn;for(let y=Math.max(0,y0*a>>6);y<=Math.min(p-1,y1*a>>6);y++)for(let x=Math.max(0,x0*a>>6);x<=Math.min(p-1,x1*a>>6);x++)if(this.cov[y*p+x])return true;return false},
   /* re-shade the moving surface if due (returns true when the picture changed; this.reg = its map rectangle) */
   refresh(){return this.draw(true)},
   draw(only){
-    if(!W||!W.H)return false;if(this.dirty||!this.ready)this.build();if(!this.ready)return false;
+    if(!W||!W.H)return false;if(typeof Reefs!=='undefined'&&this.rk!==Reefs.list){this.rk=Reefs.list;this.dirty=true}if(this.dirty||!this.ready)this.build();if(!this.ready)return false;const gpu=!!only&&typeof Ocean!=='undefined'&&Ocean.on();   /* the sea and the lakes are the card's work then: only the rivers are left */
     const N=W.N,K=W.K,z=cam.z,H=W.H,sea=W.sea,O=W.O,D=this.D,RR=this.RR,M=N*RR,cov=this.cov;
     const IV=Iso.view(),hw=IV.hw,hh=IV.hh,cx=IV.cx,cy=IV.cy;
     const x0=Math.max(0,Math.floor(cx-hw)),y0=Math.max(0,Math.floor(cy-hh)),x1=Math.min(N,Math.ceil(cx+hw)+1),y1=Math.min(N,Math.ceil(cy+hh)+1);
     const wc=x1-x0,hc=y1-y0;if(wc<=0||hc<=0)return;
     const pc=K*z*dpr;let R=Math.max(1,Math.min(16,Math.round(pc/3)));const cap=pc<14?14000:30000;while(wc*hc*R*R>cap&&R>1)R--;
     if(wc*hc*R*R>cap)R=Math.sqrt(cap/(wc*hc));   /* zoomed far out: under one pixel per cell, so the pixel budget holds at every zoom */
-    const w=Math.ceil(wc*R),h=Math.ceil(hc*R),key=x0+','+y0+','+wc+','+hc+','+R.toFixed(3);
+    if(gpu&&!this.flows(x0,y0,x1,y1)){if(this.none)return false;this.none=1;this.key='';if(!this.cv)this.cv=el('canvas');this.cv.width=this.cv.height=2;this.img=null;this.reg=[0,0,1,1];return true}this.none=0;
+    const w=Math.ceil(wc*R),h=Math.ceil(hc*R),key=x0+','+y0+','+wc+','+hc+','+R.toFixed(3)+(gpu?'g':'');
     /* the water moves slowly: re-shade at most ~24 times a second while the view stands still, reuse the last image between */
     if(key===this.key&&Math.abs(vt-this.vt)<(pc<6?.3:pc<14?.18:.1)&&!this.dirty){if(!only){wt();ctx.imageSmoothingEnabled=true;ctx.drawImage(this.cv,x0*K,y0*K,wc*K,hc*K)}return false}
     this.key=key;this.vt=vt;this.reg=[x0,y0,w/R,h/R];
-    if(!this.cv){this.cv=el('canvas')}if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h;this.img=this.cv.getContext('2d').createImageData(w,h)}
+    if(!this.cv){this.cv=el('canvas')}if(this.cv.width!==w||this.cv.height!==h||!this.img){this.cv.width=w;this.cv.height=h;this.img=this.cv.getContext('2d').createImageData(w,h)}
     const P=this.img.data,t=vt,calm=Env.weather?Env.weather():{},storm=calm.shelter?1.6:1,stp=RR/R;
     for(let py=0;py<h;py++){const fy=y0+(py+.5)/R,gy=Math.min(N-2,Math.max(0,Math.floor(fy-.5))),ty=cl(fy-.5-gy);
       for(let px=0;px<w;px++){const o=(py*w+px)*4,fx=x0+(px+.5)/R,gx=Math.min(N-2,Math.max(0,Math.floor(fx-.5))),tx=cl(fx-.5-gx),i=gy*N+gx;
         const hv=H[i]*(1-tx)*(1-ty)+H[i+1]*tx*(1-ty)+H[i+N]*(1-tx)*ty+H[i+N+1]*tx*ty;
         let a=0,k=0,r=255,g=255,b=255;
+        if(hv<sea&&gpu){P[o+3]=0;continue}
         if(hv<sea){
           const d=D[i]*(1-tx)*(1-ty)+D[i+1]*tx*(1-ty)+D[i+N]*(1-tx)*ty+D[i+N+1]*tx*ty,ci=(fy|0)*N+(fx|0),lake=!O[ci],amp=(lake?.45:1)*storm;
           /* swells rolling in to the shore */

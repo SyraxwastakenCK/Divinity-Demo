@@ -85,6 +85,7 @@ const Sea={
   rim(x,y){return Math.min(x,y,W.N-x,W.N-y)},
   grid(){if(this.G&&!this.dirty&&this.G.N===W.N)return this.G;this.dirty=0;const N=W.N,n=N>>1,nn=n*n,O=this.G&&this.G.N===N?this.G:null,nav=O?O.nav:new Uint8Array(nn),body=(O?O.body:new Int32Array(nn)).fill(-1),near=O?O.near.fill(0):new Uint8Array(nn),size=[],lsize=[],H=W.H,sea=W.sea;
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*2*N+x*2;nav[y*n+x]=H[i]<sea&&H[i+1]<sea&&H[i+N]<sea&&H[i+N+1]<sea?1:0}
+    if(typeof Reefs!=='undefined')Reefs.chart(nav);   /* rocks in the sea */
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const g=y*n+x;if(!nav[g])continue;let c=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<n&&Y<n&&!nav[Y*n+X])c++}near[g]=c}
     const q=O?O.p:new Int32Array(nn);for(let s=0;s<nn;s++){if(body[s]>=0)continue;const w=nav[s],id=w?size.length:lsize.length;let h=0,t=0;q[t++]=s;body[s]=id;while(h<t){const g=q[h++],x=g%n;for(let e_=0,j;e_<4&&(j=e_===0?g-n:e_===1?g+n:e_===2?x?g-1:-1:x<n-1?g+1:-1,true);e_++)if(j>=0&&j<nn&&body[j]<0&&nav[j]===w){body[j]=id;q[t++]=j}}(w?size:lsize).push(t)}
     this.G=O?{N,n,nav,body,near,size,lsize,g:O.g,p:O.p,st:O.st,cl:O.cl,hk:O.hk,hf:O.hf,stamp:O.stamp}:{N,n,nav,body,near,size,lsize,g:new Float32Array(nn),p:new Int32Array(nn),st:new Uint32Array(nn),cl:new Uint32Array(nn),hk:new Int32Array(nn*2),hf:new Float32Array(nn*2),stamp:0};
@@ -98,16 +99,16 @@ const Sea={
   /* the way over the water. edge: they do not know what waits there, or do not care */
   /* shy: a people that has lost ships to the end of the world will not sail along it, even where that is the only way */
   route(x0,y0,x1,y1,edge,shy){const G=this.grid(),n=G.n,a=this.water(x0,y0,8),b=this.water(x1,y1,8,a?this.body(a[0],a[1]):null);if(!a||!b)return null;const s=this.cell(a[0],a[1]),e=this.cell(b[0],b[1]);if(s===e)return[[x1,y1]];
-    const st=++G.stamp,{g:gc,p,st:S,cl:C,hk,hf,nav,near}=G,E=this.EDGE()/2+.8,B0=(this.EDGE()+3)/2,ex=e%n,ey=e/n|0;let hn=0;
+    const DR=this.dreadful||null,st=++G.stamp,{g:gc,p,st:S,cl:C,hk,hf,nav,near}=G,E=this.EDGE()/2+.8,B0=(this.EDGE()+3)/2,ex=e%n,ey=e/n|0;let hn=0;
     const push=(k,f)=>{let i=hn++;while(i>0){const q=(i-1)>>1;if(hf[q]<=f)break;hk[i]=hk[q];hf[i]=hf[q];i=q}hk[i]=k;hf[i]=f},pop=()=>{const r=hk[0],k=hk[--hn],f=hf[hn];let i=0;for(;;){let c=i*2+1;if(c>=hn)break;if(c+1<hn&&hf[c+1]<hf[c])c++;if(hf[c]>=f)break;hk[i]=hk[c];hf[i]=hf[c];i=c}hk[i]=k;hf[i]=f;return r};
     const Hh=(x,y)=>{const dx=Math.abs(x-ex),dy=Math.abs(y-ey);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
     gc[s]=0;S[s]=st;p[s]=s;push(s,0);let ok=false,c=0;while(hn>0&&hn<hk.length-9&&c<60000){const k=pop();if(C[k]===st)continue;C[k]=st;c++;if(k===e){ok=true;break}const x=k%n,y=k/n|0;
       for(let d=0;d<8;d++){const X=x+[1,-1,0,0,1,1,-1,-1][d],Y=y+[0,0,1,-1,1,-1,1,-1][d];if(X<0||Y<0||X>=n||Y>=n)continue;const j=Y*n+X;if(!nav[j]||C[j]===st)continue;if(d>3&&(!nav[y*n+X]||!nav[Y*n+x]))continue;
-        const m=Math.min(X,Y,n-1-X,n-1-Y);if(shy&&!edge&&m<B0&&m<=Math.min(x,y,n-1-x,n-1-y))continue;const w=(1+(near[j]?.5+near[j]*.12:0)+(m<E&&!edge?26*(1-m/E)+4:0))*(d>3?1.414:1),v=gc[k]+w;if(S[j]!==st||v<gc[j]){S[j]=st;gc[j]=v;p[j]=k;push(j,v+Hh(X,Y))}}}
+        const m=Math.min(X,Y,n-1-X,n-1-Y);if(shy&&!edge&&m<B0&&m<=Math.min(x,y,n-1-x,n-1-y))continue;const w=(1+(near[j]?.5+near[j]*.12:0)+(m<E&&!edge?26*(1-m/E)+4:0)+(DR?SirenLore.cost(DR,X*2+1,Y*2+1):0))*(d>3?1.414:1),v=gc[k]+w;if(S[j]!==st||v<gc[j]){S[j]=st;gc[j]=v;p[j]=k;push(j,v+Hh(X,Y))}}}
     if(!ok)return null;const R=[];for(let k=e;k!==s;k=p[k])R.push([(k%n)*2+1,(k/n|0)*2+1]);R.push([(s%n)*2+1,(s/n|0)*2+1]);R.reverse();
     /* pulled straight over open water */
     const out=[];let at=[x0,y0],i=0;while(i<R.length){let k=Math.min(R.length-1,i+22);while(k>i&&!this.clear(at[0],at[1],R[k][0],R[k][1],edge))k--;out.push(R[k]);at=R[k];i=k+1}out.push([x1,y1]);out.far=gc[e]*2;return out},
-  clear(x0,y0,x1,y1,edge){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/1.1),E=this.EDGE()+1.5,r0=Math.min(this.rim(x0,y0),this.rim(x1,y1));for(let k=1;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;if(!this.open(x,y))return false;if(!edge&&this.rim(x,y)<E&&this.rim(x,y)<r0-.5)return false}return true},
+  clear(x0,y0,x1,y1,edge){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/1.1),E=this.EDGE()+1.5,r0=Math.min(this.rim(x0,y0),this.rim(x1,y1));for(let k=1;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;if(!this.open(x,y)||this.dreadful&&SirenLore.cost(this.dreadful,x,y)>SirenLore.cost(this.dreadful,x0,y0)+1)return false;if(!edge&&this.rim(x,y)<E&&this.rim(x,y)<r0-.5)return false}return true},
   /* ---------- fish ---------- */
   FG:8,fn(){return Math.ceil(W.N/8)},
   fishInit(){const m=this.fn();this.stock=new Array(m*m).fill(.8);this.rich=null},
@@ -116,8 +117,8 @@ const Sea={
       if(!w)continue;const i=Math.min(W.N-1,y*8+4)*W.N+Math.min(W.N-1,x*8+4),t=Env.temp?Env.temp(i,true):.5,n=nz(x*.31,y*.31,3);R[y*m+x]=cl((w/16)*(.25+n*1.05+(s?.18:0)+(t<.45?.12:0)),0,1.2)}return R},
   fcell(x,y){const m=this.fn();return Math.max(0,Math.min(m-1,y/8|0))*m+Math.max(0,Math.min(m-1,x/8|0))},
   /* the best ground within reach: the nets go where the fish are, but not farther than they must */
-  ground(t,s,P){const m=this.fn(),R=this.richness(),K=this.K(s),r=K.range,b=this.body(P[0],P[1]),E=this.EDGE()+3;let best=null,bs=0;for(let y=0;y<m;y++)for(let x=0;x<m;x++){const i=y*m+x;if(R[i]<.08)continue;const X=x*8+4,Y=y*8+4,d=Math.hypot(X-P[0],Y-P[1]);if(d>r||this.rim(X,Y)<E||this.body(X,Y)!==b)continue;
-      const v=R[i]*this.stock[i]/(1+d/(r*.42))*(.8+Math.random()*.4);if(v>bs){bs=v;best=[X,Y]}}return bs>.03?best:null},
+  ground(t,s,P){const m=this.fn(),R=this.richness(),K=this.K(s),r=K.range,b=this.body(P[0],P[1]),E=this.EDGE()+3,DR=SirenLore.dread(t);let best=null,bs=0;for(let y=0;y<m;y++)for(let x=0;x<m;x++){const i=y*m+x;if(R[i]<.08)continue;const X=x*8+4,Y=y*8+4,d=Math.hypot(X-P[0],Y-P[1]);if(d>r||this.rim(X,Y)<E||this.body(X,Y)!==b)continue;
+      const v=R[i]*this.stock[i]/(1+d/(r*.42))*(.8+Math.random()*.4)/(DR?1+SirenLore.cost(DR,X,Y):1);if(v>bs){bs=v;best=[X,Y]}}return bs>.03?best:null},
   grow(dt){const R=this.richness(),S=this.stock,k=dt/DAY;if(!S)return;for(let i=0;i<S.length;i++)if(S[i]<1)S[i]=Math.min(1,S[i]+k*(.05*S[i]*(1-S[i])+.004))},
   /* ---------- the wind: the same for everyone, turning slowly ---------- */
   wind(){return W.time*.004+Math.sin(W.time*.013)*1.4},
@@ -126,7 +127,7 @@ const Sea={
   DIR:[[0,-1],[-1,0],[0,1],[1,0]],
   site(t){const c=t.camp,k=t.pierS;if(k&&k.at===c.since&&W.time-k.t<YEAR*(k.p?3:1))return k.p;const G=this.grid(),reg=Eco.region(c.x,c.y);let best=null,bs=-1e9;const sea=(x,y)=>x>=0&&y>=0&&x<W.N&&y<W.N&&W.H[(y|0)*W.N+(x|0)]<W.sea;
     for(let dy=-15;dy<=15;dy++)for(let dx=-15;dx<=15;dx++){const x=(c.x|0)+dx+.5,y=(c.y|0)+dy+.5,d=Math.hypot(dx,dy);if(d>13||d<3||!Folk.ok(x,y))continue;const i=(y|0)*W.N+(x|0);if(Eco.Ac[i]>1||Eco.Wet[i])continue;
-      for(let q=0;q<4;q++){const[a,b]=this.DIR[q];let ok=1,side=0;for(let k=1;k<=6&&ok;k++){if(!sea(x+a*k,y+b*k))ok=0;if(k>=2)for(const o of[-1,1])if(sea(x+a*k+b*o,y+b*k+a*o))side++}if(!ok||side<8)continue;
+      for(let q=0;q<4;q++){const[a,b]=this.DIR[q];let ok=1,side=0;if(typeof Reefs!=='undefined'&&Reefs.near(x+a*4,y+b*4,4.5))continue;/* no pier among the rocks */for(let k=1;k<=6&&ok;k++){if(!sea(x+a*k,y+b*k))ok=0;if(k>=2)for(const o of[-1,1])if(sea(x+a*k+b*o,y+b*k+a*o))side++}if(!ok||side<8)continue;
         const w=this.water(x+a*6,y+b*6,5);if(!w||G.size[this.body(w[0],w[1])]<140||this.rim(x+a*6,y+b*6)<this.EDGE()+3)continue;
         if(Settle.list.some(o=>o.kind!=='pier'&&o.kind!=='bridge'&&Math.hypot(o.x-x,o.y-y)<(Settle.def(o).foot||1)*.5+.7))continue;
         const s=-d-(q>1?1.6:0)+side*.15;if(s>bs&&Eco.region(x,y)===reg){bs=s;best={x,y,dx:a,dy:b}}}}

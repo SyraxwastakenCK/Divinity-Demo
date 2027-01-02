@@ -3,7 +3,7 @@
    python3 tools/pack_sounds.py <dist folder> [N ...]   the assets_N.js are taken away after every recording has been compared"""
 import sys,os,re,json,base64
 D=sys.argv[1]
-for n in(sys.argv[2:] or ['10','11','18','23','26']):
+for n in(sys.argv[2:] or ['10','11','18','23','26','32']):
     f='%s/assets_%s.js'%(D,n)
     if not os.path.exists(f):continue
     t=open(f).read();i=t.index('window.CINE_AUDIO={')+18 if 'window.CINE_AUDIO={' in t else t.index(',B={')+3

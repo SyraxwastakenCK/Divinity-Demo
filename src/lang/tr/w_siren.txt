@@ -1,0 +1,293 @@
+# sirens and the rocks in the sea (src/sim/siren.js, siren_lore.js, reefs.js, src/ui/siren_ui.js)
+the Voice in the Sea ⇒ Denizdeki Ses
+The Voice in the Sea ⇒ Denizdeki Ses
+Of the Voice in the Sea ⇒ Denizdeki Ses hakkında
+a goddess of the sea, who sings to those she loves ⇒ sevdiklerine şarkı söyleyen bir deniz tanrıçası
+the one who sends the fish ⇒ balığı gönderen
+a messenger of the gods of the sea ⇒ deniz tanrılarının habercisi
+death, who calls sailors by their names ⇒ denizcileri adlarıyla çağıran ölüm
+a curse that lies on those waters ⇒ o suların üstüne çökmüş bir lanet
+a people of the deep, who take the drowned to live with them ⇒ boğulanları yanlarında yaşamaya götüren bir derin su halkı
+a story sailors tell, to explain a bad voyage ⇒ denizcilerin kötü giden bir seferi açıklamak için anlattığı bir masal
+She sang, and the sea lay down to listen. ⇒ O şarkı söyledi, deniz de dinlemek için yere uzandı.
+What would you call that? ⇒ Sen buna ne derdin?
+We do not say her name on the water. ⇒ Adını su üstünde anmayız.
+We sing it, softly. ⇒ Usulca şarkısını söyleriz.
+Where she sings the nets are heavy. ⇒ Onun şarkı söylediği yerde ağlar ağır gelir.
+My father knew it, and his father. ⇒ Babam bilirdi, onun babası da.
+Give her the first fish. ⇒ İlk balığı ona ver.
+She gives back the rest. ⇒ Gerisini o geri verir.
+It is a message. ⇒ Bu bir haber.
+We have only not learned the language. ⇒ Yalnızca dilini öğrenemedik.
+The priest says the gods speak through her. ⇒ Rahip, tanrıların onun ağzından konuştuğunu söylüyor.
+The priest has never been to sea. ⇒ Rahip hiç denize çıkmadı.
+If you hear it, stop your ears and do not ask who it was. ⇒ Duyarsan kulaklarını tıka, kim olduğunu da sorma.
+It knew my brother’s name. ⇒ Kardeşimin adını biliyordu.
+Too many drowned there. ⇒ Orada çok kişi boğuldu.
+The water has learned to cry. ⇒ Su ağlamayı öğrendi.
+That sea is bad. ⇒ O deniz uğursuz.
+Sail round it, and do not talk about it. ⇒ Çevresinden dolaş, lafını da etme.
+They do not eat them. ⇒ Onları yemiyorlar.
+They take them down, and give them a house. ⇒ Aşağıya götürüp onlara ev veriyorlar.
+My son is not dead. ⇒ Oğlum ölmedi.
+He lives with them. ⇒ Onlarla yaşıyor.
+Wind in the rigging, and too much to drink. ⇒ Halatlarda rüzgâr, kafada da fazla içki.
+They ran on a rock, and did not want to say so. ⇒ Kayaya bindirdiler, bunu da söylemek istemediler.
+the Night of the Song ⇒ Şarkı Gecesi
+The Night of the Song ⇒ Şarkı Gecesi
+Altar of the sea ⇒ Deniz sunağı
+Temple of the Voice ⇒ Ses Tapınağı
+siren altar ⇒ deniz sunağı
+siren temple ⇒ Ses Tapınağı
+A basin of sea water between grey stones, set with shells and pearls. ⇒ Boz taşların arasında, deniz kabukları ve incilerle bezeli bir deniz suyu teknesi.
+Before a voyage they leave food here for the Voice in the Sea. ⇒ Sefere çıkmadan önce Denizdeki Ses için buraya yiyecek bırakırlar.
+Steps, a great shell and a pearl, and smoke over the harbour. ⇒ Basamaklar, koca bir deniz kabuğu, bir inci ve limanın üstünde duman.
+Here the song of the sea is holy. ⇒ Burada denizin şarkısı kutsaldır.
+they wish to lay gifts before the Voice in the Sea ⇒ Denizdeki Ses'e armağan sunmak istiyorlar
+the altar by the sea has grown too small for those who come ⇒ deniz kıyısındaki sunak gelenlere küçük gelmeye başladı
+# what those who came home tell
+§ tells of a woman under the water, more beautiful than anyone ashore ⇒ § su altında bir kadından söz ediyor; karadaki herkesten güzelmiş
+§ says something followed the ship, and sang ⇒ § bir şeyin gemiyi izlediğini ve şarkı söylediğini anlatıyor
+§ says the crew called out to a woman whom nobody else could see ⇒ § tayfanın, başka kimsenin göremediği bir kadına seslendiğini söylüyor
+§ says they are not eaten ⇒ § onların yenmediğini söylüyor
+They are taken down into the deep, alive ⇒ Diri diri derine götürülüyorlarmış
+§ says it had a mouth full of teeth, and would not say more ⇒ § ağzının diş dolu olduğunu söylüyor, fazlasını anlatmıyor
+§ says it was a messenger, and that the gods of the sea want something ⇒ § onun bir haberci olduğunu, deniz tanrılarının bir şey istediğini söylüyor
+§ says there was no singing at all ⇒ § hiç şarkı falan duyulmadığını söylüyor
+There was wind, and there was a rock ⇒ Rüzgâr varmış, bir de kaya
+§ says cold arms carried them to the shore ⇒ § soğuk kolların kendisini kıyıya taşıdığını söylüyor
+Says there was no voice at sea ⇒ Denizde hiçbir ses olmadığını söylüyor
+Told what was heard at sea ⇒ Denizde duyulanı anlattı
+In § they laughed at what § told them of the sea ⇒ §1^de, §2 denizi anlatınca güldüler
+Not all of them laughed ⇒ Hepsi gülmedi
+The § came home to § with § sailor fewer, and those who came back did not agree about what had happened ⇒ §1 gemisi §2^e §3 denizci eksik döndü; dönenler de olup biten üzerinde anlaşamadı
+The § came home to § with § sailors fewer, and those who came back did not agree about what had happened ⇒ §1 gemisi §2^e §3 denizci eksik döndü; dönenler de olup biten üzerinde anlaşamadı
+The old tale of the Voice in the Sea was told again in §, and this time nobody laughed ⇒ Denizdeki Ses'in eski öyküsü §^de yeniden anlatıldı, bu kez kimse gülmedi
+Of those whom the sea had kept the § say that they were given to the Voice ⇒ § denizin geri vermedikleri için “Ses'e verildiler” diyor
+The § began to leave the first bread and the first fish to the sea, for the Voice in the Sea ⇒ § Denizdeki Ses için ilk ekmeği ve ilk balığı denize bırakmaya başladı
+Bread, oil and beads were laid in the sea before § ⇒ § önünde denize ekmek, yağ ve boncuk bırakıldı
+The tide took them, and that was held to be an answer ⇒ Gelgit onları aldı, bu da bir yanıt sayıldı
+The § kept the Night of the Song: they stood on the shore without a word, and listened to the sea ⇒ § Şarkı Gecesi'ni tuttu: tek söz etmeden kıyıda durup denizi dinlediler
+§ of the § walked to the shore where the Voice had been heard, to listen ⇒ §2 halkından §1 dinlemek için Ses'in duyulduğu kıyıya yürüdü
+Before the § sailed they poured oil on the water, and asked the Voice to let her pass ⇒ § denize açılmadan önce suya yağ döktüler ve Ses'ten gemiye yol vermesini dilediler
+Six ships had gone out with a gift to the sea and six had come home ⇒ Denize armağan sunarak altı gemi çıkmıştı, altısı da döndü
+Among the § that is enough to believe in it ⇒ § için buna inanmaya bu kadarı yeter
+The § had sailed with a gift to the sea and was lost all the same ⇒ § denize armağan sunarak açılmıştı, yine de yitip gitti
+The gift was too small, they said ⇒ Armağan çok küçüktü, dediler
+There were those who asked what the gifts were for ⇒ Armağanların ne işe yaradığını soranlar oldu
+§ stands on the shore at night and answers somebody ⇒ § geceleri kıyıda durup birine karşılık veriyor
+Some have begun to stand there as well ⇒ Yanında durmaya başlayanlar da var
+Walked to the shore where the Voice was heard, and sat there till dark ⇒ Ses'in duyulduğu kıyıya yürüdü, karanlığa dek orada oturdu
+# at sea: what only the god is told
+the hunter ⇒ avcı
+the guardian ⇒ bekçi
+the curious one ⇒ meraklı
+She hunts. ⇒ Avlanır.
+When she is hungry she lies in wait where ships pass, and sings. ⇒ Acıkınca gemilerin geçtiği yerde pusuya yatar ve şarkı söyler.
+She keeps this part of the sea. ⇒ Denizin bu parçasını bekler.
+Who turns round, she lets go. ⇒ Geri döneni bırakır.
+People draw her. ⇒ İnsanlar onu çeker.
+She comes near their harbours at dusk to hear them, and sings back. ⇒ Alacakaranlıkta onları duymak için limanlarına yaklaşır ve şarkıyla karşılık verir.
+§, the hunter, lives in these waters ⇒ Avcı § bu sularda yaşıyor
+§, the guardian, lives in these waters ⇒ Bekçi § bu sularda yaşıyor
+§, the curious one, lives in these waters ⇒ Meraklı § bu sularda yaşıyor
+§ took the helm of the § when § no longer answered ⇒ §3 artık karşılık vermeyince §2 gemisinin dümenine §1 geçti
+Nobody steers the § any more but the voice ⇒ § gemisini artık sesten başka kimse yönetmiyor
+Killed § aboard the §, and does not know why ⇒ §2 gemisinde §1^i öldürdü, nedenini bilmiyor
+§ killed § aboard the § ⇒ §1, §3 gemisinde §2^i öldürdü
+§ aboard the § had wax pressed into every ear ⇒ §2 gemisinde §1 herkesin kulağına balmumu tıkattı
+§ aboard the § had the men tied to the mast and the benches ⇒ §2 gemisinde §1 adamları direğe ve oturaklara bağlattı
+§ aboard the § shouted at the men to pull, and turned the ship ⇒ §2 gemisinde §1 kürekçilere asılın diye bağırdı ve gemiyi döndürdü
+They struck § from the § ⇒ §2 gemisinden §1^i vurdular
+§ leapt into the sea from the § ⇒ §1, §2 gemisinden denize atladı
+§ was pulled from the § ⇒ §1, §2 gemisinden çekilip alındı
+§ was in the water when they lost the § ⇒ §2 battığında §1 suya düştü
+§ fell from the § ⇒ §1, §2 gemisinden düştü
+They pulled § back aboard the § ⇒ §1^i yeniden §2 gemisine çektiler
+Was pulled out of the sea by the crew of the § ⇒ § tayfası tarafından denizden çıkarıldı
+Lay on the shore one morning, and did not know how ⇒ Bir sabah kıyıda yatıyordu, oraya nasıl geldiğini bilmiyordu
+Swam ashore from a lost ship ⇒ Batan bir gemiden kıyıya yüzdü
+§ carried § to the shore ⇒ §1, §2^i kıyıya taşıdı
+§ swam ashore ⇒ § kıyıya yüzdü
+§, whom they had given up, lay alive on the shore ⇒ Umudu kestikleri § kıyıda sağ yatıyordu
+Nobody can say how she came there ⇒ Oraya nasıl geldiğini kimse söyleyemiyor
+Nobody can say how he came there ⇒ Oraya nasıl geldiğini kimse söyleyemiyor
+§ took § into the deep ⇒ §1, §2^i derine götürdü
+§ drowned ⇒ § boğuldu
+The § is gone ⇒ § yok oldu
+The § came away with § of § ⇒ §1 oradan kurtuldu; §3 kişiden §2 kişi sağ
+The § came away whole ⇒ § oradan eksiksiz kurtuldu
+killed by a shipmate in a madness at sea ⇒ denizde çıldıran bir tayfa arkadaşı tarafından öldürüldü
+Came back from a voice at sea, and sleeps well ⇒ Denizdeki bir sesten döndü, uykusu da yerinde
+Hears a song at night that nobody else hears ⇒ Geceleri başka kimsenin duymadığı bir şarkı duyuyor
+Will not go near the sea again ⇒ Bir daha denize yaklaşmıyor
+Says a voice in the sea speaks to her ⇒ Denizdeki bir sesin kendisiyle konuştuğunu söylüyor
+Says a voice in the sea speaks to him ⇒ Denizdeki bir sesin kendisiyle konuştuğunu söylüyor
+A voice over the water ⇒ Suyun üstünde bir ses
+The song, every night ⇒ Her gece o şarkı
+What sang over the water ⇒ Suyun üstünde şarkı söyleyen şey
+She called me by my name ⇒ Beni adımla çağırdı
+hears the same song every night ⇒ her gece aynı şarkıyı duyuyor
+is afraid of the sea ⇒ denizden korkuyor
+believes a voice in the sea speaks to them ⇒ denizdeki bir sesin kendisiyle konuştuğuna inanıyor
+The § struck a rock in the sea and sprang a leak ⇒ § denizde bir kayaya çarpıp su almaya başladı
+broken on the rocks ⇒ kayalarda parçalandı
+driven on the rocks in a storm and lost ⇒ fırtınada kayalara sürüklenip battı
+broken on the shore ⇒ kıyıda parçalandı
+# the panel
+Siren, the hunter ⇒ Siren, avcı
+Siren, the guardian ⇒ Siren, bekçi
+Siren, the curious one ⇒ Siren, meraklı
+siren ⇒ siren
+rests in the deep ⇒ derinde dinleniyor
+lies in wait by the rocks ⇒ kayaların yanında pusuda
+sings to a ship ⇒ bir gemiye şarkı söylüyor
+sings to a ship: the § ⇒ bir gemiye şarkı söylüyor: §
+sings to a harbour ⇒ bir limana şarkı söylüyor
+swims towards those in the water ⇒ sudakilere doğru yüzüyor
+strikes at a ship ⇒ bir gemiye saldırıyor
+has taken hold of somebody ⇒ birini yakaladı
+goes down with somebody ⇒ biriyle derine iniyor
+carries somebody to the shore ⇒ birini kıyıya taşıyor
+flees to her own waters ⇒ kendi sularına kaçıyor
+sings where you called her ⇒ çağırdığın yerde şarkı söylüyor
+Her song ⇒ Şarkısı
+What she is ⇒ Gerçekte ne
+Taken ⇒ Aldıkları
+nobody yet ⇒ henüz kimse
+Carried to the shore ⇒ Kıyıya taşıdıkları
+What people say ⇒ İnsanlar ne diyor
+What happened at sea ⇒ Denizde olanlar
+No people knows this for certain. ⇒ Bunu hiçbir halk kesin olarak bilmiyor.
+holy to nearly all of them ⇒ neredeyse hepsi için kutsal
+many pray to it ⇒ birçoğu ona dua ediyor
+it has its altar ⇒ kendi sunağı var
+some leave it gifts ⇒ kimileri ona armağan bırakıyor
+hardly anybody honours it ⇒ onu sayan pek yok
+How they honour it ⇒ Ona saygıları
+Voyages with a gift ⇒ Armağanlı seferler
+§ voyages, § lost ⇒ § sefer, § kayıp
+§ voyage, § lost ⇒ § sefer, § kayıp
+They hold that the gifts keep their ships safe ⇒ Armağanların gemilerini koruduğuna inanıyorlar
+Fear of the sea ⇒ Deniz korkusu
+great: few will sail ⇒ büyük: denize açılan az
+many stay ashore ⇒ birçoğu karada kalıyor
+some stay ashore ⇒ kimileri karada kalıyor
+Waters they sail round ⇒ Çevresinden dolaştıkları sular
+What they have learned ⇒ Öğrendikleri
+they stop their ears with wax, and tie the men ⇒ kulaklarını balmumuyla tıkıyor, adamları bağlıyorlar
+the old sailors know what to do ⇒ eski denizciler ne yapılacağını biliyor
+somebody has heard what to do ⇒ ne yapılacağını duyan biri var
+What sailors tell ⇒ Denizcilerin anlattıkları
+The song ⇒ Şarkı
+has lost all will ⇒ istencini bütünüyle yitirdi
+is beside themselves ⇒ kendinde değil
+hears nothing else any more ⇒ artık başka hiçbir şey duymuyor
+listens ⇒ dinliyor
+Since that voyage ⇒ O seferden beri
+knows a voice at sea, and how to keep from it ⇒ denizde bir ses olduğunu ve ondan nasıl korunacağını biliyor
+# the power
+Wake the siren ⇒ Sireni uyandır
+The siren nearest to this place in the sea comes up there and sings until the next day. ⇒ Denizde bu yere en yakın siren oraya çıkar ve ertesi güne dek şarkı söyler.
+In a world without one, one wakes. ⇒ Sireni olmayan bir dünyada bir tane uyanır.
+No people will ever know for certain what it was. ⇒ Ne olduğunu hiçbir halk kesin olarak bilemez.
+She can only be called in the sea, away from the edge of the world. ⇒ Yalnızca denizde, dünyanın kıyısından uzakta çağrılabilir.
+§ came up from the deep, and began to sing ⇒ § derinden çıktı ve şarkı söylemeye başladı
+# the narrator
+She keeps these waters ⇒ Bu suları o bekler
+Nobody steers ⇒ Dümende kimse yok
+Wax, and rope ⇒ Balmumu ve ip
+Into the deep ⇒ Derine
+Broken on the rocks ⇒ Kayalarda parçalandı
+The old tale wakes ⇒ Eski öykü uyanıyor
+Given to the sea ⇒ Denize verilen
+Who carried him? ⇒ Onu kim taşıdı?
+Listen. Far out, where there is no one, somebody is singing. ⇒ Dinle. Çok uzakta, kimsenin olmadığı yerde biri şarkı söylüyor.
+It is beautiful. That is how it begins. ⇒ Ne güzel. Hep böyle başlar.
+They rest their oars, all of them at once. Nobody gave the order. ⇒ Kürekleri hepsi birden bırakıyor. Buyruğu kimse vermedi.
+One of them is smiling. He has not smiled since spring. ⇒ Aralarından biri gülümsüyor. İlkbahardan beri gülmemişti.
+There is a song they have never heard, and every one of them knows it. ⇒ Hiç duymadıkları bir şarkı var, ve her biri onu biliyor.
+Each hears in it the one they miss. ⇒ Herkes onda özlediğini duyuyor.
+She is not hungry. She is telling them whose sea this is. ⇒ Aç değil. Onlara bu denizin kimin olduğunu söylüyor.
+Turn round, and she will let you go. Nobody has ever told them that. ⇒ Geri dön, seni bırakır. Bunu onlara kimse söylemedi.
+The hand is on the helm. The one it belongs to is no longer there. ⇒ El dümende. Elin sahibi artık orada değil.
+The ship has found a course of her own. It leads to the rocks. ⇒ Gemi kendine bir yol buldu. Yol kayalara çıkıyor.
+One of them kept his head. He shouted, and nobody heard, so he used the rope. ⇒ Biri aklını yitirmedi. Bağırdı, duyan olmadı; o da ipe sarıldı.
+They will curse him tonight. Tomorrow they will be alive to do it. ⇒ Bu gece ona lanet okuyacaklar. Yarın da okuyacaklar, çünkü sağ olacaklar.
+Wax in every ear, and knots on every wrist. They row past the loveliest thing in the world. ⇒ Her kulakta balmumu, her bilekte düğüm. Dünyanın en güzel şeyinin yanından kürek çekip geçiyorlar.
+Some of them are weeping. They row. ⇒ Kimileri ağlıyor. Kürek çekiyorlar.
+Close by, there is no song any more. There never was one. ⇒ Yakınında şarkı kalmaz. Zaten hiç olmamıştı.
+The water shuts. It keeps no mark of who went through it. ⇒ Su kapanıyor. İçinden kimin geçtiğinin izini tutmaz.
+The song has stopped. It is no longer needed. ⇒ Şarkı sustu. Artık gereği kalmadı.
+In the harbour they will wait a month, and then they will say: a storm. ⇒ Limanda bir ay bekleyecekler, sonra fırtınaydı diyecekler.
+For years it was a story for children. ⇒ Yıllarca çocuklara anlatılan bir masaldı.
+Tonight the door is shut early, and the old ones do not laugh. ⇒ Bu gece kapı erken kapanıyor, yaşlılar da gülmüyor.
+They stand on the shore, and no one speaks. They call it holy. ⇒ Kıyıda duruyorlar, kimse konuşmuyor. Buna kutsal diyorlar.
+Out there, something listens back. ⇒ Uzakta bir şey de onları dinliyor.
+They no longer say: drowned. They say: given. ⇒ Artık boğuldu demiyorlar. Verildi diyorlar.
+It is the same water. But one can sleep with that word. ⇒ Su aynı su. Ama o sözcükle uyunabiliyor.
+The tide has laid a man on the sand, and he is breathing. ⇒ Gelgit kumun üstüne bir adam bırakmış, adam soluk alıyor.
+Ask him who carried him. He will look at the sea, and say nothing. ⇒ Onu kimin taşıdığını sor. Denize bakar, bir şey söylemez.
+swims ⇒ yüzüyor
+§ left her rocks, and went to waters where ships pass ⇒ § kayalıklarını bırakıp gemilerin geçtiği sulara gitti
+When the § struck, § came to, and took the helm ⇒ §1 çarpınca §2 kendine geldi ve dümene geçti
+# ---- sayings of the narrator, second part ----
+The wind has fallen, and the gulls have gone. ⇒ Rüzgâr düştü, martılar gitti.
+Only the voice has stayed. ⇒ Yalnız ses kaldı.
+Somebody lifts his head ⇒ Biri başını kaldırıyor
+On the deck, somebody lifts his head. Did you hear that? ⇒ Güvertede biri başını kaldırıyor. Duydunuz mu?
+No, they say. And then they are all very quiet. ⇒ Hayır, diyorlar. Sonra hepsi pek sessizleşiyor.
+There are rocks in the sea that were never given to men. ⇒ Denizde, insana hiç verilmemiş kayalar vardır.
+Someone is sitting on them, and has seen the sail. ⇒ Üstlerinde biri oturuyor ve yelkeni gördü.
+She lets them go ⇒ Gitmelerine izin veriyor
+The ship has turned. Behind it the song grows soft, and stops. ⇒ Gemi döndü. Ardında şarkı yumuşuyor ve susuyor.
+They will say that they escaped. They were dismissed. ⇒ Kaçtık diyecekler. Oysa gönderildiler.
+He has sailed past these rocks for twenty years. He knows each of them by name. ⇒ Yirmi yıldır bu kayaların önünden geçer. Her birini adıyla bilir.
+Tonight he steers for them, and smiles. ⇒ Bu gece dümeni onlara kırıyor ve gülümsüyor.
+Over the rail ⇒ Küpeştenin ötesi
+One of them has laid his hands on the rail, like a man at his own garden gate. ⇒ İçlerinden biri ellerini küpeşteye koydu, kendi bahçe kapısındaymış gibi.
+He is not falling. He believes that he is going home. ⇒ Düşmüyor o. Eve gittiğini sanıyor.
+She can bleed ⇒ O da kanıyor
+A spear has found her, and the song has broken off in the middle of a word. ⇒ Bir mızrak onu buldu ve şarkı, bir sözün ortasında kesildi.
+Now they know that it can bleed. Now it knows that they can wake. ⇒ Artık onun kanadığını biliyorlar. Artık o da onların uyanabildiğini biliyor.
+The last thing he sees is the face he had been missing all his life. ⇒ Son gördüğü şey, ömrü boyunca özlediği o yüz.
+Then it opens its mouth. ⇒ Sonra o yüz ağzını açıyor.
+Planks, and a shoe, and one oar that is still turning. ⇒ Tahtalar, bir ayakkabı, bir de hâlâ dönen tek bir kürek.
+On the rocks, someone is combing her hair. ⇒ Kayaların üstünde biri saçlarını tarıyor.
+She has left her rocks ⇒ Kayalıklarını bıraktı
+No sail has come by for a long time, and she is hungry. ⇒ Uzun zamandır hiçbir yelken geçmedi ve o aç.
+She has gone to look for the road that the ships take. ⇒ Gemilerin tuttuğu yolu aramaya gitti.
+She has come to listen ⇒ Dinlemeye geldi
+They are singing in the harbour tonight, badly, and with all their hearts. ⇒ Bu gece limanda şarkı söylüyorlar; kötü söylüyorlar, ama bütün yürekleriyle.
+Out in the dark, something has come to listen. And very softly, it sings along. ⇒ Karanlığın içinde bir şey dinlemeye geldi. Ve usulca onlara katılıyor.
+A voice in the sea ⇒ Denizde bir ses
+By the fire, for the first time, somebody tells of a voice in the sea. ⇒ Ateşin başında biri ilk kez denizdeki bir sesi anlatıyor.
+Nobody believes it. Nobody goes down to the water that night. ⇒ Kimse inanmıyor. O gece kimse suya inmiyor.
+An altar before the sea ⇒ Denizin önünde bir sunak
+They have set up a stone by the water, and laid bread upon it. ⇒ Suyun kıyısına bir taş diktiler, üstüne ekmek koydular.
+They do not know to whom. They only know that it is listening. ⇒ Kime olduğunu bilmiyorlar. Yalnızca dinlendiklerini biliyorlar.
+A house for the Voice ⇒ Ses için bir ev
+It has drowned their fathers, and they have built a house for it. ⇒ Babalarını boğdu ve onlar ona bir ev yaptılar.
+Do not laugh at them. They have done the same for you. ⇒ Gülme onlara. Aynısını senin için de yaptılar.
+He hears it still ⇒ Hâlâ duyuyor
+He came home, and he sits at his own table, and eats his own bread. ⇒ Eve döndü; kendi sofrasında oturuyor, kendi ekmeğini yiyor.
+But every evening he turns his chair towards the sea. ⇒ Ama her akşam iskemlesini denize çeviriyor.
+# ---- the first altar and the first house ----
+In § they set an altar by the sea, with its face to the water ⇒ §1^de yüzü suya dönük bir deniz sunağı kurdular
+In § they built a house for the Voice, and its steps go down into the tide ⇒ §1^de Ses için bir ev yaptılar; basamakları gelgitin içine iniyor
+# ---- colours ----
+pale as bone ⇒ kemik gibi soluk
+green like the drowned ⇒ boğulmuşlar gibi yeşil
+black as a burnt ship ⇒ yanmış gemi gibi kara
+red as rust and old blood ⇒ pas ve eski kan kızılı
+violet from the deep ⇒ derinliğin moru
+grey with dark corals ⇒ kül rengi, koyu mercanlı
+black with corals of blood ⇒ kara, kan rengi mercanlı
+rotten green with corals of bone ⇒ çürük yeşili, kemik mercanlı
+blue like the frozen dead ⇒ donmuş ölüler gibi mavi
+brown as silt with yellow corals ⇒ balçık kahvesi, sarı mercanlı
+pale with fins of fire ⇒ solgun, ateş yüzgeçli
+ashen with black fins ⇒ kül rengi, kara yüzgeçli
+green with fins of poison ⇒ yeşil, zehir yüzgeçli
+blue-white with violet fins ⇒ mavimsi ak, mor yüzgeçli
+yellow as old wax, with fins of dark blood ⇒ eski balmumu sarısı, koyu kan yüzgeçli

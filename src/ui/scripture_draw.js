@@ -31,7 +31,7 @@ const Drawing={
       case'scale':{let k=Scripture.tn[c.k.slice(2)]||'';if(!k)k=T('wings|gold lay|bright as noon|as bright')?'dragon':T('deep water|ships?|\\bsea\\b')?'serpent':T('hill stood|barley|shook the trees')?'giant':T('old trees|axes|\\broots?\\b')?'treant':'';
         if(!/^(dragon|giant|treant|serpent)$/.test(k))return['beast_1'];if(end&&T('died|killed|lay still|did not rise'))return[k+'_dead'];
         if(k==='dragon')return[...(T('came down upon|burn|as bright')?L('dragon','3 4'):L('dragon','1 2')),...(T('carried gold|brought|tribute|gold to it')?['dragon_5']:[])];return L(k,'1 2')}
-      case'holy':return/Stag/.test(c.t)?L('stag','1 2'):/Wolf/.test(c.t)?L('wolf','1 2'):/Eagle/.test(c.t)?['eagle_1']:/Bear/.test(c.t)?['bear_1']:['holy_1'];
+      case'holy':return/Voice/.test(c.t)?[...L('ship','1 2'),'out_3']:/Stag/.test(c.t)?L('stag','1 2'):/Wolf/.test(c.t)?L('wolf','1 2'):/Eagle/.test(c.t)?['eagle_1']:/Bear/.test(c.t)?['bear_1']:['holy_1'];
       case'sorrow':return/hunger|hungry|famine/i.test(c.t)?L('hunger','1 2'):ds?['plague_d1','plague_2']:T('died|graves|buried|dead')?L('plague','1 2 3'):L('plague','1 2');
       case'chain':return T('lay open|was opened|cut the rings|walked home|nobody.s any more|walked free|came home')?(T('ran|night|fled')?L('free','1 2 3 4'):L('free','1 2 3')):L('chain','1 2 3');
       case'water':if(!/^w:/.test(c.k))return['out_3',...L('ship','1 2')];if(end)return['pirate_end'];return T('black sail|gulls kept away')?L('dark','1 2'):[...L('pirate','1 2 3'),...(T('built|their nest|their house|stilts|fortress')?['pirate_4']:[])];

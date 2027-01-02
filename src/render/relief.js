@@ -102,22 +102,24 @@ precision mediump float;
 #endif
 uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;uniform float sz;uniform sampler2D tb;uniform sampler2D to;uniform sampler2D tw;uniform vec4 wrg;uniform vec3 sun;uniform float flat0;uniform vec4 hov;uniform vec4 selc;uniform float lw;
       varying vec2 uv;varying vec3 nn;varying vec2 mp;varying float lh;
-      void main(){vec4 c=texture2D(tb,uv);
+      /*SEA-DECL*/
+      void main(){vec4 c=texture2D(tb,uv);/*SEA-HEAD*/bool deep=false;/*SEA-HEAD*/   /* deep: nothing of the ground is seen there, so its detail need not be worked out */
         /* fine detail drawn by the GPU at any zoom: grass and soil grain on flat ground, rock grain on slopes, sampled
            upright on steep ground so it is never stretched down a hillside */
-        if(dk>0.0&&hd>0.5){vec2 q=vec2((mp.x-mp.y)*0.70711,(mp.x+mp.y)*0.35355-lh);
+        if(!deep&&dk>0.0&&hd>0.5){vec2 q=vec2((mp.x-mp.y)*0.70711,(mp.x+mp.y)*0.35355-lh);
           float mx3=max(c.r,max(c.g,c.b));float mn3=min(c.r,min(c.g,c.b));float gy=1.0-clamp((mx3-mn3)/(mx3+0.01)*3.2-0.35,0.0,1.0);gy*=1.0-smoothstep(0.62,0.78,mn3);   /* grey and not snow: bare rock */
           float gr=clamp((c.g-max(c.r*0.97,c.b))*9.0,0.0,1.0);float wet=clamp((c.b-max(c.r,c.g))*8.0,0.0,1.0);float sl=clamp(length(nn.xy)*1.4-0.35,0.0,1.0);
           float a=texture2D(td,q/3.36).r-0.5;float b2=texture2D(td,q/4.25).g*2.0-1.0;float e2=texture2D(td,q/3.3+0.37).b-0.5;float sn=smoothstep(0.55,0.7,mn3);
           c.rgb*=1.0+(1.0-wet)*(min(1.0,dk*4.0)*b2*(sl*gy*(1.0-sn)+clamp(length(nn.xy)*1.4-1.1,0.0,1.0)*sn*(1.0-gr)*0.5)+dk*(a*gr*0.5+e2*(1.0-gr)*(1.0-gy)*(1.0-sn)*0.3));}
-        else if(dk>0.0){float sl=clamp(length(nn.xy)*1.2-0.45,0.0,1.0);vec2 q1=mp*0.62;vec2 q2=vec2((mp.x-mp.y)*0.62,lh*0.88+(mp.x+mp.y)*0.12);
+        else if(!deep&&dk>0.0){float sl=clamp(length(nn.xy)*1.2-0.45,0.0,1.0);vec2 q1=mp*0.62;vec2 q2=vec2((mp.x-mp.y)*0.62,lh*0.88+(mp.x+mp.y)*0.12);
           float a=texture2D(td,q1).r;float b2=texture2D(td,q2).g;float g=mix(a,b2,sl);
           float wet=clamp((c.b-max(c.r,c.g))*8.0,0.0,1.0);c.rgb*=1.0+(g-0.5)*dk*(1.0-wet)*(0.75+0.5*sl);}
         /* the season on the land (sim/snow.js): parched or lush grass, then the snow, thin and patchy at its edge */
-        if(sz>0.0){vec4 e=texture2D(ts,mp/sz);float gr=clamp((c.g-max(c.r*0.93,c.b))*7.0,0.0,1.0);
+        if(!deep&&sz>0.0){vec4 e=texture2D(ts,mp/sz);float gr=clamp((c.g-max(c.r*0.93,c.b))*7.0,0.0,1.0);
           c.rgb=mix(c.rgb,c.rgb*vec3(1.24,1.04,0.62)+vec3(0.03,0.015,0.0),e.g*gr*0.75);c.rgb=mix(c.rgb,c.rgb*vec3(0.88,1.1,0.86),e.b*gr*0.8);
           if(e.r>0.02){float n1=texture2D(td,mp*0.21).r*0.6+texture2D(td,mp*0.057+0.3).r*0.4;if(dk<=0.0)n1=0.5;float st=clamp(length(nn.xy)*0.7-0.35,0.0,0.7);float wa=1.0-clamp((c.b-max(c.r,c.g*0.96))*9.0,0.0,1.0);
             float k=smoothstep(0.10,0.62,e.r+(n1-0.5)*0.85)*(1.0-st)*wa;float lu=dot(c.rgb,vec3(0.3,0.59,0.11));c.rgb=mix(c.rgb,vec3(0.90,0.935,0.985)*(0.86+0.26*lu),k*0.93);}}
+        /*SEA-BODY*/
         vec2 wu=(mp-wrg.xy)/wrg.zw;if(wu.x>0.0&&wu.y>0.0&&wu.x<1.0&&wu.y<1.0){vec4 w=texture2D(tw,wu);c.rgb=w.rgb+c.rgb*(1.0-w.a);}
         vec4 o=texture2D(to,uv);c.rgb=o.rgb+c.rgb*(1.0-o.a);c.a=max(c.a,o.a);if(c.a<0.02)discard;
         vec3 N=normalize(vec3(-nn.x,-nn.y,1.0));float d=max(dot(N,sun),0.0);float s=(0.42+0.58*d)/flat0;s=clamp(s,0.7,1.25)*nn.z;c.rgb*=s;
@@ -125,15 +127,16 @@ uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;unif
           if(e<lw)c.rgb=mix(c.rgb,vec3(1.0,0.93,0.7),0.85);}
         if(selc.w>0.5){vec2 f=mp-selc.xy;float e=(f.x>=0.0&&f.y>=0.0&&f.x<=1.0&&f.y<=1.0)?min(min(f.x,1.0-f.x),min(f.y,1.0-f.y)):9.0;if(e<lw*1.3)c.rgb=mix(c.rgb,vec3(0.9,0.73,0.38),0.9);}
         gl_FragColor=vec4(c.rgb,1.0);}`;
-    try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-      if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));this.pr=pr}catch(e){console.warn('Ground: no WebGL relief',e);this.gl=null;return this.ok=false}
+    const make=f=>{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));return pr};
+    this.sea=false;try{/* with the living sea in it (ocean.js); a card that cannot do that gets the ground alone, and the processor shades the water */try{if(typeof Ocean!=='undefined'&&!Ocean.off&&gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=8){this.pr=make(fs.replace('/*SEA-DECL*/',Ocean.decl).replace('/*SEA-HEAD*/bool deep=false;/*SEA-HEAD*/',Ocean.head).replace('/*SEA-BODY*/',Ocean.body));this.sea=true}}catch(e){console.warn('Ground: the sea is shaded by the processor',e)}
+      if(!this.sea)this.pr=make(fs)}catch(e){console.warn('Ground: no WebGL relief',e);this.gl=null;return this.ok=false}
     this.u32=!!gl.getExtension('OES_element_index_uint');
     /* the largest ground picture: 4096 px (3072 on touch devices, to spare their memory), within what the GPU allows */
     this.cap=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048,matchMedia&&matchMedia('(pointer:coarse)').matches?3072:4096);
     this.vb=gl.createBuffer();this.ib=gl.createBuffer();this.T=[0,1,2].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t});
-    const loc=n=>gl.getUniformLocation(this.pr,n);this.U={};for(const n of['cam','vp','rg','dr','sun','flat0','tb','to','tw','wrg','hov','selc','lw','td','dk','hd','ts','sz'])this.U[n]=loc(n);
+    const loc=n=>gl.getUniformLocation(this.pr,n);this.U={};for(const n of['cam','vp','rg','dr','sun','flat0','tb','to','tw','wrg','hov','selc','lw','td','dk','hd','ts','sz','tf','tv','oc','oa','ob','od'])this.U[n]=loc(n);
     this.aniso=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
     this.A={p:gl.getAttribLocation(this.pr,'p'),l:gl.getAttribLocation(this.pr,'l'),n:gl.getAttribLocation(this.pr,'n')};
     this.B=el('canvas');this.O=el('canvas');
@@ -222,6 +225,7 @@ uniform sampler2D td;uniform float dk;uniform float hd;uniform sampler2D ts;unif
     for(let k=0;k<3;k++){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,this.T[k])}gl.uniform1i(this.U.tb,0);gl.uniform1i(this.U.to,1);gl.uniform1i(this.U.tw,2);
     const dt=this.detail();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,dt||this.T[0]);gl.uniform1i(this.U.td,3);gl.uniform1f(this.U.hd,this.hd||0);gl.uniform1f(this.U.dk,dt?.62*Math.min(1,Math.max(0,(pc-9)/22)):0);   /* fades out when zoomed far out */
     gl.activeTexture(gl.TEXTURE4);const sn=typeof Snow!=='undefined'&&(typeof Lens==='undefined'||!Lens.on)?Snow.tex(gl):null;if(!sn)gl.bindTexture(gl.TEXTURE_2D,this.T[0]);gl.uniform1i(this.U.ts,4);gl.uniform1f(this.U.sz,sn?W.N:0);
+    if(this.sea)Ocean.bind(gl,this.U,pc);
     const wr=this.wr||[0,0,1,1];gl.uniform4f(this.U.wrg,wr[0],wr[1],wr[2],wr[3]);
     const C=ISO_C,uc=(cam.x-cam.y)/K*C,vc=(cam.x+cam.y)/K*C/2-(cam.l||0);
     gl.uniform4f(this.U.cam,uc,vc,pc,0);gl.uniform2f(this.U.vp,cv.width,cv.height);gl.uniform4f(this.U.rg,this.F.p0,this.F.q0,gw/this.tp,gh/this.tq);

@@ -4,8 +4,8 @@
 const MythUI={
   who(b){const n=Math.max(1,Math.min(9,Math.round(b*10)));return n+' in 10 say so'},
   line(t,k){const e=Myth.of(t,k);if(!e)return'';return'It is '+Myth.text(k,e.tell)+' <span>('+this.who(e.bel)+')</span>. Others: it is '+Myth.text(k,e.alt)+'. <span>('+(e.wit.length?e.wit.length+' alive '+(e.wit.length>1?'have':'has')+' seen it':e.old?'nobody alive has seen it: only a story now':e.from?'heard from the '+e.from:'nobody here has seen it clearly')+')</span>'},
-  tribe(t){if(!t.myth)return'';let h='';for(const k of['stag','wolf'])if(t.myth[k])h+='<span>'+(k==='stag'?'The White Stag':'The Night Wolf')+'</span><b>'+this.line(t,k)+'</b>';return h?'<div class="sec">Stories nobody can prove</div><div class="kv">'+h+'</div>':''},
-  person(p){if(p.age<7||!Folk.tribes.get(p.tribe))return'';let h='';for(const k of['stag','wolf']){const m=Myth.mind(p,k),q=m&&Myth.quote(p,k);if(q)h+='<span>Of '+MYTH_NAME[k]+'</span><b>&ldquo;'+q+'&rdquo;'+(m.saw?' <span>(has seen it)</span>':'')+'</b>'}return h},
+  tribe(t){if(!t.myth)return'';let h='';for(const k of['stag','wolf','siren'])if(t.myth[k])h+='<span>'+(k==='stag'?'The White Stag':k==='wolf'?'The Night Wolf':'The Voice in the Sea')+'</span><b>'+this.line(t,k)+'</b>';return h?'<div class="sec">Stories nobody can prove</div><div class="kv">'+h+'</div>':''},
+  person(p){if(p.age<7||!Folk.tribes.get(p.tribe))return'';let h='';for(const k of['stag','wolf','siren']){const m=Myth.mind(p,k),q=m&&Myth.quote(p,k);if(q)h+='<span>Of '+MYTH_NAME[k]+'</span><b>&ldquo;'+q+'&rdquo;'+(m.saw?' <span>(has seen it)</span>':'')+'</b>'}return h},
   /* what the peoples say of a beast that walks now */
   told(k){const N={};let n=0;for(const t of Folk.tribes.values()){const e=Myth.of(t,k);if(e){n++;N[e.tell]=(N[e.tell]||0)+1}}if(!n)return'nothing yet: no people has met it';return Object.keys(N).sort((a,b)=>N[b]-N[a]).slice(0,3).map(id=>Myth.text(k,id)+(N[id]>1?' ('+N[id]+' peoples)':'')).join('; ')+'. None of them knows.'},
 };
@@ -20,6 +20,6 @@ Saga.rules.unshift([/^By the fire .+ They did not agree\.$/,'tale_doubt'],[/with
 SAGA_AT.lore_stag=SAGA_AT.stag_come;SAGA_AT.lore_wolf=SAGA_AT.wolf_wrath=SAGA_AT.wolf_haunts;
 SAGA_MOOD.dark+=' lore_wolf wolf_wrath';SAGA_MOOD.grief+=' tale_fades forgiven';
 WATCH_OF.lore_stag=WATCH_OF.lore_wolf=WATCH_OF.wolf_wrath='person';
-DV.on('historyEvent',(t,e)=>{if(!t||!e||!e.text.startsWith('Nobody among the '+t.name+' can say what '))return;const k=/White Stag is\./.test(e.text)?'white_stag':'night_wolf',a=Holy.leg(k);if(a)Saga.cue(k==='white_stag'?'lore_stag':'lore_wolf',{who:MYTH_NAME[MYTH_OF[k]].replace(/^t/,'T')+', near '+t.camp.name,x:a.x,y:a.y,t:t.id})});
+DV.on('historyEvent',(t,e)=>{if(!t||!e||!e.text.startsWith('Nobody among the '+t.name+' can say what '))return;if(/Voice in the Sea is\./.test(e.text))return;const k=/White Stag is\./.test(e.text)?'white_stag':'night_wolf',a=Holy.leg(k);if(a)Saga.cue(k==='white_stag'?'lore_stag':'lore_wolf',{who:MYTH_NAME[MYTH_OF[k]].replace(/^t/,'T')+', near '+t.camp.name,x:a.x,y:a.y,t:t.id})});
 DV.on('wrathWalks',(t,a)=>{Saga.cue('wolf_wrath',{who:'The Night Wolf, near '+t.camp.name,x:a.x,y:a.y,t:t.id});HUD.toast('Your anger walks','What you did to the '+t.name+' has grown teeth. Be good to them again and it will lie down.',{cls:'bad',icon:'alert',long:1,go:[a.x,a.y]})});
 DV.on('forgiven',t=>Saga.cue('forgiven',{who:'The '+t.name,x:t.camp.x,y:t.camp.y,t:t.id}));

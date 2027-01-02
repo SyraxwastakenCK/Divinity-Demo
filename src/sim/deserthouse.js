@@ -43,7 +43,7 @@ const DesertTown={
   /* pictures of timber frames and thatch that the first desert houses were given */
   OLD:/^(d_timber_thatch|d_elder_longhouse|d_granary_hut|d_potter_hut|dm_potter_house|d_council_hall|pen_basic)$/,
   /* what may stand in a desert town, and what belongs to the desert alone */
-  OURS:/^(palace_|yard_dry|d_|dm_|dh_|g_|mansion_|n_desert|n_well_awning|t_well_winch|t_spice_stall|pen_adobe|pen_pack|forge_desert|mine_pit_desert|gold_mine_desert|lighthouse_d$)/,
+  OURS:/^(palace_|yard_dry|d_|dm_|dh_|g_|mansion_|n_desert|n_well_awning|t_well_winch|t_spice_stall|pen_adobe|pen_pack|forge_desert|mine_pit_desert|gold_mine_desert|lighthouse_d$|siren_[a-z]*_d$)/,
   /* ---------- is it a desert people? The land of the whole town counts, not only its square ---------- */
   memo:new WeakMap(),
   people(t){if(!t||!t.camp||!W)return false;const m=this.memo.get(t),c=t.camp;if(m&&m.x===c.x&&m.y===c.y&&Math.abs(W.time-m.at)<DAY*3)return m.v;const v=Looks.sand(c.x,c.y)||this.share(c.x,c.y,13)>=.42;this.memo.set(t,{x:c.x,y:c.y,at:W.time,v});return v},
@@ -67,7 +67,7 @@ const DesertTown={
 };
 Wonders.desert=t=>DesertTown.people(t);Fort.dry=t=>DesertTown.people(t);
 {const P=Skins.pick;Skins.pick=function(b){const r=P.apply(this,arguments),t=Folk.tribes.get(b.tribe);if(!t||!SHELTER[b.kind])return r;if(this.desert(t))return DesertTown.skin(b,t,r);
-   return r&&b.kind!=="noble_house"&&DesertTown.OURS.test(r)&&!/^(g_|lighthouse_d)/.test(r)?SKIN_DEFAULT[b.kind]&&!DesertTown.OURS.test(SKIN_DEFAULT[b.kind])?SKIN_DEFAULT[b.kind]:null:r};
+   return r&&b.kind!=="noble_house"&&DesertTown.OURS.test(r)&&!/^(g_|lighthouse_d|siren_)/.test(r)?SKIN_DEFAULT[b.kind]&&!DesertTown.OURS.test(SKIN_DEFAULT[b.kind])?SKIN_DEFAULT[b.kind]:null:r};
  /* a people that is not of the desert does not put its houses on the sand */
  const S=Settle.start;Settle.start=function(t){const o=DesertTown.of;DesertTown.of=t&&t.camp&&!Skins.desert(t)?t:null;try{return S.apply(this,arguments)}finally{DesertTown.of=o}};
  const K=Settle.siteOk;Settle.siteOk=function(x,y,foot){if(DesertTown.of&&HAB[Env.hk[(y|0)*W.N+(x|0)]]==='desert')return false;return K.apply(this,arguments)};

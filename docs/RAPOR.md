@@ -280,6 +280,9 @@ Kendi başına 781 yıl yürümüş bir dünyada arandı; hiçbir şey kurulmad�
 
 Kum, çimen, kar, buz ve volkan zeminlerinin boyamaları dört kat netleştirildi, çıplak kayaya kendi boyaması verildi (`tools/ground`, `dist/assets_30.js`). Çizim süresi değişmedi; zemin boyamaları bellekte 8 yerine 24 MB tutuyor. Sınama: `tests/groundtex.js` (6 soru).
 
+### Sirenler, deniz ve kayalıklar
+Bir dünyada en çok üç siren yaşar: avcı, bekçi ve meraklı. Şarkı, mesafeye, havaya ve kişinin iradesine göre her denizciyi ayrı etkiler; kaptan kapılırsa gemi kayalıklara sürüklenir. Dönenlerin çoğu iz taşır. Halklar yalnız söylenti bilir; sunak, tapınak, adak ve hac kendiliğinden doğar. Deniz artık ekran kartında, nokta nokta gölgelenir; kayalıklar gerçek engeldir. Ayrıntı: `docs/SIRENS.md`.
+
 ## 9. Bilinen sınırlar
 
 - **Gerçek iPhone'da denenmedi.** En önemli belirsizlik budur.
